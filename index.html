@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brunswick Health Staff Manager</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf9f6,#0b1422);--card:light-dark(#ffffff,#122036);--ink:light-dark(#0f1b2b,#e9eef6);--soft:light-dark(#57534d,#a9b6c8);
+--rule:light-dark(#e7e5e4,#22334d);--navy:#21385b;--navy2:#0f1b2b;--gold:light-dark(#96691a,#d8b87d);--goldbg:light-dark(#f3e9d5,#3a2d14);
+--warn:light-dark(#fbeedd,#3a2a12);--warn-ink:light-dark(#7a4a06,#f3c98a);--bad:light-dark(#a32d2d,#ff8a80);--badbg:light-dark(#fbe4e4,#3d1a1a);--ok:light-dark(#1d6b3a,#7fd39b);--okbg:light-dark(#e3f2e8,#15301f);--info:light-dark(#dce6f1,#1b2d48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3vw,34px)}h3{font-size:19px;margin-bottom:8px}
+p{margin:0 0 10px;max-width:72ch}
+.small{font-size:13px;color:var(--soft)}
+header{background:var(--navy2);color:#fff;padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:600 19px/1.1 "Source Serif 4",Georgia,serif}
+.brand i{width:30px;height:30px;border-radius:50%;background:#d8b87d;display:grid;place-items:center;color:#0f1b2b;font:700 15px "Source Sans 3",sans-serif;font-style:normal}
+.brand span{color:#d8b87d;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+nav a{color:#dce6f1;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:#21385b;color:#fff;box-shadow:inset 0 -3px 0 #d8b87d}
+.now{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:#bacce2}
+.now select,.now input{min-height:36px;padding:4px 8px;font-size:15px;background:#21385b;color:#fff;border-color:#37649d}
+.demo{background:var(--goldbg);color:var(--ink);padding:8px max(3vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+main{padding:clamp(18px,3vw,34px) max(3vw,16px);max-width:1360px;margin:0 auto}
+section[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font:600 34px/1.1 "Source Serif 4",Georgia,serif}
+.kpi.alert b{color:var(--bad)}
+[hidden].if-al,[hidden].if-paid{display:none}
+ul{margin:6px 0;padding-left:20px}
+select,input,button,textarea{font:inherit;font-size:16px;color:var(--ink)}
+select,input,textarea{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;min-height:44px}
+button{min-height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--card);padding:8px 14px;cursor:pointer;font-weight:600}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.gold{background:#96691a;border-color:#96691a;color:#fff}
+button.link{border:0;background:none;color:var(--gold);padding:4px;min-height:32px;text-decoration:underline}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #d8b87d;outline-offset:2px}
+label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+label.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);cursor:pointer}label.sw input{width:20px;height:20px;min-height:20px;margin:0;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;margin:1px 2px 1px 0}
+.p-bad{background:var(--badbg);color:var(--bad)}.p-warn{background:var(--warn);color:var(--warn-ink)}.p-ok{background:var(--okbg);color:var(--ok)}.p-info{background:var(--info);color:var(--ink)}.danger{color:var(--bad)!important}
+.nudge{animation:shake .45s 1s 3}.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){.shake,.nudge{animation:none;outline:4px solid #b07a1a}}
+.p-leave{background:#d7efe4;color:#16624a}
+.cell.onlv{background:#eef8f3}
+tr.inact td{color:var(--soft)}
+.acal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.acal .dh{font-size:12px;color:var(--soft);text-align:center;padding:4px 0}
+.acal .cd{min-height:110px;border:1px solid var(--rule);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:3px}
+.acal .cd.wk{background:light-dark(#f3f1ec,#1a2433)}.acal .cd.dim{opacity:.3}.acal .cd.today{outline:2px solid #96691a}
+.acal .n{font-size:12px;font-weight:600}.acal .cl{font-size:11px;color:#1f7a6d;margin-top:auto}
+.acal .ph{font-size:11px;background:#d8b87d;color:#21385b;border-radius:4px;padding:1px 4px}
+.achip{all:unset;box-sizing:border-box;cursor:pointer;display:block;font-size:12px;line-height:1.3;border-left:4px solid var(--pc);background:light-dark(#fff,#16202d);border-radius:4px;padding:3px 5px;box-shadow:0 0 0 1px var(--rule)}
+.achip .hh{float:right;font-weight:600}.achip small{display:block;font-size:11px;margin-top:1px}
+.achip.bad{background:var(--badbg)}.achip.bad small{color:var(--bad)}.achip.warn{background:var(--warn)}.achip.warn small{color:var(--warn-ink)}
+.achip.plan{border-left-style:dashed}.achip:focus-visible{outline:2px solid var(--ink)}
+@media(max-width:700px){.acal{grid-template-columns:1fr}.acal .dh{display:none}}
+.rnav{align-items:center;gap:8px}.rnav select{width:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.smart{margin-bottom:12px}.smart .row{flex-wrap:wrap;gap:8px}#sugNotes ul{margin:6px 0 0 18px;padding:0}#sugNotes p{margin:8px 0 0}
+.needc{margin-top:10px;border:1px solid var(--bad);border-radius:6px;padding:8px 10px;background:var(--badbg)}.needc .row{justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+.cell.sugc{border:2px dashed #3d5fa8;background:light-dark(#eef2fb,#18243a);color:var(--ink)}.cell .sgl{display:block;font-size:11px;font-weight:600;color:#3d5fa8;text-transform:uppercase;letter-spacing:.03em}
+.cover .cv{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--rule);padding:10px 0}.cover .cv.no{opacity:.7}
+table.av select,table.av input{min-height:36px}
+nav .dot{color:#d8b87d;font-size:10px;vertical-align:super}
+.avm{display:inline-block;font-size:11px;line-height:1.3;border-radius:4px;padding:1px 5px;margin-top:2px}
+.av-no{background:light-dark(#e6e3dd,#2a2f38);color:var(--soft);text-decoration:line-through}.av-part{background:var(--warn);color:var(--warn-ink)}
+.av-np{background:light-dark(#f6e9dc,#3a2c1f);color:light-dark(#8a4b14,#e8b98a)}
+.av-pref{background:#d7efe4;color:#16624a;font-weight:600}.av-all{background:light-dark(#eef2fb,#18243a);color:#3d5fa8}
+#avSum{margin-top:16px}#avSum summary{cursor:pointer;padding:4px 0}table.avs td{vertical-align:top}
+.cell.justc{outline:3px solid #1f7a6d;outline-offset:-3px}
+.p-train{background:#f3e6f4;color:#7a2f7f}.cell .p-train{display:block;margin-top:3px}
+fieldset.who{border:1px solid var(--rule);border-radius:6px;padding:6px 10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:12px}
+.savebox{display:inline-flex;align-items:center;gap:8px;margin-right:10px}.savebox .bad{color:#a12c2c;font-weight:600}
+.p-ot{background:#ece4f7;color:#5b3a8c}
+.cell .note{display:block;font-size:12.5px;color:var(--ink-2,#555);line-height:1.3}
+/* roster */
+.ros{border-collapse:separate;border-spacing:0;font-size:13px}
+.ros th,.ros td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px;min-width:84px}
+.ros th:first-child,.ros td:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:120px}
+.ros th.sun,.ros td.sun{background:light-dark(#f3f1ea,#0e1a2c)}
+.ros th.wk2{border-left:3px solid var(--navy)}
+.cell{width:100%;min-height:54px;border:1px dashed transparent;background:none;border-radius:6px;padding:4px;text-align:left;font-weight:400;font-size:13px;line-height:1.3}
+.cell:hover{border-color:var(--rule)}
+.cell.sh{background:var(--info);border:0}
+.cell.sh b{display:block;font-size:14px}
+.cell.target{border-color:#96691a;background:var(--goldbg)}
+.cell.drag{outline:2px dashed #96691a}
+/* clock */
+.kiosk{max-width:760px;margin:0 auto;background:#1c2226;border-radius:28px;padding:18px}
+.scr{background:#f7f9fb;color:#0f1b2b;border-radius:16px;min-height:520px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.scr .top{display:flex;justify-content:space-between;align-items:center;color:#57534d;font-size:14px}
+.scr .tm{font:600 44px/1 "Source Serif 4",Georgia,serif;color:#21385b}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.names button{min-height:84px;font-size:21px;background:#fff;color:#0f1b2b;border:1px solid #cfd6dd}
+.names button small{display:block;font-size:13px;font-weight:400;color:#57534d}
+.dots{font-size:30px;letter-spacing:10px;color:#21385b;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:360px;margin:0 auto;width:100%}
+.pad button{min-height:60px;font-size:22px;background:#fff;color:#0f1b2b;border:1px solid #cfd6dd}
+.err{color:#a32d2d;min-height:1.4em;margin:0;text-align:center}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.acts button{min-height:110px;font-size:26px;color:#fff;border:0}
+.acts button small{display:block;font-size:16px;font-weight:400;opacity:.9}
+.a-in{background:#21385b}.a-out{background:#8a2f2f}.a-bs{background:#96691a}.a-bf{background:#2f6b4f}
+.ghost{background:transparent!important;border:0!important;color:#57534d!important;align-self:flex-start;font-weight:400}
+.msg{font-size:18px;margin:0;color:#0f1b2b}
+.choice{border:2px solid #96691a;background:#faf6ee;border-radius:12px;padding:16px}
+.choice p{color:#0f1b2b}
+.skip{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:#0f1b2b;font-size:18px;font-weight:600;background:#fff;border:1px solid #cfd6dd;border-radius:12px;padding:14px}
+.skip input{width:28px;height:28px;min-height:0}
+.skip span{flex-basis:100%;font-size:14px;font-weight:400;color:#57534d}
+/* dialog */
+dialog{border:1px solid var(--rule);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(460px,92vw)}
+dialog.wide{width:min(1100px,96vw)}
+table.av input[type=time]{min-width:7.5em}
+dialog::backdrop{background:rgb(15 27 43/.45)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.mode{background:var(--goldbg);border:1px solid #d8b87d;border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,Menlo,monospace}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+
+.att td{vertical-align:middle}
+.tlc{min-width:340px;width:46%}
+.scale{position:relative;height:18px;margin-left:52px}
+.scale span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--soft);font-weight:400}
+.tl .lane{display:flex;align-items:center;gap:8px;margin:3px 0}
+.tl .lane>span{width:44px;flex:none;font-size:12px;color:var(--soft);text-align:right}
+.tl .lane>div{position:relative;flex:1;height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/5.75 - 1px),var(--rule) calc(100%/5.75 - 1px) calc(100%/5.75))}
+.tl .lane em{font-size:12px;color:var(--soft);position:absolute;left:4px;top:-1px}
+.tl i{position:absolute;top:0;bottom:0;border-radius:3px}
+.tl .rs{background:light-dark(#bacce2,#37649d)}
+.tl .rb{background:repeating-linear-gradient(45deg,#d8b87d 0 4px,transparent 4px 8px);border:1px solid #d8b87d}
+.tl .cs{background:#21385b}
+:root[data-theme=dark] .tl .cs{background:#dce6f1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .cs{background:#dce6f1}}
+.tl .cx{background:#96691a}
+.tl .cm{background:repeating-linear-gradient(90deg,#a32d2d 0 6px,transparent 6px 10px)}
+.tl .cb{background:#d8b87d}
+.tl .lv{background:repeating-linear-gradient(45deg,#8fabcd 0 4px,transparent 4px 8px)}
+.tl p{margin:4px 0 0 52px;font-size:13px;color:var(--soft);line-height:1.35}
+@media(max-width:600px){.tlc{min-width:0;width:auto}.scale{display:none}.stack td.tlc{padding-inline-start:0}.stack td.tlc::before{display:none}}
+
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{font-size:12px;color:var(--soft);text-align:center;padding:4px 0}
+.cal .cd{min-height:92px;border:1px solid var(--rule);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:3px;background:var(--card,transparent)}
+.cal .cd.out{opacity:.35}.cal .cd.wk{background:light-dark(#f3f1ec,#1a2433)}
+.cal .cd.today{outline:2px solid #96691a}
+.cal .n{font-size:12px;font-weight:600}
+.cal .ph{font-size:11px;background:#d8b87d;color:#21385b;border-radius:4px;padding:1px 4px;line-height:1.25}
+.cal .cd.shut{background:repeating-linear-gradient(45deg,transparent 0 6px,light-dark(#efe6d3,#2a2a22) 6px 12px)}
+.who{font-size:12px;border-radius:4px;padding:1px 5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who.asked{background:transparent!important;color:inherit;border:1px dashed currentColor}
+@media(max-width:700px){.cal .cd{min-height:64px}.cal .who{font-size:10px;padding:0 3px}}
+
+.ah{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:14px 0 6px;font-family:inherit}
+.ah:first-child{margin-top:4px}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{border-top:1px solid var(--rule)}
+.todo li:first-child{border-top:0}
+.todo a,.todo li>span,.todo li{color:inherit;text-decoration:none}
+.todo a,.agrp .todo li{display:flex;align-items:flex-start;gap:10px;padding:9px 2px}
+.todo a:hover{background:light-dark(#f6f3ec,#1a2433)}
+.todo i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px}
+.todo a>span{flex:1;display:flex;flex-direction:column}
+.todo small{color:var(--soft);font-size:14px}
+.todo em{font-style:normal;color:var(--soft);font-size:20px;line-height:1}
+.todo .d{flex:none;width:6.5em;color:var(--soft);font-size:14px;white-space:nowrap}
+.agrp .todo li>span:last-child{flex:1;font-size:14px;line-height:1.35}
+.agrp{border-top:1px solid var(--rule)}
+.agrp summary{cursor:pointer;padding:9px 2px;display:flex;align-items:center;gap:8px;list-style:none}
+.agrp summary::-webkit-details-marker{display:none}
+.agrp summary::after{content:'›';margin-left:auto;color:var(--soft);transition:transform .15s}
+.agrp[open] summary::after{transform:rotate(90deg)}
+.cnt{background:var(--info);border-radius:99px;font-size:12px;padding:0 8px;font-weight:600}
+.tl .clk{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed #1f7a6d;z-index:2}
+.clkt{color:#1f7a6d;font-weight:600}
+.tonight{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- phones (13 Dec 2026): menu on one swipeable line, compact banner, roster as a day-by-day list ---- */
+.rday{display:none}
+.row[hidden]{display:none}
+@media(max-width:700px){
+ header{padding:8px 12px;gap:6px 10px}
+ .brand{font-size:16px}.brand i{width:26px;height:26px;font-size:13px}
+ nav{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -12px;padding:0 12px;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ nav::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap;padding:8px 10px;font-size:14px;flex:none}
+ .now{flex:0 0 100%;gap:4px 6px}.now label{font-size:12px}.now select,.now input{min-height:34px;font-size:14px;max-width:100%}
+ .demo{padding:6px 12px;font-size:13px;gap:6px 10px}
+ .demo>span:first-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .demo button{min-height:38px;padding:6px 12px}
+ main{padding:16px 12px}
+ .kpi b{font-size:26px}
+ .card{padding:12px}
+ #rosCard{display:none}
+ .rday{display:grid;gap:10px}
+ .rday .dcard{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+ .rday .dcard.sun{opacity:.6}
+ .rday h4{margin:0 0 6px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+ .rday .pr{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:start;padding:4px 0;border-top:1px solid var(--rule)}
+ .rday .pr:first-of-type{border-top:0}
+ .rday .cell{width:100%;text-align:left}
+ .rday .cell:empty::after{content:'+ Add shift';color:var(--soft);font-weight:400;font-size:14px}
+ .rday .pill,.rday .cell b{white-space:normal;display:inline-block;max-width:100%}
+ dialog{max-width:96vw}
+}
+
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="brand"><i>B</i><div>Brunswick Health <span>Staff Manager</span></div></div>
+ <nav id="nav" aria-label="Screens">
+</nav>
+ <div class="now"><span id="whoNow" style="color:#bacce2"></span><button type="button" id="signBtn">Sign in</button><select id="viewAs" hidden></select><select id="nowDay" hidden></select><input id="nowTime" type="time" hidden></div>
+</header>
+<div class="demo" id="mgrBar" hidden><span id="fnNote"></span><span class="savebox"><button type="button" id="saveBtn" class="pri">Save</button><span class="small" id="saveMsg" aria-live="polite"></span></span><button type="button" id="backupBtn">Download a backup</button><button type="button" id="restoreBtn">Restore a backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button type="button" id="reset" hidden>x</button></div>
+
+<main>
+<!-- 1 DASHBOARD -->
+<section id="s-dashboard">
+ <div class="head"><div><h2>Today at reception</h2><p class="small" id="dashDate"></p></div></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="grid g2">
+  <div class="card"><h3>Right now</h3><div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Rostered</th><th>Status</th></tr></thead><tbody id="nowRows"></tbody></table></div><div id="tonight" class="tonight"></div></div>
+  <div class="card"><h3>Needs attention this fortnight</h3><div id="attn"></div></div>
+ </div>
+</section>
+
+<!-- 2 ROSTER -->
+<section id="s-roster" hidden>
+ <div class="head"><div><h2 id="rosH">Current fortnight’s roster</h2><p class="small"><b id="rosWhen"></b>. Click a day to add or change a shift. Drag a shift to move it; use Copy in the shift to copy it to other days. Future fortnights, up to two months ahead, are under Upcoming rosters.</p></div>
+  <div class="row"><button type="button" id="copyWeek">Copy week 1 into week 2</button><button type="button" id="copyNext">Copy this fortnight into the next</button></div></div>
+ <div class="row rnav" style="margin-bottom:10px"><button type="button" id="rPrev" aria-label="Earlier fortnight">‹ Earlier</button><label for="rPick" class="sr">Fortnight</label><select id="rPick"></select><button type="button" id="rNext" aria-label="Later fortnight">Later ›</button><span class="small" id="rNote"></span></div>
+ <div class="card smart"><div class="row"><button type="button" class="pri" id="sugGo">Suggest shifts for this fortnight</button><button type="button" id="sugAll" hidden></button><button type="button" id="sugClr" hidden>Clear suggestions</button><button type="button" id="avOpen">Availability and usual hours</button><button type="button" id="pastOpen">Past rosters</button><label for="xMax" class="small" style="display:inline-flex;gap:6px;align-items:center">Handover cross-over<select id="xMax"><option value="0">None</option><option value="10">10 min (default)</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label><button type="button" id="exOpen">Training and assessments</button></div><div id="sugNotes" class="small"></div><div id="coverBar"></div></div>
+ <div id="modeBar"></div>
+ <div class="card scroll" style="padding:0" id="rosCard"><table class="ros" id="ros"></table></div><div class="rday" id="rosDay" aria-label="Roster, day by day"></div>
+ <details id="avSum" class="card" open><summary><b>Everyone’s availability</b></summary><div id="avSumT"></div></details>
+ <div class="small" style="margin-top:10px"><p><b>Meal breaks</b></p><p>Under Award MA000027, if you work more than 5 hours, you're entitled to an unpaid meal break of 30 to 60 minutes. For shifts of 6 hours or less, you can choose to skip your break if we agree.</p><p>We encourage everyone to take their breaks, step away from work and have something to eat. It's important to look after yourself and take a proper break during your shift.</p></div>
+</section>
+
+<!-- 3 CLOCK -->
+<section id="s-clock" hidden>
+ <div class="head"><div><h2>My Clock</h2><p class="small">What the reception computer shows, full screen. Nobody has a PIN yet, so each person chooses one the first time they tap their name. Anyone clocking in for a rostered shift over 5 hours is asked about their meal break.</p></div></div>
+ <div class="kiosk"><div class="scr" id="scr"></div></div>
+</section>
+
+<!-- 4 ATTENDANCE -->
+<section id="s-attendance" hidden>
+ <div class="head"><div><h2>Attendance</h2><p class="small">Rostered times against the clock, up to today. Fix a missing time, record leave, or approve time someone stayed back.</p></div>
+  <div class="row"><label for="fWeek">Week<select id="fWeek"><option value="">Both weeks</option><option value="1">Week 1</option><option value="2">Week 2</option></select></label><label for="fDay">Day<select id="fDay"><option value="">Mon–Sat</option><option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option><option value="4">Thu</option><option value="5">Fri</option><option value="6">Sat</option></select></label><label for="fPerson">Person<select id="fPerson"></select></label><label for="fShow">Show<select id="fShow"><option value="all">All days</option><option value="issues">Only days with an issue</option></select></label></div></div>
+ <div class="card"><div class="acal" id="attCal"></div><p class="small" id="attKey" style="margin:8px 0 0"></p></div>
+ <h3 style="margin:18px 0 8px">Day by day</h3>
+ <div class="card scroll" id="attTblCard"><table class="stack att"><thead><tr><th>Day</th><th class="tlc"><div class="scale"><span style="left:0.00%">8am</span><span style="left:17.39%">10am</span><span style="left:34.78%">12pm</span><span style="left:52.17%">2pm</span><span style="left:69.57%">4pm</span><span style="left:86.96%">6pm</span></div></th><th class="num">Paid hrs</th><th>Issues</th><th></th></tr></thead><tbody id="attRows"></tbody></table></div>
+</section>
+
+<!-- 5 WAGES -->
+<section id="s-wages" hidden>
+ <div class="head"><div><h2>Wage sheets</h2><p class="small"><span id="fnLbl"></span>, worked out from attendance. <button type="button" class="link" id="fnSwitch"></button> Bonus, Saturday rate, overtime, tax and super are all automatic.</p></div>
+  <div class="row"><button type="button" id="approveAll" class="pri">Approve all</button><button type="button" id="csv">Download for Xero (CSV)</button><button type="button" id="gsheet">Download for Google Sheets</button></div></div>
+ <div class="card scroll"><table id="wageTbl"></table></div>
+ <div class="card" style="margin-top:16px"><h3>Back pay</h3><p class="small">Money owed to someone from an earlier pay. It's added to this fortnight's pay, taxed with it, and super is always added.</p>
+  <form id="bpForm" class="row" style="align-items:flex-end"><label for="bp-p">Who<select id="bp-p"></select></label><label for="bp-a">Amount owed ($)<input id="bp-a" type="number" min="0.01" step="0.01" inputmode="decimal" required></label><label for="bp-w" style="flex:1;min-width:200px">Reason<input id="bp-w" type="text" maxlength="120" required placeholder="e.g. Saturday rate short, 21 Nov"></label><button type="submit" class="pri">Add back pay</button></form>
+  <div id="bpList" style="margin-top:8px"></div></div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3 id="slipHead">Pay slip preview</h3><div id="slip"></div></div>
+  <div class="card"><h3>9pm check: pay against the clock</h3><div id="pvc"></div></div>
+ </div>
+ <div class="card" id="exportBox" hidden style="margin-top:16px"><h3 id="exportHead">Export</h3><p class="small" id="exportNote">In the real app this downloads a file. This preview window can't download, so here's the content, with a Copy button.</p><textarea id="exportTxt" readonly aria-label="Export content"></textarea><div class="row" style="margin-top:8px"><button type="button" id="copyExport">Copy</button><span class="small" id="copied"></span></div></div>
+</section>
+
+<!-- WHO'S AWAY -->
+<section id="s-calendar" hidden>
+ <div class="head"><div><h2>Who's away</h2><p class="small" id="calSub"></p></div>
+  <div class="row"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle" style="min-width:10em;text-align:center"></b><button type="button" id="calNext" aria-label="Next month">›</button><button type="button" id="calToday">This month</button></div></div>
+ <div class="card"><div class="cal" id="cal"></div><p class="small" id="calKey" style="margin-top:10px"></p></div>
+</section>
+
+<!-- LEAVE (manager) -->
+<section id="s-leave" hidden>
+ <div class="head"><div><h2>Leave</h2><p class="small">Requests come in from each person's own page. Approving annual leave, paid or unpaid, blocks those dates for everyone else: first come, first served. Staff call you when they are sick, and you add it here.</p></div></div>
+ <div class="grid g2">
+  <div class="card"><h3>Waiting for a decision</h3><div id="lvPending"></div></div>
+  <div class="card"><h3>Add sick leave or other leave</h3><p class="small">When someone calls in sick, add it here. Also for leave agreed in person. It's recorded as soon as you save it. More than one day in a row needs evidence automatically. You can also request evidence for a single day. Staff upload it from their own page.</p>
+   <form id="lvAdd"><div class="fields"><label for="la-p">Person<select id="la-p"></select></label><span></span><label for="la-t">Type<select id="la-t"></select></label><label for="la-pd" class="if-al">Paid or unpaid<select id="la-pd"><option value="paid">Paid (uses annual leave hours)</option><option value="unpaid">Unpaid</option></select></label><label for="la-f">From<input type="date" id="la-f" required></label><label for="la-to">To<input type="date" id="la-to" required></label><label for="la-h" class="if-paid">Paid hours<input type="number" id="la-h" step="0.25" min="0" inputmode="decimal"></label><p class="small if-paid" id="la-hint" style="align-self:end"></p></div><label for="la-n">Note<input id="la-n" autocomplete="off"></label><p class="err" id="la-err" style="text-align:left"></p><button class="pri">Save leave</button></form></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Other days the clinic is closed</h3><p class="small">Read from Cliniko: any all-day block noted “Clinic closed”. These aren't public holidays, so they aren't paid. Anyone who normally works that weekday must choose paid annual leave or unpaid leave.</p><div id="czTbl"></div></div>
+ <div class="card" style="margin-top:16px"><h3>Sick leave</h3><details style="margin-bottom:10px"><summary class="small">Policy shown to staff</summary><p>Employees must notify the Practice Manager as soon as possible if they are unable to attend work due to illness or injury.</p>
+<p>Brunswick Health may request reasonable evidence to support any sick leave absence, including a medical certificate or statutory declaration. This may apply to absences of one day or longer.</p>
+<p>Where evidence is requested, it must be provided as soon as reasonably practicable. Failure to provide satisfactory evidence may result in the absence not being paid as personal leave.</p></details><div id="lvSick"></div></div>
+ <div class="card" style="margin-top:16px"><h3>Annual leave balances</h3><p class="small">Starts from each person's Xero balance on the date entered on the Staff &amp; rates page, adds what they've earned since (4 weeks a year: 0.0769 hours for every ordinary hour, including paid leave, not overtime) and takes off paid annual leave. Casuals don't get annual leave.</p><div id="alTbl"></div></div>
+ <div class="card" style="margin-top:16px"><h3>Personal (sick and carer’s) leave balances</h3><p class="small">Starts from each person's Xero balance on the date entered on the Staff &amp; rates page, adds what they've earned since (10 days a year, the same as Xero: 76 hours a year for a full-time 76-hour fortnight, so 0.0385 hours for every ordinary hour, including paid leave, not overtime) and takes off paid sick or carer’s leave. Casuals don't get personal leave. Unused personal leave isn't paid out when someone leaves.</p><div id="plTbl"></div></div>
+ <div class="card" style="margin-top:16px"><h3>Public holidays</h3><p class="small">The clinic is closed on every public holiday. Each person is paid for it at their average for that weekday over the last 12 weeks of this app's records. Until the app has 12 weeks of records, enter public holiday hours on the Leave page as “Public holiday (not worked)”. Casuals aren't paid. The list is Victoria's: check it each year against Business Victoria.</p><div id="phTbl"></div>
+  
+  <form id="phAdd" class="row" style="margin-top:10px"><label for="ph-d">Date<input type="date" id="ph-d" required></label><label for="ph-n" style="flex:1">Name<input id="ph-n" required autocomplete="off"></label><button class="pri">Add public holiday</button></form></div>
+ <div class="card" style="margin-top:16px"><h3>Approved, coming up</h3><div id="lvApproved"></div></div>
+ <div class="card" style="margin-top:16px"><h3>Declined</h3><div id="lvDeclined"></div></div>
+</section>
+
+<!-- MY ROSTER (staff) -->
+<section id="s-mine" hidden>
+ <div class="head"><div><h2 id="mineHead">My roster and hours</h2><p class="small">Only you and the Practice Manager can see this page. You can't see anyone else's shifts, hours or pay.</p></div></div>
+ <div class="kpis" id="mineKpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+ <div class="card scroll"><table class="stack att"><thead><tr><th>Day</th><th class="tlc">Rostered and clocked</th><th class="num">Paid hrs</th><th>Notes</th></tr></thead><tbody id="mineRows"></tbody></table></div>
+ <div class="card" id="mineLater" style="margin-top:16px"></div>
+</section>
+
+<!-- MY AVAILABILITY (staff) -->
+<section id="s-availability" hidden>
+ <div class="head"><div><h2>My availability</h2><p class="small" id="avIntro">Tell the Practice Manager which days and times you can work, and which you’d prefer. They use it when building the roster and when looking for someone to cover a shift.</p></div></div>
+ <div class="card" id="mineAvail"></div>
+</section>
+
+<!-- TIME OFF (staff) -->
+<section id="s-timeoff" hidden>
+ <div class="head"><div><h2>Time off</h2><p class="small">Request annual leave here. The Practice Manager approves or declines it, and you'll see the answer on this page.</p></div></div>
+ <div class="grid g2">
+  <div class="card" id="myAl"></div>
+  <div class="card"><h3>Request annual leave</h3>
+   <form id="toForm"><div class="fields"><label for="to-t">Type<select id="to-t"></select></label><label for="to-pd" class="if-al">Paid or unpaid<select id="to-pd"><option value="paid">Paid (uses annual leave hours)</option><option value="unpaid">Unpaid</option></select></label><label for="to-f">From<input type="date" id="to-f" required></label><label for="to-to">To<input type="date" id="to-to" required></label><label for="to-h" class="if-paid">Paid hours<input type="number" id="to-h" step="0.25" min="0" inputmode="decimal"></label><p class="small if-paid" id="to-hint" style="align-self:end"></p></div><label for="to-n">Note for the Practice Manager (optional)<input id="to-n" autocomplete="off" placeholder="e.g. happy to swap a shift"></label><p class="err" id="to-err" style="text-align:left"></p><p class="small" id="to-warn"></p><button class="pri" id="to-send">Request annual leave</button></form></div>
+  <div class="card"><h3>Dates not available for annual leave</h3><p class="small">Someone else already has approved leave on these dates. First in, best dressed.</p><div id="toBlocked"></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Personal (sick) leave</h3>
+<p>Employees must notify the Practice Manager as soon as possible if they are unable to attend work due to illness or injury.</p>
+<p>Brunswick Health may request reasonable evidence to support any sick leave absence, including a medical certificate or statutory declaration. This may apply to absences of one day or longer.</p>
+<p>Where evidence is requested, it must be provided as soon as reasonably practicable. Failure to provide satisfactory evidence may result in the absence not being paid as personal leave.</p></div>
+ <div class="card" style="margin-top:16px" id="certCard"><h3>Evidence for sick leave</h3><p class="small">When evidence is requested, upload your medical certificate or statutory declaration here as soon as you can: a photo or a PDF. Only the Practice Manager can see it.</p><div id="certMine"></div></div>
+ <div class="card" style="margin-top:16px"><h3>Days the clinic is closed</h3><p class="small">Only public holidays are paid. On these extra closed days, please choose paid annual leave or unpaid leave for any day you'd normally work.</p><div id="czMine"></div></div>
+ <div class="card" style="margin-top:16px"><h3>My leave</h3><div id="toMine"></div></div>
+</section>
+
+<!-- 6 PEOPLE -->
+<section id="s-people" hidden>
+ <div class="head"><div><h2>Staff &amp; rates</h2><p class="small">Each person's rate is the award rate for their level. On top of it, Monday to Friday, you may pay a bonus per hour. The bonus is discretionary, is worked out automatically from their hours, and has its own line on every pay slip. Saturdays and overtime are paid on the award rate only.</p></div></div>
+ <p class="small" style="margin:0 0 8px">Inactive people (like a casual you rarely call on) are hidden from the roster, clock, attendance and wage sheets.</p><p style="margin:0 0 12px"><label class="sw"><input type="checkbox" id="showInact"> Also show inactive people on the roster, clock, attendance and wages</label></p>
+ <div class="row" style="margin:0 0 12px;gap:8px;flex-wrap:wrap"><button type="button" class="pri" id="addStaff">Add a staff member</button><button type="button" id="chgPw">Change the manager password</button></div><div class="card" style="margin-bottom:12px"><label for="pracList">Practitioners who sometimes lock up (one per line)<textarea id="pracList" rows="3" style="width:100%"></textarea></label></div>
+<div class="card scroll"><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Employment</th><th>Award level</th><th class="num">Award rate</th><th class="num">Bonus / hr (Mon–Fri, discretionary)</th><th class="num">Mon–Fri / hr incl. bonus</th><th class="num">Saturday / hr</th><th>Tax scale</th><th>PIN</th><th>Active</th></tr></thead><tbody id="ppl"></tbody></table></div>
+ <div class="card" style="margin-top:16px"><h3>Pay rules</h3><div class="split" id="rules"></div></div>
+</section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+
+<script>
+{
+/* ---------- fixed reference data ---------- */
+const STAFF0=[];
+const TAX={1:[[188,.15,.15],[371,.2084,11.0185],[515,.179,.1066],[932,.3227,74.1674],[2246,.32,71.6508],[3303,.39,228.8816],[1e9,.47,493.1893]],
+ 2:[[362,0,0],[538,.15,54.3462],[673,.25,108.2135],[721,.17,54.3473],[865,.179,60.8377],[1282,.3227,185.1935],[2596,.32,181.7319],[3653,.39,363.4627],[1e9,.47,655.7704]]};
+const POLICY=`<p><b>Meal breaks</b></p><p>If you work more than 5 hours, you are entitled to a 30 to 60-minute unpaid meal break. We encourage you to step away from work, as it's important to have something to eat and take a proper break.</p><p>Time has been allowed for this in your roster. If you're having difficulty taking your break, please speak with the Practice Manager so arrangements can be made.</p>`;
+const LEAVES=['Annual leave','Personal/sick leave','Public holiday (not worked)','Unpaid leave'];
+// Real date (sessionStorage 'bhsm-now' = test override, e.g. 2027-01-07T17:30). Fortnights start Mon 7 Dec 2026 + 14n.
+const TESTHOST=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),NOW_TEST=TESTHOST&&!!sessionStorage.getItem('bhsm-now'),NOWD=NOW_TEST?new Date(sessionStorage.getItem('bhsm-now')):new Date();
+let FN_OFF=0;const fnFor=off=>{const t=new Date(NOWD.getFullYear(),NOWD.getMonth(),NOWD.getDate()),n=Math.floor(Math.round((t-new Date(2026,11,7))/864e5)/14)-off;return new Date(2026,11,7+14*n)};
+let fnStart=fnFor(0);
+const DAYS=[...Array(14)].map((_,i)=>new Date(fnStart.getFullYear(),fnStart.getMonth(),fnStart.getDate()+i));
+const K=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DK=DAYS.map(K);
+// Key = weekday (1 Mon … 6 Sat). n = weeks they worked that day, of = weeks counted, s/f = usual start/finish
+// (minutes after midnight: most common start, middle finish), gap = usual unpaid break.
+const USUAL={};
+const RF_MAX=4; // fortnights ahead the roster can be built: 4 = about two months (owner, 13 Dec 2026)
+const fnKeys=n=>[...Array(14)].map((_,i)=>K(new Date(fnStart.getFullYear(),fnStart.getMonth(),fnStart.getDate()+14*n+i)));
+const fnShort=()=>{const a=D(DK[0]),b=D(DK[13]),m=d=>d.toLocaleDateString('en-AU',{month:'short'});return a.getDate()+(a.getMonth()!==b.getMonth()?' '+m(a):'')+'–'+b.getDate()+' '+m(b)+' '+b.getFullYear()};
+const fnTitle=n=>{const a=D(fnKeys(n)[0]),b=D(fnKeys(n)[13]),o={day:'numeric',month:'long'};return`${a.toLocaleDateString('en-AU',{weekday:'long',...o})} to ${b.toLocaleDateString('en-AU',{weekday:'long',...o,year:'numeric'})}`};
+let RF=0,RK=fnKeys(0);
+const rosAll=p=>Object.keys(S.ros).filter(x=>x.startsWith(p+'|')).map(x=>x.split('|')[1]).sort();
+const D=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const dname=k=>D(k).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+const dlong=k=>D(k).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dau=k=>D(k).toLocaleDateString('en-AU');
+const isSat=k=>D(k).getDay()===6,isSun=k=>D(k).getDay()===0;
+const T=m=>{if(m==null)return'–';const h=Math.floor(m/60),mm=m%60;return((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' am':' pm')};
+const HH=m=>m==null?'':String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const PT=s=>{if(!s)return null;const[h,m]=s.split(':').map(Number);return h*60+m};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const h2=n=>n.toFixed(2);
+const dur=m=>m<90?m+' min':Math.floor(m/60)+' h '+(m%60)+' min';
+const r2=n=>Math.round(n*100)/100;
+const MB=[['none','No break'],['15','15-minute break'],['30','30-minute break'],['60','60-minute break']];
+const mbTxt=r=>r.mb==null?'':r.mb==='none'?'No break':r.mb+'-minute break';
+const setMb=(r,v)=>{r.mb=v==='none'?'none':+v;r.bl=v==='none'?0:+v;if(r.bl&&r.bs==null)r.bs=Math.round((r.s+r.f)/2/5)*5;if(!r.bl)r.bs=null};
+
+/* ---------- sample state ---------- */
+function seed(){
+ // Victorian public holidays (the list the clinic's Cliniko holiday-block job uses). Check each year.
+ const ph=[['2026-12-25','Christmas Day'],['2026-12-26','Boxing Day'],['2026-12-28','Boxing Day (additional day)'],['2027-01-01','New Year’s Day'],['2027-01-26','Australia Day'],
+  ['2027-03-08','Labour Day'],['2027-03-26','Good Friday'],['2027-03-27','Easter Saturday'],['2027-03-28','Easter Sunday'],['2027-03-29','Easter Monday'],['2027-04-25','ANZAC Day'],
+  ['2027-06-14','King’s Birthday'],['2027-09-24','Friday before the AFL Grand Final (to be confirmed)'],['2027-11-02','Melbourne Cup Day'],
+  ['2027-12-25','Christmas Day'],['2027-12-26','Boxing Day'],['2027-12-27','Christmas Day (additional day)'],['2027-12-28','Boxing Day (additional day)']].map(([d,n])=>({d,n}));
+ return{v:18,bp:[],extra:[],usual:{},avail:{},sug:{},sugN:{},pc:{},hist:{},histWeeks:{},histFrom:null,ph,leave:[],as:null,people:[],ros:{},ev:[],adj:{},ok:{},rules:{ph:'weekday',skip:'approve',earlyPaid:'paid',leaveAt:'award',sat:1.5,ot:1.5,sup:.12},day:'2000-01-01',time:0,slip:null,lastPt:{},pracs:[],lock:null};
+}
+// Until now each version used a new storage key and started again from the seed, wiping what had been typed in.
+// From here there is one key that never changes. Anything typed into an older version is carried across:
+// roster shifts, availability and preferred times, leave, training, clock records, approvals, settings and staff edits.
+// Only facts read from source files (past hours from the workbooks, usual patterns) are refreshed from the new version.
+const STORE='bhsm-data';
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function loadState(){const fresh=seed();let cur=null;try{cur=JSON.parse(localStorage.getItem(STORE))}catch(e){}
+ const olds=[];if(!cur)for(let v=10;v<=18;v++){try{const o=JSON.parse(localStorage.getItem('bhsm-proto-'+v));if(o&&typeof o==='object')olds.push(o)}catch(e){}}
+ const src=cur?[cur]:olds;if(!src.length)return fresh;
+ const base=src[src.length-1],out={...fresh};
+ for(const f of['lock','lastPt','pracs','lastBackup','bp','as','adj','ok','rules','day','time','slip','showInactive','crossMax','sug','sugN','ev','pc','ph'])if(base[f]!==undefined)out[f]=base[f];
+ out.rules={...fresh.rules,...(base.rules||{})};
+ // staff: keep edits (rates, active, PIN set-up), pick up any new fields
+ out.people=fresh.people.map(f=>{const o=(base.people||[]).find(x=>x.id===f.id);return o?{...f,...o}:f});
+ for(const o of base.people||[])if(!out.people.some(x=>x.id===o.id))out.people.push(o);
+ if(cur){for(const f of['ros','avail','leave','extra'])if(cur[f]!==undefined)out[f]=cur[f]}
+ else{ // merge every older version, oldest first, keeping anything that differs from the seed
+  out.ros={...fresh.ros};out.avail=JSON.parse(JSON.stringify(fresh.avail));const lv=new Map(fresh.leave.map(l=>[String(l.id),l])),ex=new Map();
+  for(const o of olds){for(const k in o.ros||{})if(!same(o.ros[k],fresh.ros[k]))out.ros[k]=o.ros[k];
+   for(const p in o.avail||{})for(const d in o.avail[p]){if(p[0]==='_')continue;(out.avail[p]=out.avail[p]||{})[d]=o.avail[p][d]}
+   for(const p in o.avail||{})if(p[0]==='_')out.avail[p]=o.avail[p];
+   for(const l of o.leave||[])lv.set(String(l.id),l);for(const x of o.extra||[])ex.set(String(x.id),x)}
+  out.leave=[...lv.values()];out.extra=[...ex.values()]}
+ out.v=fresh.v;return out}
+let S=loadState();
+// S.staff = the people who are active (or everyone, while 'show inactive' is on); S.people = everyone.
+function liveStaff(){Object.defineProperty(S,'staff',{get(){return S.people.filter(x=>x.active!==false||S.showInactive)},enumerable:false,configurable:true})}
+liveStaff();
+// Saves on every change as well; the Save button is there so it can be done, and seen, on purpose.
+// The pay part of each person (and back pay) is kept out of the plain save and stored encrypted (see the end of the script).
+let KEY=null,SECT=null,SECBUSY=Promise.resolve();const SEC_KEY='bhsm-sec',SECF=['level','award','bonus','sat','scale','alBal','plBal','balAt','xero','fund'];
+function secretOf(){return{people:Object.fromEntries(S.people.map(p=>[p.id,Object.fromEntries(SECF.filter(f=>p[f]!==undefined).map(f=>[f,p[f]]))])),bp:S.bp||[]}}
+function pubView(){return{...S,as:null,bp:[],people:S.people.map(p=>{const o={...p};SECF.forEach(f=>delete o[f]);return o})}}
+function queueSec(){clearTimeout(SECT);SECT=setTimeout(()=>{SECBUSY=SECBUSY.then(writeSecNow).catch(()=>{})},200)}
+const saveNow=()=>{let ok=false;try{const j=JSON.stringify(pubView());if(KEY)queueSec();localStorage.setItem(STORE,j);ok=localStorage.getItem(STORE)===j}catch(e){}
+ const m=document.getElementById('saveMsg');if(m)m.textContent=ok?'Saved '+new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}):'Couldn’t save in this browser (private window?)';
+ if(m)m.className=ok?'small':'small bad';return ok};
+const save=()=>{saveNow()};
+save();
+const P=id=>S.people.find(s=>s.id===id);
+
+/* ---------- the rules engine (one place, reused by every screen) ---------- */
+function day(p,k){
+ const r=S.ros[p+'|'+k]||null,ev=S.ev.filter(e=>e.p===p&&e.d===k).sort((x,y)=>x.t-y.t);
+ let a=S.adj[p+'|'+k]||{};const LV=S.leave.find(l=>l.p===p&&l.status==='approved'&&l.from<=k&&k<=l.to);if(LV&&!a.leave&&(r||lvDayHours(LV,k)>0))a={...a,leave:LV.type,lh:lvDayHours(LV,k)};
+ const past=k<S.day,today=k===S.day,now=S.time;
+ let ci=ev.find(e=>e.a==='IN')?.t??null,co=[...ev].reverse().find(e=>e.a==='OUT')?.t??null;
+ const bsE=ev.find(e=>e.a==='BS'),bfE=bsE?ev.find(e=>e.a==='BF'&&e.t>=bsE.t):null;
+ const plan=ev.find(e=>e.a==='IN')?.plan,skipAsked=!!ev.find(e=>e.a==='IN')?.skip||plan==='skip',blen=bsE?.len||(plan==='b60'?60:plan==='b30'?30:plan==='b15'?15:0)||r?.bl||30;
+ const clockIn=ci,clockOut=co;
+ if(a.in!=null)ci=a.in;if(a.out!=null)co=a.out;
+ const issues=[];let pa=null,pb=null,unpaid=0,ot=0,hrs=0,taken=0;
+ const status=!ev.length?'none':bsE&&!bfE&&co==null?'break':co!=null?'out':'in';
+ if(a.leave){issues.push(['info',a.leave+(a.lh?' · '+a.lh+' h':'')]);return{p,k,r,a,ev,ci,co,clockIn,clockOut,pa,pb,unpaid,ot,hrs:0,issues,status,leave:a.leave,lh:+a.lh||0,taken}}
+ if(!r&&ci==null&&co==null)return null;
+ if(!r)issues.push(['warn','Worked but not on the roster']);
+ if(r&&ci==null){
+  if(phOf(k)&&!a.leave){issues.push(['info','Public holiday: paid at their 12-week average'])}
+  else if(past||(today&&now>r.s+5)){issues.push(['bad',past?'No clock record: absent, or forgot?':'Not clocked in yet: '+dur(now-r.s)+' after start'])}
+  return{p,k,r,a,ev,ci,co,clockIn,clockOut,pa,pb,unpaid,ot,hrs:0,issues,status,taken};
+ }
+ if(r&&ci>r.s+5)issues.push(['warn',`Late ${ci-r.s} min`]);
+ if(bsE){taken=(bfE?bfE.t:(today&&co==null?now:bsE.t+blen))-bsE.t;
+  if(bsE.len&&r&&bsE.len!==r.bl)issues.push(['info',`Chose a ${bsE.len}-min break (rostered ${r.bl?r.bl+' min':'none'})`]);
+  if(bfE?.early)issues.push(['info',`Took ${taken} of ${blen} min break, back early by choice`+(S.rules.earlyPaid==='paid'?' (paid)':' (not paid)')])}
+ if(today&&co==null){if(bsE&&!bfE&&now-bsE.t>blen+10)issues.push(['warn',`On break ${dur(now-bsE.t)}: forgot to tap back in?`]);if(r&&now>r.f+15)issues.push(['warn',`Not clocked out: finish was ${T(r.f)}`])}
+ const end=co??(past&&r?r.f:null);
+ if(co==null&&past)issues.push(['bad','No clock-out: rostered finish used']);
+ pa=r?Math.max(r.s,ci):ci;
+ const isCloser=CLIN[k]!=null&&closerOf(k)===p,pcN=isCloser?S.pc?.[k]:null,cl=isCloser&&!pcN?{last:CLIN[k],exp:CLIN[k]+CLOSE_AFTER}:null;
+ if(ev.some(e=>e.planned))issues.push(['info','Not worked yet: as rostered']);
+ if(pcN)issues.push(['info',`${pcN.who} closed the desk tonight`]);
+ {const o=ev.find(e=>e.a==='OUT'&&e.cx3!=null);if(o)issues.push(o.cx3?['info','Closed early: confirmed 3CX Office Hours override']:['warn','Closed early: didn’t confirm the 3CX Office Hours override'])}
+ const fin=r?(cl?Math.max(r.f,cl.exp):r.f):null; // the closer is paid up to Cliniko's closing time, even past the roster
+ const extraApproved=a.extra&&r&&co!=null&&co>fin;
+ pb=end==null?null:(r?(extraApproved?co:Math.min(fin,end)):end);
+ if(cl&&co!=null){
+  if(co<cl.last)issues.push(['bad',`Clocked off ${T(co)}, before the last patient left`]);
+  else if(co>fin+5&&!a.extra)issues.push(['warn',`Stayed ${co-fin} min after ${fin===r.f?'their rostered finish':'closing time'} (Cliniko: last patient exit ${T(cl.last)}): not paid unless approved`]);
+  else if(co>cl.exp+10)issues.push(['warn',`Clocked off ${T(co)}, ${co-cl.last} min after the last patient left`]);
+  else if(cl.exp>r.f&&co>r.f+5)issues.push(['info',`Paid to ${T(Math.min(co,cl.exp))}: last patient left late`]);
+  else if(co<r.f-5)issues.push(['info',`Closed early: last patient left early`]);
+ }else{
+  if(r&&co!=null&&co>r.f+5&&!a.extra)issues.push(['warn',`Stayed ${co-r.f} min after finish: not paid unless approved`]);
+  if(r&&co!=null&&co<r.f-5)issues.push(['info',`Left ${r.f-co} min early`]);
+ }
+ if(extraApproved)ot=(co-fin)/60;
+ unpaid=taken;
+ if(bfE?.early&&S.rules.earlyPaid==='unpaid')unpaid=Math.max(taken,blen);
+ if(pa!=null&&pb!=null){const span=pb-pa;hrs=Math.max(0,span-unpaid)/60-ot;
+  if(taken<30&&!(today&&co==null)){
+   const ok=S.rules.skip==='standing'||a.skipOk;
+   if(skipAsked&&span<=360)issues.push(ok?['info','No meal break: declined at clock-in'+(S.rules.skip==='standing'?' (standing consent)':' (approved)')]:['warn','Declined meal break at clock-in: needs approval (cl 15.1(c))']);
+   // Over 6 hours: amber, not red. The owner's decision (13 Dec 2026): the break is offered and rostered, the person
+   // may choose to work through it, and they are paid for every minute. It is recorded, not treated as an error.
+   else if(span>360)issues.push(['warn',bsE&&taken?`Opted for a ${taken}-min meal break`:'Opted for no meal break']);
+   else if(span>300)issues.push(['warn',(bsE?`Only a ${taken}-min meal break`:'No meal break')+', and they didn’t decline it at clock-in'])}}
+ hrs=Math.max(0,hrs);
+ const OTD=S.rules.otDay??10,tot=hrs+ot; // hours worked past 10 in one shift are overtime
+ const outH=outsideMin(k,pa,pb)/60; // and so is time outside the award's ordinary hours
+ if(tot>OTD+0.001){const over=tot-OTD;if(over>ot){hrs-=over-ot;ot=over}
+  issues.push(['info',`Worked ${h2(tot)} hours: ${h2(over)} past ${OTD} paid as overtime (award × ${S.rules.ot})`])}
+ if(outH>0.001){if(outH>ot){hrs-=outH-ot;ot=outH}
+  issues.push(['info',`${h2(outH)} h outside ordinary hours (${winTxt(k)}) paid as overtime (award × ${S.rules.ot})`])}
+ return{p,k,r,a,ev,ci,co,clockIn,clockOut,pa,pb,unpaid,ot,hrs,issues,status,taken,cl};
+}
+const daysUpTo=()=>DK.filter(k=>k<=S.day);
+function allDays(p){return daysUpTo().map(k=>day(p,k)).filter(Boolean)}
+function tax(gross,scale){if(!TAX[scale])scale=2;if(!(gross>0))return 0;const x=Math.floor(gross/2)+.99;const b=(TAX[scale]||TAX[2]).find(b=>x<b[0]);return Math.max(0,2*Math.round(b[1]*x-b[2]))}
+function pay(s){
+ const R=S.rules,ds=allDays(s.id);let wk=0,sat=0,ot=0,wkOt=0,brk=0,lv={};
+ for(const d of ds){if(d.leave){lv[d.leave]=(lv[d.leave]||0)+d.lh;continue}
+  if(isSat(d.k))sat+=d.hrs;else{wk+=d.hrs;wkOt+=d.ot}ot+=d.ot;brk+=d.unpaid/60}
+ for(const l of S.leave.filter(l=>l.closure&&l.p===s.id&&l.status==='approved'&&DK.includes(l.from)&&l.from<=S.day))lv[l.type]=r2((lv[l.type]||0)+(l.type==='Unpaid leave'?avgDow(s.id,l.from):l.hours));
+ for(const k of DK){const h=phHours(s.id,k);if(h&&k<=S.day&&!ds.some(d=>d.k===k&&(d.ci!=null||d.hrs>0||d.leave)))lv['Public holiday (12-week average)']=r2((lv['Public holiday (12-week average)']||0)+h)}
+ let exWk=0,exSat=0;for(const x of S.extra.filter(x=>x.p===s.id&&DK.includes(x.k)&&x.k<=S.day)){const h=(x.f-x.s)/60;if(isSat(x.k))exSat+=h;else exWk+=h}
+ const leaveRate=R.leaveAt==='award'?s.award:s.award+s.bonus;
+ const paidLeave=Object.entries(lv).filter(([t])=>t!=='Unpaid leave').reduce((a,[,h])=>a+h,0);
+ // Weekday overtime must never pay less than that hour would have earned as ordinary time plus bonus:
+ // if award × overtime rate is below award + bonus, the bonus tops it up to the difference.
+ const topRate=r2(Math.max(0,s.award+s.bonus-s.award*R.ot)),top=r2(wkOt*topRate);
+ const L={extra:r2(exWk*s.award+exSat*satRate(s)),award:r2(wk*s.award),bonus:r2((wk+exWk)*s.bonus),sat:r2(sat*satRate(s)),ot:r2(ot*s.award*R.ot+top),top,topRate,leave:r2(paidLeave*leaveRate)};
+ // Back pay: money owed from an earlier pay. Taxed with this pay, and super is always paid on it (owner, 14 Dec 2026).
+ const bp=(S.bp||[]).filter(x=>x.p===s.id&&x.fn===DK[0]);L.bp=r2(bp.reduce((a,x)=>a+x.amt,0));
+ const gross=r2(L.award+L.bonus+L.sat+L.ot+L.leave+L.extra+L.bp),t=tax(gross,s.scale),sup=r2((gross-L.ot)*R.sup);
+ const issues=ds.reduce((a,d)=>a+d.issues.filter(i=>i[0]!=='info').length,0);
+ return{s,bp,wk,sat,ot,wkOt,brk,paidLeave,lv,L,exWk,exSat,gross,tax:t,net:r2(gross-t),sup,cost:r2(gross+sup),issues,total:wk+sat+ot+paidLeave+exWk+exSat};
+}
+function beyondClock(){
+ const out=[];
+ for(const s of S.staff)for(const d of allDays(s.id)){if(d.leave||!d.hrs)continue;
+  const w=[];if(d.clockIn==null&&d.ci!=null)w.push('start typed in, no clock-in');else if(d.clockIn!=null&&d.pa!=null&&d.clockIn-d.pa>5)w.push(`paid from ${d.clockIn-d.pa} min before clock-in`);
+  if(d.clockOut==null&&d.pb!=null&&d.k<S.day)w.push('no clock-out');else if(d.clockOut!=null&&d.pb!=null&&d.pb-d.clockOut>5)w.push(`paid ${d.pb-d.clockOut} min past clock-out`);
+  if(w.length)out.push({s,d,w:w.join('; ')})}
+ return out;
+}
+
+/* ---------- shared controls ---------- */
+function renderNow(){$('nowDay').innerHTML=DK.map(k=>`<option value="${k}"${k===S.day?' selected':''}>${dname(k)} ${dau(k).slice(-4)}</option>`).join('');$('nowTime').value=HH(S.time)}
+$('nowDay').onchange=e=>{S.day=e.target.value;C=home0();all()};
+$('nowTime').onchange=e=>{const t=PT(e.target.value);if(t!=null){S.time=t;all()}};
+$('saveBtn').onclick=()=>{const ok=saveNow(),b=$('saveBtn');if(ok){b.textContent='Saved ✓';setTimeout(()=>b.textContent='Save',1500)}};
+$('reset').onclick=()=>{if(!confirm('Reset sample data?\n\nThis deletes everything typed into this prototype in this browser: roster shifts, availability, preferred times, leave and training. It cannot be undone.'))return;S=seed();save();liveStaff();C=home0();renderNow();renderNav();route();all()};
+const pills=is=>is.map(i=>`<span class="pill p-${i[0]}">${esc(i[1])}</span>`).join('');
+const shiftTxt=r=>r?`${T(r.s)}–${T(r.f)}`+(r.bs!=null?` · break ${T(r.bs)}, ${r.bl} min`:r.mb==='none'?' · no break':''):'not rostered';
+
+/* ---------- 1 dashboard ---------- */
+function renderDash(){
+ $('dashDate').textContent=dlong(S.day)+', '+T(S.time);
+ const today=S.staff.map(s=>day(s.id,S.day)).filter(Boolean);
+ const rost=today.filter(d=>d.r),inNow=today.filter(d=>d.status==='in'),brk=today.filter(d=>d.status==='break');
+ const late=today.filter(d=>d.issues.some(i=>/Late|Not clocked/.test(i[1])));
+ const toApprove=S.staff.filter(s=>!S.ok[s.id]).length;
+ const k=[['Rostered today',rost.length],['Clocked in now',inNow.length],['On break',brk.length],['Late or missing',late.length,late.length],['Wage sheets to approve',toApprove,0]];
+ $('kpis').innerHTML=k.map(x=>`<div class="kpi${x[2]?' alert':''}"><span class="small">${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ const st={none:'<span class="pill p-info">Not in</span>',in:'<span class="pill p-ok">In</span>',break:'<span class="pill p-warn">On break</span>',out:'<span class="pill p-info">Gone home</span>'};
+ $('nowRows').innerHTML=today.length?today.map(d=>`<tr><td>${esc(P(d.p).name)}</td><td>${shiftTxt(d.r)}</td><td>${d.leave?'<span class="pill p-info">'+esc(d.leave)+'</span>':st[d.status]}${d.clockIn!=null?' <span class="small">in '+T(d.clockIn)+'</span>':''} ${pills(d.issues.filter(i=>i[0]!=='info'))}</td></tr>`).join(''):'<tr><td colspan="3" class="small">Nobody rostered (the clinic is closed Sundays).</td></tr>';
+ const cn=closerOf(S.day),pcd=S.pc?.[S.day];
+ $('tonight').innerHTML=CLIN[S.day]==null?'':`<p><b>Closing tonight</b><br><span class="small">Cliniko: last patient exit ${T(CLIN[S.day])}.</span><br>${pcd?`<b>${esc(pcd.who)} will close.</b> ${cn?esc(P(cn).name.split(' ')[0])+' can clock off; paid to when they leave.':''} <button type="button" class="link" id="pcUndo">Undo</button>`:`${cn?esc(P(cn).name.split(' ')[0])+' is closing.':''}</p><div class="row"><label for="pcWho" class="small">Prac. will close tonight<select id="pcWho">${PR().map(n=>`<option>${n}</option>`).join('')}</select></label><button type="button" id="pcSet">Prac. will close tonight</button></div>`}${pcd?'</p>':''}`;
+ if($('pcSet'))$('pcSet').onclick=()=>{S.pc=S.pc||{};S.pc[S.day]={who:$('pcWho').value,by:'manager',at:S.time};all()};
+ if($('pcUndo'))$('pcUndo').onclick=()=>{delete S.pc[S.day];all()};
+ const list=[];for(const s of S.staff)for(const d of allDays(s.id))for(const i of d.issues)if(i[0]!=='info'||/by choice/.test(i[1]))list.push({s,d,i});
+ const pend=S.leave.filter(l=>l.status==='pending').length,sick=S.leave.filter(l=>l.type==='Personal/sick leave'&&l.status==='approved'&&l.to>=S.day);
+ const czn=czNeeded(),certs=[...new Map(S.leave.filter(l=>certNeeded(l)&&!sickRun(l).got).map(l=>{const R=sickRun(l);return[l.p+R.a,{l,R}]})).values()];
+ const first=l=>esc(P(l.p).name.split(' ')[0]),when=R=>R.a===R.b?dname(R.a):dname(R.a)+' – '+dname(R.b);
+ const todo=[...certs.map(({l,R})=>R.sent?['info','Check sick leave evidence',`${first(l)} · sick ${when(R)}`]:['warn','Sick leave evidence needed',`${first(l)} · sick ${when(R)}`]),
+  ...sick.map(l=>['bad','Off sick: needs cover',`${first(l)} · ${span(l)}`]),
+  ...(pend?[['warn','Leave requests to decide',`${pend} waiting`]]:[]),
+  ...(czn.length?[['warn','Clinic-closed days: choices missing',`${czn.length} from ${[...new Set(czn.map(x=>x.x.name.split(' ')[0]))].join(', ')}`]]:[])];
+ const byP={};for(const x of list){(byP[x.s.id]=byP[x.s.id]||{s:x.s,items:[]}).items.push(x)}
+ const dot={bad:'var(--bad)',warn:'#b07a1a',info:'#5b7fa8',ok:'var(--ok)'};
+ const ncv=needsCover();
+ $('attn').innerHTML=(ncv.length?`<h4 class="ah">Shifts needing cover</h4><ul class="todo">${ncv.map(key=>{const[p,k]=key.split('|');return`<li><a href="#roster"><i style="background:var(--bad)"></i><span><b>${esc(P(p).name)} · ${dname(k)}</b><small>${shiftTxt(S.ros[key])}: ${esc(awayOn(p,k).type)}</small></span><em>›</em></a></li>`}).join('')}</ul>`:'')+(todo.length?`<h4 class="ah">Leave and sick leave</h4><ul class="todo">${todo.map(t=>`<li><a href="#leave"><i style="background:${dot[t[0]]}"></i><span><b>${t[1]}</b><small>${t[2]}</small></span><em>›</em></a></li>`).join('')}</ul>`:'')
+  +(list.length?`<h4 class="ah">Attendance</h4>${Object.values(byP).map(g=>`<details class="agrp"><summary><b>${esc(g.s.name.split(' ')[0])}</b><span class="cnt">${g.items.length}</span></summary><ul class="todo">${g.items.map(x=>`<li><span class="d">${dname(x.d.k)}</span><i style="background:${dot[x.i[0]]}"></i><span>${esc(x.i[1])}</span></li>`).join('')}</ul></details>`).join('')}<p style="margin-top:8px"><a href="#attendance" class="small">Open attendance ›</a></p>`:'')
+  ||'<p>Nothing needs attention.</p>';
+}
+
+/* ---------- 2 roster ---------- */
+let mode=null,dragKey=null;
+function renderRoster(){RK=fnKeys(RF);
+ $('rosWhen').textContent=fnTitle(RF)+(RF===0?' (this pay fortnight)':'');
+ $('rosH').textContent=RF===0?'Current fortnight’s roster':'Upcoming rosters';document.querySelector('.rnav').hidden=RF===0;
+ $('rPick').innerHTML=[...Array(RF_MAX)].map((_,i)=>i+1).map(n=>`<option value="${n}"${n===RF?' selected':''}>${D(fnKeys(n)[0]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})} – ${D(fnKeys(n)[13]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${n===0?' (now)':''}</option>`).join('');
+ $('rPrev').disabled=RF<=1;$('rNext').disabled=RF===RF_MAX;$('copyNext').disabled=RF===RF_MAX;
+ const sg=sugIn(RF);$('sugAll').hidden=$('sugClr').hidden=!sg.length;$('sugAll').textContent=`Add all ${sg.length} suggested shifts`;
+ const nos=S.people.filter(x=>x.active!==false&&!hasAvail(x.id)).map(x=>x.name);
+ $('sugNotes').innerHTML=(sg.length?`<p>Dashed shifts are suggestions: click one to check and add it, or add them all.</p>`:'<p>Suggestions use each person’s usual days and times from past rosters, skip anyone on approved leave or not available, and fill any gap so someone opens at 8:40 and someone closes (7 pm weekdays, 4 pm Saturdays).</p>')+((S.sugN[RF]||[]).length?`<ul>${S.sugN[RF].map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'')+(nos.length?`<p>Not given their availability yet: ${nos.map(esc).join(', ')}. They’re asked on their own page.</p>`:'');
+ $('avSumT').innerHTML=`<div class="scroll"><table class="stack avs"><thead><tr><th>Who</th>${[1,2,3,4,5,6].map(d=>`<th>${DOWN[d]}</th>`).join('')}<th>Note</th></tr></thead><tbody>${S.staff.map(x=>`<tr><td><b>${esc(x.name)}</b>${hasAvail(x.id)?'':'<br><span class="small">not given yet</span>'}</td>${[1,2,3,4,5,6].map(d=>{const l=avLabel(x.id,d);return`<td>${l?`<span class="avm av-${l[0]}">${esc(l[1])}</span>`:'<span class="small">—</span>'}${usualTxt(x.id,d)?`<br><span class="small">${S.usual[x.id][d].n/S.usual[x.id][d].of>=0.5?'usually':'sometimes'} ${T(S.usual[x.id][d].s).replace(' ','')}–${T(S.usual[x.id][d].f).replace(' ','')}</span>`:''}</td>`}).join('')}<td class="small">${esc(S.avail[x.id]?._note||'')}</td></tr>`).join('')}</tbody></table></div><p class="small">Staff update this on their own page. To change it for them, use “Availability and usual hours”.</p>`;
+ const nc=needsCover();$('coverBar').innerHTML=nc.length?`<div class="needc"><b>Needs cover</b>${nc.map(key=>{const[p,k]=key.split('|');return`<div class="row"><span>${esc(P(p).name)} · ${dname(k)} · ${shiftTxt(S.ros[key])} · ${esc(awayOn(p,k).type)}</span><button type="button" data-cover="${key}">Find cover</button></div>`}).join('')}</div>`:'';
+ const cz=RK.filter(k=>closedOf(k)&&!isSun(k));$('rNote').textContent=(rosMsg?rosMsg+' ':'')+(cz.length?'Clinic closed: '+cz.map(k=>`${dname(k)} (${closedOf(k).n})`).join(', '):'');
+ const tot=p=>RK.reduce((a,k)=>{const r=S.ros[p+'|'+k];return a+(r?(r.f-r.s-r.bl)/60:0)+exH(p,k)},0);
+ $('ros').innerHTML=`<thead><tr><th>Staff</th>${RK.map((k,i)=>`<th class="${isSun(k)?'sun':''}${i===7?' wk2':''}">${dname(k)}${(()=>{const c=crossOn(k);return c.length?`<br><span class="pill p-warn" title="${esc(c.map(x=>`${P(x.a).name} and ${P(x.b).name}: ${durTxt(x.m)}`).join('; '))}">cross-over ${durTxt(Math.max(...c.map(x=>x.m)))}</span>`:''})()}${closedOf(k)?'<br><span class="pill p-info">Clinic closed</span>':''}</th>`).join('')}<th class="num">Hours</th></tr></thead><tbody>${S.staff.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="small">${esc(s.role)}</span></td>${RK.map((k,i)=>{const key=s.id+'|'+k,r=S.ros[key];const lvA=S.leave.find(l=>l.p===s.id&&l.from<=k&&k<=l.to&&l.status!=='declined'),len=r?r.f-r.s:0,long=r&&len>360&&r.mb==null,nob=r&&len>360&&r.mb==='none',mid=r&&len>300&&len<=360&&r.bl<30;
+  return`<td class="${isSun(k)?'sun':''}${i===7?' wk2':''}"><button type="button" class="cell${r?' sh':''}${lvA&&lvA.status==='approved'?' onlv':''}${mode&&!r?' target':''}${!r&&S.sug[key]?' sugc':''}${justCopied.has(key)?' justc':''}" data-key="${key}" ${r?'draggable="true"':''} aria-label="${esc(s.name)} ${dname(k)}: ${r?shiftTxt(r):'no shift'}">${r?`<b>${T(r.s).replace(' ','')}–${T(r.f).replace(' ','')}</b>${rosNote(r,len)}${r.bl&&r.bl<30&&len>300?`<br><span class="pill ${r.mb==15?'p-warn':'p-bad'}">${r.bl}-min break${r.mb==15?': their choice':''} (award: 30–60)</span>`:long?'<br><span class="pill p-bad">choose meal break</span>':nob?'<br><span class="pill p-warn">opted for no break</span>':mid?'<br><span class="pill p-warn">break or agreed skip</span>':''}${r&&rosOt(k,r)>0.001?'<br><span class="pill p-ot">'+h2(rosOt(k,r))+' h overtime</span>':''}${r&&r.assumed?`<br><span class="pill p-warn" title="${esc(r.assumed)}">finish assumed</span>`:''}${r&&r.fromCliniko?'<br><span class="note">close from Cliniko</span>':''}${r&&r.note?`<span class="note">${esc(r.note)}</span>`:''}${r?crossOn(k).filter(x=>x.a===s.id||x.b===s.id).map(x=>`<br><span class="pill p-warn">${x.noMgr?'two on the desk without the Practice Manager':'cross-over'} ${durTxt(x.m)} with ${esc(P(x.a===s.id?x.b:x.a).name)}</span>`).join(''):''}${r&&avClash(s.id,k,r)?`<br><span class="pill p-warn" title="${esc(avLabel(s.id,D(k).getDay())?.[1]||'')}">outside their availability</span>`:''}${lvA?'<br>'+lvPill(lvA):''}${r&&lvA&&lvA.status==='approved'&&k>=S.day?(r.coveredBy?`<br><span class="pill p-info">covered by ${esc(P(r.coveredBy).name)}</span>`:'<br><span class="pill p-bad">needs cover</span>'):''}${closedOf(k)?'<br><span class="pill p-bad">clinic closed</span>':''}`:(!r&&S.sug[key]&&!mode?`<span class="sgl">${S.sug[key].cover?'Suggested cover':'Suggested'}</span><b>${T(S.sug[key].r.s).replace(' ','')}–${T(S.sug[key].r.f).replace(' ','')}</b><span class="note">${esc(S.sug[key].why)}</span>`:'')+(!r&&!S.sug[key]&&!mode&&!closedOf(k)&&!isSun(k)?avTag(s.id,k):'')+(mode?'Paste here':'')+(lvA?lvPill(lvA):'')}${exChips(s.id,k)}</button></td>`}).join('')}<td class="num">${h2(tot(s.id))}</td></tr>`).join('')}</tbody>`;
+ {const rows=[...$('ros').querySelectorAll('tbody tr')].filter(tr=>tr.querySelector('.cell'));const heads=[...$('ros').querySelectorAll('thead th')];
+  $('rosDay').innerHTML=RK.map((k,i)=>{if(isSun(k)&&!rows.some(tr=>S.ros[tr.querySelectorAll('.cell')[i]?.dataset.key]))return'';
+   return`<div class="dcard${isSun(k)?' sun':''}"><h4>${heads[i+1]?.innerHTML||dname(k)}</h4>${rows.map(tr=>{const c=tr.querySelectorAll('.cell')[i];return c?`<div class="pr"><div>${tr.cells[0].innerHTML}</div><div>${c.outerHTML.replace(/ draggable="true"/,'')}</div></div>`:''}).join('')}</div>`}).join('')}
+ $('modeBar').innerHTML=mode?`<div class="mode"><span><b>${mode.move?'Moving':'Copying'}</b> ${esc(P(mode.key.split('|')[0]).name.split(' ')[0])}'s ${shiftTxt(mode.shift)}. Click any empty day${mode.move?'':' (as many as you like)'}.</span><button type="button" id="endMode">Done</button></div>`:'';
+ if(mode)$('endMode').onclick=()=>{mode=null;renderRoster()};
+}
+const rosClick=e=>{const b=e.target.closest('.cell');if(!b)return;const key=b.dataset.key,r=S.ros[key];
+ if(mode&&!r){S.ros[key]={...mode.shift};if(mode.move){delete S.ros[mode.key];mode=null}all();return}
+ editShift(key)};$('ros').addEventListener('click',rosClick);$('rosDay').addEventListener('click',rosClick);
+$('ros').addEventListener('dragstart',e=>{const b=e.target.closest('.cell');if(b){dragKey=b.dataset.key;e.dataTransfer.setData('text/plain',dragKey)}});
+$('ros').addEventListener('dragover',e=>{const b=e.target.closest('.cell');if(b&&!S.ros[b.dataset.key]){e.preventDefault();b.classList.add('drag')}});
+$('ros').addEventListener('dragleave',e=>{e.target.closest('.cell')?.classList.remove('drag')});
+$('ros').addEventListener('drop',e=>{const b=e.target.closest('.cell');if(!b||!dragKey||S.ros[b.dataset.key])return;e.preventDefault();S.ros[b.dataset.key]=S.ros[dragKey];delete S.ros[dragKey];dragKey=null;all()});
+/* ---------- smart roster: usual hours, availability, leave, cover ---------- */
+const DOWN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+// Cross-over: two people at the desk at once. More than an hour is flagged (owner, 13 Dec 2026).
+const crossMax=()=>S.crossMax??10;
+const workIv=r=>r.bl&&r.bs!=null?[[r.s,r.bs],[r.bs+r.bl,r.f]]:[[r.s,r.f]];
+const ovl2=(a,b)=>workIv(a).reduce((t,x)=>t+workIv(b).reduce((u,y)=>u+Math.max(0,Math.min(x[1],y[1])-Math.max(x[0],y[0])),0),0);
+const durTxt=m=>m<60?`${m} min`:`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`;
+// Pairs on day k who overlap by more than an hour. Uses the roster, or a suggestion where nothing is rostered.
+function crossOn(k){const on=S.people.map(x=>({p:x.id,r:S.ros[x.id+'|'+k]||S.sug[x.id+'|'+k]?.r})).filter(o=>o.r&&!awayOn(o.p,k)),out=[];
+ for(let i=0;i<on.length;i++)for(let j=i+1;j<on.length;j++){const m=ovl2(on[i].r,on[j].r),mgr=P(on[i].p).role==='Practice manager'||P(on[j].p).role==='Practice manager';if(m>(mgr?crossMax():0))out.push({a:on[i].p,b:on[j].p,m,noMgr:!mgr})}return out}
+// Training, staff assessments and staff meetings: paid on top of desk shifts (owner, 13 Dec 2026).
+// Not desk cover, so never part of the cross-over or opening/closing checks. Paid as ordinary time
+// (award, plus the bonus on weekdays; the Saturday rate on Saturdays).
+const EXK=['Training','Staff assessment','Staff meeting'];
+const exOn=(p,k)=>S.extra.filter(x=>x.p===p&&x.k===k);
+const exH=(p,k)=>exOn(p,k).reduce((a,x)=>a+(x.f-x.s)/60,0);
+const exChips=(p,k)=>exOn(p,k).map(x=>`<span class="pill p-train">${esc(x.kind)} ${T(x.s).replace(' ','')}–${T(x.f).replace(' ','')}</span>`).join('');
+function openExtra(pre){$('dlg').classList.add('wide');const ks=[...DK,...[...Array(RF_MAX)].flatMap((_,i)=>fnKeys(i+1))].filter(k=>!isSun(k));const list=S.extra.slice().sort((a,b)=>(a.k+a.s).localeCompare(b.k+b.s));
+ $('dlgForm').innerHTML=`<h3>Training and staff assessments</h3><p class="small">Time the Practice Manager, or anyone they train or assess, spends on training, assessments or staff meetings. It is paid on top of their desk shift, as ordinary time, and isn’t counted as cover at the desk.</p>
+  <div class="fields"><label for="x-k">What<select id="x-k">${EXK.map(t=>`<option>${t}</option>`).join('')}</select></label><label for="x-d">Day<select id="x-d">${ks.map(k=>`<option value="${k}"${k===(pre||'')?' selected':''}>${dname(k)}</option>`).join('')}</select></label>
+  <label for="x-s">Start<input type="time" id="x-s" value="16:00"></label><label for="x-f">Finish<input type="time" id="x-f" value="17:00"></label></div>
+  <fieldset class="who"><legend class="small">Who is paid for it</legend>${S.people.map(x=>`<label class="sw"><input type="checkbox" data-xp="${x.id}"${x.role==='Practice manager'?' checked':''}> ${esc(x.name)}</label>`).join(' ')}</fieldset>
+  <label for="x-n">Note (optional)<input id="x-n" placeholder="e.g. Cliniko refresher, 6-month review"></label>
+  <div class="row" style="margin-top:8px"><button type="button" class="pri" id="x-add">Add</button><span class="small" id="x-msg"></span></div>
+  <h4 style="margin:16px 0 4px">Booked</h4><div id="x-list">${list.length?`<div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Who</th><th>What</th><th>Time</th><th class="num">Hours</th><th></th></tr></thead><tbody>${list.map(x=>`<tr><td>${dname(x.k)}</td><td>${esc(P(x.p).name)}</td><td>${esc(x.kind)}${x.note?`<br><span class="small">${esc(x.note)}</span>`:''}</td><td>${T(x.s)}–${T(x.f)}</td><td class="num">${h2((x.f-x.s)/60)}</td><td><button type="button" class="link danger" data-xdel="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="small">Nothing booked yet.</p>'}</div>
+  <div class="row" style="margin-top:12px"><button value="cancel" class="pri">Done</button></div>`;
+ $('x-add').onclick=()=>{const st=PT($('x-s').value),fi=PT($('x-f').value),who=[...document.querySelectorAll('[data-xp]:checked')].map(c=>c.dataset.xp);
+  if(st==null||fi==null||fi<=st){$('x-msg').textContent='Put in a start and a finish.';return}if(!who.length){$('x-msg').textContent='Tick who is paid for it.';return}
+  for(const p of who)S.extra.push({id:Date.now()+Math.random(),p,k:$('x-d').value,kind:$('x-k').value,s:st,f:fi,note:$('x-n').value.trim()});save();openExtra($('x-d').value)};
+ $('x-list').onclick=e=>{const b=e.target.closest('[data-xdel]');if(!b)return;S.extra=S.extra.filter(x=>String(x.id)!==b.dataset.xdel);save();openExtra(pre)};
+ $('dlg').onclose=()=>all();if(!$('dlg').open)$('dlg').showModal()}
+const OPEN=520,closeT=k=>isSat(k)?960:1140; // plan for 8:40 am to 7:00 pm weekdays, 4:00 pm Saturdays
+const fnOf=k=>Math.floor(Math.round((D(k)-D(DK[0]))/864e5)/14);
+const avOf=(p,dw)=>S.avail[p]?.[dw]||null;
+// Part of a day someone can't work: [from, until] in minutes, or null.
+const blk=a=>a&&a.st!=='no'&&a.st!=='all'&&a.st!=='np'&&a.nf!=null&&a.nt!=null&&a.nt>a.nf?[a.nf,a.nt]:null;
+const hitsBlk=(s,f,b)=>!!b&&s<b[1]&&f>b[0];
+// Shorten a shift so it misses the unavailable time; null if nothing sensible is left.
+// Short availability label for one person on one day, for the roster.
+function avLabel(p,dw){const a=avOf(p,dw);if(!a)return null;const b=blk(a),pf=prefShift(a),ps=pf?`, prefers ${T(pf[0]).replace(' ','')}–${T(pf[1]).replace(' ','')}`:'';const l=avLabel0(a,b);return l?[l[0],l[1]+ps]:pf?['all','Prefers '+ps.slice(10)]:null}
+function avLabel0(a,b){
+ return a.st==='no'?['no','Not available']:b?['part',`Not available ${T(b[0]).replace(' ','')}–${T(b[1]).replace(' ','')}`]:a.st==='np'?['np','Not preferred']:a.st==='pref'?['pref','Prefers this day']:a.st==='all'?['all','Available all day']:a.st==='ok'?['all','Available']:null}
+const prefShift=a=>a&&a.st!=='no'&&a.ps!=null&&a.pe!=null&&a.pe>a.ps?[a.ps,a.pe]:null;
+const avTag=(p,k)=>{const l=avLabel(p,D(k).getDay());return l?`<span class="avm av-${l[0]}">${esc(l[1])}</span>`:''};
+const avClash=(p,k,r)=>{const a=avOf(p,D(k).getDay());return!!a&&(a.st==='no'||hitsBlk(r.s,r.f,blk(a)))};
+function trimBlk(s,f,b){if(!hitsBlk(s,f,b))return[s,f];if(b[0]<=s&&b[1]>=f)return null;if(b[0]<=s)return[b[1],f];if(b[1]>=f)return[s,b[0]];return b[0]-s>=f-b[1]?[s,b[0]]:[b[1],f]}
+const awayOn=(p,k)=>S.leave.find(l=>l.p===p&&l.from<=k&&k<=l.to&&l.status==='approved'&&!l.closure);
+const hasAvail=p=>Object.keys(S.avail[p]||{}).some(x=>/^\d$/.test(x));
+const fnHours=(p,k)=>fnKeys(fnOf(k)).reduce((a,x)=>{const r=S.ros[p+'|'+x]||S.sug[p+'|'+x]?.r;return a+(r?(r.f-r.s-r.bl)/60:0)},0);
+const usualTxt=(p,dw)=>{const u=S.usual[p]?.[dw];return u?`${T(u.s)}–${T(u.f)}, ${u.n} of ${u.of} wks`:''};
+// Everyone who could work day k from s to f, best first. "bad" lists reasons they can't.
+function cands(k,s,f,excl){const dw=D(k).getDay();
+ return S.people.filter(x=>x.id!==excl&&!S.ros[x.id+'|'+k]&&!S.sug[x.id+'|'+k]).map(x=>{const a=avOf(x.id,dw),u=S.usual[x.id]?.[dw],lv=awayOn(x.id,k),why=[],bad=[];let sc=0;
+  if(lv)bad.push('On '+lv.type.toLowerCase());
+  if(a?.st==='no')bad.push('Not available '+DOWL[dw]+'s'+(a.why?' ('+a.why+')':''));
+  else if(hitsBlk(s,f,blk(a)))bad.push(`Not available ${T(a.nf)}–${T(a.nt)}`);
+  if(a?.st==='pref'){why.push('Prefers '+DOWL[dw]+'s');sc+=30}else if(a?.st==='np'){why.push('Would rather not work '+DOWL[dw]+'s');sc-=25}else if(a?.st==='all'){why.push('Available all day '+DOWL[dw]+'s');sc+=12}else if(a?.st==='ok'){why.push('Available part of '+DOWL[dw]+'s');sc+=10}else if(!hasAvail(x.id))why.push('Hasn’t given availability yet');
+  if(u){why.push(`Usually works ${DOWL[dw]}s (${u.n} of ${u.of} weeks)`);sc+=20*u.n/u.of}
+  {const pf=prefShift(a);if(pf){why.push(`Prefers ${T(pf[0])}–${T(pf[1])}`);if(s>=pf[0]-30&&f<=pf[1]+30)sc+=10}}
+  const fh=fnHours(x.id,k);why.push(h2(fh)+' h rostered that fortnight');sc-=fh/4;
+  if((f-s)/60>10)bad.push('Over 10 hours');
+  if(x.active===false){why.push('Inactive: will be made active');sc-=15}
+  return{p:x.id,sc,why,bad}}).sort((a,b)=>(a.bad.length-b.bad.length)||b.sc-a.sc)}
+// Who is at the desk on day k (rostered or suggested, and not away), as time ranges.
+function deskOn(k){const iv=[];for(const x of S.people){const r=S.ros[x.id+'|'+k]||S.sug[x.id+'|'+k]?.r;if(!r||awayOn(x.id,k))continue;
+  if(r.bl&&r.bs!=null)iv.push([r.s,r.bs],[r.bs+r.bl,r.f]);else iv.push([r.s,r.f])}return iv.sort((a,b)=>a[0]-b[0])}
+// Times nobody is at the desk between opening and closing (gaps of 15 minutes or less are ignored).
+function gapsOn(k){const iv=deskOn(k),out=[],end=closeT(k)-20;let t=OPEN;
+ for(const[a,b]of iv){if(a>t+15)out.push([t,Math.min(a,closeT(k))]);t=Math.max(t,b);if(t>=end)break}
+ if(t<end)out.push([t,closeT(k)]);return out.filter(([a,b])=>b-a>15)}
+// Fill a fortnight: usual hours first, then cover any gap (sick, on leave, not available).
+function suggest(n){const ks=fnKeys(n),notes=[];for(const x of Object.keys(S.sug))if(ks.includes(x.split('|')[1]))delete S.sug[x];
+ for(const k of ks){const dw=D(k).getDay();if(dw===0||closedOf(k)||k<S.day)continue;
+  // One person per slot: weekdays a morning (opens) and an afternoon (closes); Saturdays one person.
+  // Slots someone is already rostered in are left alone. Best = prefers the day, usually works it, fewest hours so far.
+  const slot=r=>dw===6?'sat':r.s<720?'am':'pm',taken=new Set(),pool={};
+  for(const x of S.people){const r=S.ros[x.id+'|'+k];if(r&&!awayOn(x.id,k))taken.add(slot(r))}
+  for(const x of S.staff){const key=x.id+'|'+k,a=avOf(x.id,dw),pref=a?.st==='pref';let u=S.usual[x.id]?.[dw];if(S.ros[key])continue;
+   // Regular on this day (half the weeks or more), or has said it's a preferred day.
+   const pf=prefShift(a);if(!(u&&u.n/u.of>=0.5)&&!pref&&!pf)continue;
+   if(!u)u={s:dw===6?OPEN:840,f:closeT(k),gap:0,n:0,of:0};if(pf)u={...u,s:pf[0],f:pf[1],pf:true};
+   const lv=awayOn(x.id,k);
+   if(lv){notes.push(`${x.name} usually works ${DOWL[dw]}s but is on ${lv.type.toLowerCase()} ${dname(k)}.`);continue}
+   if(a?.st==='no'){notes.push(`${x.name} usually works ${DOWL[dw]}s but has said they’re not available.`);continue}
+   let st=u.s,fi=u.f;const tr=trimBlk(st,fi,blk(a));if(!tr||tr[1]-tr[0]<120){notes.push(`${x.name} usually works ${DOWL[dw]}s but isn’t available ${T(a.nf)}–${T(a.nt)}.`);continue}
+   if(tr[0]!==st||tr[1]!==fi)notes.push(`${x.name}’s usual ${DOWL[dw]} shift shortened to ${T(tr[0])}–${T(tr[1])}: not available ${T(a.nf)}–${T(a.nt)}.`);[st,fi]=tr;
+   const r={s:st,f:fi,bl:u.gap||0,bs:u.gap?840:null};if(fi-st>300)r.mb=u.gap?u.gap:'none';
+   const sc=(pref?30:a?.st==='np'?-25:0)+(pf?10:0)+(u.of?20*u.n/u.of:0)-fnHours(x.id,k)/4;
+   const why=(pref?`Prefers ${DOWL[dw]}s. `:a?.st==='np'?`Would rather not work ${DOWL[dw]}s, but usually does. `:'')+(u.pf?`Their preferred shift`:u.of?`Usual ${DOWL[dw]} hours (${u.n} of ${u.of} weeks)`:`Standard ${dw===6?'Saturday':'afternoon'} hours`);
+   (pool[slot(r)]=pool[slot(r)]||[]).push({key,r,sc,why})}
+  for(const[sl,L]of Object.entries(pool)){if(taken.has(sl))continue;L.sort((x,y)=>y.sc-x.sc);const b=L[0];S.sug[b.key]={r:b.r,why:b.why+(L.length>1?`. Also usually works this day: ${L.slice(1).map(o=>P(o.key.split('|')[0]).name).join(', ')}`:'')}}
+  {const amK=S.people.map(x=>x.id+'|'+k).find(key=>{const r=S.ros[key]||S.sug[key]?.r;return r&&r.s<720&&!awayOn(key.split('|')[0],k)}),pmK=S.people.map(x=>x.id+'|'+k).find(key=>S.sug[key]&&!S.ros[key]&&S.sug[key].r.s>=720);
+   if(amK&&pmK&&dw!==6){const am=S.ros[amK]||S.sug[amK].r,pm=S.sug[pmK].r,m=ovl2(am,pm);
+    if(m>crossMax()){let ns=Math.max(pm.s,am.f-crossMax());while(ovl2(am,{...pm,s:ns})>crossMax()&&ns<pm.f-120)ns+=5;ns=Math.min(ns,pm.f-120);if(ns>pm.s){pm.s=ns;if(pm.f-pm.s<=300)delete pm.mb;S.sug[pmK].why+=`. Start moved to ${T(ns)} ${crossMax()?`to keep the cross-over with ${P(amK.split('|')[0]).name} to ${durTxt(crossMax())}`:`so it starts as ${P(amK.split('|')[0]).name} finishes (no cross-over)`}`}}}}
+  for(let i=0;i<4;i++){const g=gapsOn(k)[0];if(!g)break;const[gs,ge]=g;
+   // A gap of 90 minutes or less next to a suggested shift: lengthen that shift rather than call someone in.
+   const near=ge-gs<=90&&Object.keys(S.sug).filter(x=>x.endsWith('|'+k)).map(x=>[x,S.sug[x]]).find(([x,g2])=>{const r=g2.r,a=avOf(x.split('|')[0],dw),nf=ge>=closeT(k)-20?closeT(k):ge;
+    return(Math.abs(r.f-gs)<=15&&nf-r.s<=600&&!hitsBlk(r.s,nf,blk(a)))||(Math.abs(r.s-ge)<=15&&r.f-gs<=600&&!hitsBlk(gs,r.f,blk(a)))});
+   if(near){const[x,g2]=near,r=g2.r;if(Math.abs(r.f-gs)<=15){r.f=ge>=closeT(k)-20?closeT(k):ge;g2.why+=`. Finish moved to ${T(r.f)} so the desk is covered to close`}else{r.s=gs;g2.why+=`. Start moved to ${T(r.s)} to open`}
+    if(r.f-r.s>300&&r.mb==null)r.mb=r.bl?r.bl:'none';continue}
+   const c=cands(k,gs,ge).find(c=>!c.bad.length);
+   if(!c){notes.push(`${dname(k)}: nobody available ${T(gs)}–${T(ge)}. Ask someone, or change a shift by hand.`);break}
+   const a=avOf(c.p,dw),pf2=prefShift(a),u=pf2?{s:pf2[0],f:pf2[1]}:S.usual[c.p]?.[dw];let st=gs,fi=ge;
+   if(u){st=Math.min(st,Math.max(u.s,gs));fi=Math.max(fi,u.f)}
+   if(ge>=closeT(k)-20)fi=Math.max(fi,closeT(k));
+   if(fi-st<180)st=Math.max(OPEN,fi-180);
+   {const tr=trimBlk(st,fi,blk(a));if(tr)[st,fi]=tr}
+   const r={s:st,f:fi,bl:0,bs:null};if(fi-st>300)r.mb='none';
+   S.sug[c.p+'|'+k]={r,why:`Covers ${T(gs)}–${T(ge)}. ${c.why.slice(0,2).join('. ')}.`,cover:true}}}
+ S.sugN[n]=[...new Set(notes)]}
+const sugIn=n=>Object.keys(S.sug).filter(x=>fnKeys(n).includes(x.split('|')[1]));
+function acceptSug(key){const g=S.sug[key];if(!g)return;S.ros[key]={...g.r};const pp=P(key.split('|')[0]);if(pp.active===false)pp.active=true;delete S.sug[key]}
+// Rostered shifts (today or later) whose person is now sick or on leave, with nobody taking over.
+const needsCover=()=>Object.keys(S.ros).filter(key=>{const[p,k]=key.split('|');return k>=S.day&&awayOn(p,k)&&!S.ros[key].coveredBy&&!closedOf(k)}).sort((a,b)=>a.split('|')[1]<b.split('|')[1]?-1:1);
+function findCover(key){const[p,k]=key.split('|'),r=S.ros[key],lv=awayOn(p,k),cs=cands(k,r.s,r.f,p);
+ $('dlgForm').innerHTML=`<h3>Cover for ${esc(P(p).name)} · ${dname(k)}</h3><p class="small">${esc(P(p).name)} is on ${esc(lv?lv.type.toLowerCase():'leave')}. Their shift: ${shiftTxt(r)}. Best match first: people who prefer or usually work this day, and have fewer hours that fortnight.</p>
+  <div class="cover">${cs.map(c=>`<div class="cv${c.bad.length?' no':''}"><div><b>${esc(P(c.p).name)}</b>${P(c.p).type==='Casual'?' <span class="small">casual</span>':''}<br><span class="small">${c.why.map(esc).join(' · ')}</span>${c.bad.length?`<br><span class="small" style="color:var(--bad)">${c.bad.map(esc).join(' · ')}</span>`:''}</div><button value="give:${c.p}"${c.bad.length?'':' class="pri"'}>Give them this shift</button></div>`).join('')||'<p>Everyone is already rostered that day.</p>'}</div>
+  <div class="row" style="margin-top:12px"><button value="cancel" formnovalidate>Close</button></div>`;
+ $('dlg').onclose=()=>{const v=$('dlg').returnValue||'';if(v.startsWith('give:')){const c=v.slice(5),pp=P(c);S.ros[c+'|'+k]={...cleanShift(r),note:`Covering for ${P(p).name}`};delete S.ros[c+'|'+k].coveredBy;S.ros[key].coveredBy=c;if(pp.active===false)pp.active=true;all()}};
+ $('dlg').showModal()}
+// Availability per weekday: Preferred / Available / Not available, with optional times.
+const AVS=[['','Not given'],['pref','Preferred day'],['all','Available all day'],['ok','Available part of the day'],['np','Not preferred'],['no','Not available all day']];
+function availRows(p){return[1,2,3,4,5,6].map(dw=>{const a=avOf(p,dw)||{},off=a.st==='no'||a.st==='all'||a.st==='np';return`<tr><td><b>${DOWL[dw]}</b>${usualTxt(p,dw)?`<br><span class="small">Usually ${usualTxt(p,dw)}</span>`:''}</td><td><select data-av="${p}|${dw}|st" aria-label="${DOWL[dw]}">${AVS.map(([v,t])=>`<option value="${v}"${(a.st||'')===v?' selected':''}>${t}</option>`).join('')}</select></td><td><input type="time" data-av="${p}|${dw}|nf" value="${HH(a.nf)}" aria-label="${DOWL[dw]}: not available from"${off?' disabled':''}></td><td><input type="time" data-av="${p}|${dw}|nt" value="${HH(a.nt)}" aria-label="${DOWL[dw]}: not available until"${off?' disabled':''}></td><td><input type="time" data-av="${p}|${dw}|ps" value="${HH(a.ps)}" aria-label="${DOWL[dw]}: preferred start"${a.st==='no'?' disabled':''}></td><td><input type="time" data-av="${p}|${dw}|pe" value="${HH(a.pe)}" aria-label="${DOWL[dw]}: preferred finish"${a.st==='no'?' disabled':''}></td><td>${dw<=5?`<button type="button" class="link" data-avcopy="${p}|${dw}">Copy to Mon–Fri</button>`:''}</td></tr>`}).join('')}
+const availTable=p=>`<div class="scroll"><table class="stack av"><thead><tr><th>Day</th><th>Can you work?</th><th>Not available from</th><th>Until</th><th>Preferred start</th><th>Preferred finish</th><th></th></tr></thead><tbody>${availRows(p)}</tbody></table></div><label for="avn-${p}" class="small" style="margin-top:8px">Anything else (e.g. uni on Tuesdays, away in March)<input id="avn-${p}" data-avn="${p}" value="${esc(S.avail[p]?._note||'')}"></label>`;
+const avRefresh=()=>{if($('avDlg'))$('avDlg').innerHTML=availAll();if(!isMgr())renderMine();renderMyAvail();renderNav();route();renderRoster();save()};
+// Copy one weekday's answer (availability, unavailable time, preferred shift) to every other weekday.
+document.addEventListener('click',e=>{const b=e.target.closest('[data-avcopy]');if(!b)return;const[p,dw]=b.dataset.avcopy.split('|'),src=S.avail[p]?.[dw];S.avail[p]=S.avail[p]||{};
+ for(let d=1;d<=5;d++){if(String(d)===dw)continue;if(src)S.avail[p][d]=JSON.parse(JSON.stringify(src));else delete S.avail[p][d]}S.avail[p]._at=S.day;avRefresh()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.av){const[p,dw,fld]=t.dataset.av.split('|');S.avail[p]=S.avail[p]||{};const a=S.avail[p][dw]={...(S.avail[p][dw]||{})};
+  if(fld==='st'){if(t.value)a.st=t.value;else delete a.st;if(a.st==='all'||a.st==='no'||a.st==='np'){delete a.nf;delete a.nt}if(a.st==='no'){delete a.ps;delete a.pe}}else{const v=PT(t.value);if(v==null)delete a[fld];else a[fld]=v}
+  if(!a.st&&a.nf==null&&a.nt==null&&a.ps==null&&a.pe==null)delete S.avail[p][dw];S.avail[p]._at=S.day;
+  avRefresh()}
+ if(t.dataset.avn){const p=t.dataset.avn;S.avail[p]=S.avail[p]||{};S.avail[p]._note=t.value.trim();save()}});
+const availAll=()=>S.people.map(x=>`<h4 style="margin:14px 0 4px">${esc(x.name)}${x.active===false?' <span class="small">(inactive)</span>':''}${hasAvail(x.id)?'':' <span class="pill p-warn">not given yet</span>'}</h4>${availTable(x.id)}`).join('');
+function openAvail(){$('dlg').classList.add('wide');$('dlgForm').innerHTML=`<h3>Availability and usual hours</h3><p class="small">What each person has told you. Staff fill this in on their own page; you can also change it here after a phone call. “Usually” comes from the last 12 weeks of wage sheets.</p><div id="avDlg">${availAll()}</div><div class="row" style="margin-top:12px"><button value="cancel" class="pri">Done</button></div>`;$('dlg').onclose=()=>{$('dlg').classList.remove('wide');all()};$('dlg').showModal()}
+// 'PH' = paid public holiday. From 7 Dec on, the app's own roster is used instead.
+const PAST={};
+const PAST_FROM='2026-09-14';
+// Annual leave in those weeks, from the Xero leave history the owner supplied (sick leave is never shown).
+const PAST_AL=[];
+const pastAL=(p,k)=>PAST_AL.some(([q,f,t])=>q===p&&f<=k&&k<=t)||S.leave.some(l=>l.p===p&&l.type==='Annual leave'&&l.status==='approved'&&!l.closure&&l.from<=k&&k<=l.to&&k<S.day);
+let justCopied=new Set(),rosMsg='';
+let pastWk=null;
+const wkStart=k=>{const d=D(k);d.setDate(d.getDate()-((d.getDay()+6)%7));return K(d)};
+const addDays=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return K(d)};
+const pastWeeks=()=>{const out=[];for(let k=PAST_FROM;k<=wkStart(S.day);k=addDays(k,7))out.push(k);return out};
+// One person, one day: {s,f,gap,ph} from the workbooks before 7 Dec, from the roster after.
+function pastDay(p,k){if(k>=DK[0]){const r=S.ros[p+'|'+k];return r?{s:r.s,f:r.f,gap:r.bl||0,bs:r.bs}:null}
+ const v=PAST[p]?.[k];return v==='PH'?{ph:true}:v?{s:v[0],f:v[1],gap:v[2]}:null}
+function openPast(){$('dlg').classList.add('wide');const wks=pastWeeks();if(!pastWk||!wks.includes(pastWk))pastWk=wks[wks.length-1];
+ const days=[0,1,2,3,4,5].map(i=>addDays(pastWk,i)),ppl=S.people.filter(x=>days.some(k=>pastDay(x.id,k))||x.active!==false);
+ const tgt=[...Array(RF_MAX)].map((_,i)=>i+1).flatMap(n=>[fnKeys(n)[0],fnKeys(n)[7]]);
+ $('dlgForm').innerHTML=`<h3>Past rosters</h3><p class="small">Pick a week to see who worked and when. Weeks come from this app’s roster.</p>
+  <div class="row rnav" style="margin-bottom:10px"><button type="button" id="pPrev"${pastWk===wks[0]?' disabled':''}>‹ Earlier</button><label for="pPick" class="sr">Week</label><select id="pPick">${wks.map(k=>`<option value="${k}"${k===pastWk?' selected':''}>Week of ${D(k).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select><button type="button" id="pNext"${pastWk===wks[wks.length-1]?' disabled':''}>Later ›</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Who</th>${days.map(k=>`<th>${dname(k)}</th>`).join('')}<th class="num">Hours</th></tr></thead><tbody>${ppl.map(x=>{let tot=0;const cells=days.map(k=>{const d=pastDay(x.id,k);if(!d)return`<td>${closedOf(k)?'<span class="small">closed</span>':pastAL(x.id,k)?'<span class="pill p-leave">Annual leave</span>':''}</td>`;if(d.ph)return'<td><span class="small">Public holiday (paid)</span></td>';const h=(d.f-d.s-d.gap)/60;tot+=h;return`<td>${T(d.s).replace(' ','')}–${T(d.f).replace(' ','')}<br><span class="small">${h2(h)} h${d.gap?`, ${d.gap}-min break`:''}</span></td>`}).join('');return`<tr><td><b>${esc(x.name)}</b></td>${cells}<td class="num"><b>${h2(tot)}</b></td></tr>`}).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:12px;align-items:end;gap:8px;flex-wrap:wrap"><label for="pTo">Copy this week into the roster for<select id="pTo">${tgt.map(k=>`<option value="${k}">week of ${D(k).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label><label class="sw"><input type="checkbox" id="pRep"> Replace shifts already in that week</label><button type="button" id="pCopy" class="pri">Copy</button><span class="small" id="pMsg"></span></div>
+  ${ppl.some(x=>days.some(k=>pastAL(x.id,k)))?'<p class="small"><b>Someone was on annual leave this week</b>, so copying it leaves their days empty. Pick a normal week, or use Suggest shifts.</p>':''}
+  <p class="small">Copying skips days the clinic is closed, and people who are on leave or not available that day. Afterwards the roster opens on that week with the copied shifts outlined.</p>
+  <div class="row" style="margin-top:12px"><button value="cancel" class="pri">Close</button></div>`;
+ $('pPick').onchange=e=>{pastWk=e.target.value;openPast()};
+ $('pPrev').onclick=()=>{pastWk=wks[wks.indexOf(pastWk)-1];openPast()};$('pNext').onclick=()=>{pastWk=wks[wks.indexOf(pastWk)+1];openPast()};
+ $('pCopy').onclick=()=>{const to=$('pTo').value,repl=$('pRep').checked;let n=0,kept=0;const skip=[];justCopied=new Set();
+  for(const x of S.people)for(let i=0;i<6;i++){const d=pastDay(x.id,days[i]);if(!d||d.ph)continue;const k=addDays(to,i),key=x.id+'|'+k,a=avOf(x.id,D(k).getDay());
+   if(S.ros[key]&&!repl){kept++;continue}if(closedOf(k)){skip.push(`${dname(k)}: clinic closed`);continue}if(awayOn(x.id,k)){skip.push(`${x.name} ${dname(k)}: on leave`);continue}if(a?.st==='no'||hitsBlk(d.s,d.f,blk(a))){skip.push(`${x.name} ${dname(k)}: not available`);continue}
+   const r={s:d.s,f:d.f,bl:d.gap||0,bs:d.gap?(d.bs??840):null};if(d.f-d.s>300)r.mb=d.gap?d.gap:'none';S.ros[key]=r;delete S.sug[key];justCopied.add(key);if(x.active===false)x.active=true;n++}
+  if(repl)for(const x of S.people)for(let i=0;i<6;i++){const k=addDays(to,i),key=x.id+'|'+k;if(S.ros[key]&&!justCopied.has(key)&&!pastDay(x.id,days[i])&&!closedOf(k)){delete S.ros[key];n++}}
+  if(!n){$('pMsg').textContent=kept?`Nothing copied: ${kept} of those days already have shifts. Tick “Replace shifts already in that week” to overwrite them.`:'Nothing to copy.';return}
+  const msg=`Copied the week of ${D(pastWk).toLocaleDateString('en-AU',{day:'numeric',month:'short'})} into the week of ${D(to).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}: ${justCopied.size} shift${justCopied.size===1?'':'s'} (outlined).${kept?` ${kept} day${kept===1?' was':'s were'} already filled and left as they were.`:''}${skip.length?' Skipped: '+[...new Set(skip)].join('; ')+'.':''}`;
+  save();$('dlg').onclose=null;$('dlg').close();RF=Math.max(1,fnOf(to));if(location.hash!=='#upcoming')location.hash='upcoming';rosMsg=msg;all();
+  document.querySelector('[data-key].justc')?.scrollIntoView({block:'center'})};
+ $('dlg').onclose=()=>all();if(!$('dlg').open)$('dlg').showModal()}
+// Copying never lands a shift on a day the clinic is closed, and drops one-off notes (assumed finish, Cliniko close, comments).
+const cleanShift=r=>{const n={...r};delete n.assumed;delete n.fromCliniko;delete n.note;return n};
+function copyDays(from,to){let skipped=[];S.staff.forEach(s=>from.forEach((k,i)=>{const r=S.ros[s.id+'|'+k],t=s.id+'|'+to[i];if(closedOf(to[i])&&!isSun(to[i])){if(r)skipped.push(to[i]);delete S.ros[t];return}if(r)S.ros[t]=cleanShift(r);else delete S.ros[t]}));return[...new Set(skipped)].sort()}
+const copyMsg=sk=>{$('rNote').textContent=sk.length?'Copied. Not copied onto '+sk.map(k=>dname(k)+' ('+closedOf(k).n+')').join(', ')+': clinic closed.':'Copied.'};
+$('copyWeek').onclick=()=>{const sk=copyDays(RK.slice(0,7),RK.slice(7));all();copyMsg(sk)};
+$('copyNext').onclick=()=>{if(RF>=RF_MAX)return;const nx=fnKeys(RF+1),has=S.staff.some(s=>nx.some(k=>S.ros[s.id+'|'+k]));if(has&&!confirm('The next fortnight already has shifts. Replace them?'))return;const sk=copyDays(RK,nx);RF++;if(location.hash!=='#upcoming')location.hash='upcoming';all();copyMsg(sk)};
+$('sugGo').onclick=()=>{justCopied=new Set();rosMsg='';suggest(RF);renderRoster()};$('sugAll').onclick=()=>{sugIn(RF).forEach(acceptSug);delete S.sugN[RF];all()};$('sugClr').onclick=()=>{sugIn(RF).forEach(x=>delete S.sug[x]);delete S.sugN[RF];renderRoster()};
+$('dlg').addEventListener('close',()=>$('dlg').classList.remove('wide'));$('avOpen').onclick=openAvail;$('xMax').value=String(crossMax());document.addEventListener('change',e=>{if(e.target.id==='xMax'){S.crossMax=+e.target.value;save();all()}});$('exOpen').onclick=()=>openExtra();$('pastOpen').onclick=openPast;
+$('coverBar').addEventListener('click',e=>{const b=e.target.closest('[data-cover]');if(b)findCover(b.dataset.cover)});
+const rosGo=n=>{rosMsg='';justCopied=new Set();RF=n;renderRoster()};
+$('rPrev').onclick=()=>{if(RF>1)rosGo(RF-1)};$('rNext').onclick=()=>{if(RF<RF_MAX)rosGo(RF+1)};$('rPick').onchange=e=>rosGo(+e.target.value);
+function editShift(key){
+ const[p,k]=key.split('|'),sg=!S.ros[key]&&S.sug[key],r=S.ros[key]||sg?.r||{s:880,f:1140,bs:null,bl:0},s=P(p);
+ const f=$('dlgForm');
+ f.innerHTML=`<h3>${esc(s.name)} · ${dname(k)}</h3>${sg?`<p class="small">Suggested: ${esc(sg.why)}</p>`:''}${awayOn(p,k)?`<p class="small"><b>${esc(s.name)} is on ${esc(awayOn(p,k).type.toLowerCase())} this day.</b></p>`:''}<div class="fields">
+  <label for="e-s">Start<input type="time" id="e-s" value="${HH(r.s)}"></label><label for="e-f">Finish<input type="time" id="e-f" value="${HH(r.f)}"></label>
+  <label for="e-bs">Lunch break starts<input type="time" id="e-bs" value="${HH(r.bs)}"></label><label for="e-bl">Unpaid meal break<select id="e-bl"><option value="">Choose…</option>${MB.map(([v,t])=>`<option value="${v}"${(r.mb!=null?String(r.mb)===v:r.f-r.s<=360&&(v==='none'?!r.bl:+v===r.bl))?' selected':''}>${t}</option>`).join('')}</select></label></div>
+  <p class="small" id="e-w"></p>
+  <div class="row"><button value="save" class="pri" id="e-save">Save</button><button value="nobreak" id="e-nb" formnovalidate>Opted for no break</button>${S.ros[key]?`<button value="copy">Copy to other days</button><button value="move">Move</button><button value="del" class="danger">Delete shift</button>`:''}${sg?'<button value="nosug" formnovalidate>Not this one</button>':''}${S.ros[key]&&awayOn(p,k)?'<button value="cover" formnovalidate>Find cover</button>':''}<button value="cancel" formnovalidate>Cancel</button></div>`;
+ const warn=()=>{const st=PT($('e-s').value),fi=PT($('e-f').value),v=$('e-bl').value,bl=v==='none'?0:+v;$('e-save').disabled=st!=null&&fi!=null&&fi-st>360&&!v;$('e-w').textContent=st==null||fi==null?'':v&&rosOt(k,{s:st,f:fi,bl})>0.001?`${h2(rosOt(k,{s:st,f:fi,bl}))} h overtime (award × ${S.rules.ot}): ${(fi-st-bl)/60>10?'over 10 hours in the shift':'outside ordinary hours, '+winTxt(k)}.`:fi-st>360&&!v?'Over 6 hours: choose the unpaid meal break (no break, 30 or 60 minutes) before saving.':fi-st>360&&v==='none'?`No break chosen: paid for every hour, ${h2((fi-st)/60)} hours. The award (cl 15.1(c)) only allows skipping on shifts of 6 hours or less.`:fi-st>360&&bl<30?'Over 6 hours: include a 30 to 60 minute unpaid meal break (cl 15.1). Only shifts of 6 hours or less can skip it.':fi-st>300&&bl<30?'Over 5 hours: a 30 to 60 minute meal break is their entitlement. On a shift of 6 hours or less they may choose to skip it, with your consent (cl 15.1(c)).':`${h2((fi-st-bl)/60)} paid hours.`};
+ const nbShow=()=>{const st=PT($('e-s').value),fi=PT($('e-f').value);$('e-nb').hidden=!(st!=null&&fi!=null&&fi-st>300)||$('e-bl').value==='none'};
+ f.oninput=()=>{warn();nbShow()};f.onchange=f.oninput;warn();nbShow();
+ $('dlg').onclose=()=>{let v=$('dlg').returnValue;
+  if(v==='nobreak'){$('e-bl').value='none';v='save'} // they've opted to work through: no unpaid break, paid in full
+  if(v==='save'){const st=PT($('e-s').value),fi=PT($('e-f').value),c=$('e-bl').value,bl=c==='none'||!c?0:+c;if(st!=null&&fi!=null&&fi>st&&!(fi-st>360&&!c)){const nr={s:st,f:fi,bs:bl?(PT($('e-bs').value)??Math.round((st+fi)/2)):null,bl};if(c)nr.mb=c==='none'?'none':+c;S.ros[key]=nr}}
+  if(v==='save'&&S.ros[key]){delete S.sug[key];if(P(p).active===false)P(p).active=true}
+  if(v==='nosug')delete S.sug[key];
+  if(v==='cover'){all();return findCover(key)}
+  if(v==='del')delete S.ros[key];
+  if(v==='copy'||v==='move')mode={key,shift:{...S.ros[key]},move:v==='move'};
+  all()};
+ $('dlg').showModal();
+}
+
+/* ---------- 3 reception clock ---------- */
+const home0=()=>({step:'names',id:'',pin:'',pin1:'',err:'',msg:''});
+let C=home0(),idle;
+function renderClock(){
+ const s=C.id&&P(C.id),d=s&&day(s.id,S.day);
+ let h=`<div class="top"><span><b>Brunswick Health</b> · reception</span><span>${dlong(S.day)}</span></div><div class="tm">${T(S.time)}</div>`;
+ if(C.step==='names'){const ids=new Set(S.staff.map(x=>x.id));
+  h+=`<p class="msg">Tap your name.</p><div class="names">${S.staff.map(x=>{const dd=day(x.id,S.day);const lab=!dd||dd.status==='none'?'':dd.status==='in'?'In':dd.status==='break'?'On break':'Gone home';return`<button type="button" data-id="${x.id}">${esc(x.name.split(' ')[0])}<small>${lab||'&nbsp;'}</small></button>`}).join('')}</div>`}
+ if(C.step==='pin'||C.step==='new1'||C.step==='new2'){
+  const q=C.step==='pin'?`${esc(s.name.split(' ')[0])}, enter your PIN.`:C.step==='new1'?`Welcome ${esc(s.name.split(' ')[0])}. Choose a 4-digit PIN that only you know. Please don't use your birthday.`:'Type the same PIN again to confirm.';
+  h+=`<p class="msg">${q}</p><div class="dots">${'●'.repeat(C.pin.length)}${'○'.repeat(4-C.pin.length)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button type="button" data-k="${k}">${k}</button>`).join('')}</div><p class="err">${esc(C.err)}</p><button type="button" class="ghost" data-back>← Not you?</button>`}
+ if(C.step==='act'){const st=d?d.status:'none',r=d?.r;
+  const where=st==='none'?(r?`You're rostered ${shiftTxt(r)}.${r.mb!=null?` Unpaid meal break: <b>${mbTxt(r).toLowerCase()}</b> (from your roster).`:''}`:'You’re not on the roster today.'):st==='in'?`Clocked in at ${T(d.clockIn)}.`:st==='break'?`On break since ${T(d.ev.find(e=>e.a==='BS').t)}.`:`You clocked out at ${T(d.clockOut)}.`;
+  const hasBrk=d&&d.ev.some(e=>e.a==='BS');
+  const len=r?r.f-r.s:0,ask=st==='none'&&r&&len>300&&!(r&&r.mb!=null),plan=d?.ev.find(e=>e.a==='IN')?.plan;
+  const brk=plan==='b15'?[['BS15','Start 15-min break','a-bs']]:plan==='b30'?[['BS30','Start 30-min break','a-bs']]:plan==='b60'?[['BS60','Start 60-min break','a-bs']]:[['BS15','Start 15-min break','a-bs'],['BS30','Start 30-min break','a-bs'],['BS60','Start 60-min break','a-bs']];
+  const b=ask?[['INb15','Clock in<br><small>15-min break today</small>','a-in'],['INb30','Clock in<br><small>30-min break today</small>','a-in'],['INb60','Clock in<br><small>60-min break today</small>','a-in'],['INskip','Clock in<br><small>no break today</small>','a-in']]:st==='none'||st==='out'?[['IN','Clock in','a-in']]:st==='break'?[['BF','Finish break','a-bf']]:hasBrk||(r&&len<=300)?[['OUT','Clock out','a-out']]:[...brk,['OUT','Clock out','a-out']];
+  const canSkip=false;
+  h+=`<p class="msg"><b>${esc(s.name)}</b>. ${where}</p>${ask?`<div class="choice">${POLICY}</div><p class="msg"><b>Will you take a meal break today?</b>${len&&len<=360?'':' '}</p>`:''}${canSkip?`<label class="skip" for="skipBox"><input type="checkbox" id="skipBox"> I’d like to skip my meal break today<span>Your shift is ${(len/60).toFixed(2).replace(/\.?0+$/,'')} hours. On shifts of 6 hours or less you can choose to skip it${S.rules.skip==='standing'?'.':', and the Practice Manager will confirm.'} It’s your choice; you’re paid for the time you work.</span></label>`:''}<div class="acts">${b.map(x=>`<button type="button" class="${x[2]}" data-a="${x[0]}">${x[1]}</button>`).join('')}</div><button type="button" class="ghost" data-back>← Not you?</button>`}
+ if(C.step==='early'){const bs=d.ev.find(e=>e.a==='BS').t,len=d.ev.find(e=>e.a==='BS').len||d.r?.bl||30,had=S.time-bs,left=len-had;
+  h+=`<p class="msg"><b>You've had ${had} minutes of your ${len}-minute break.</b></p><div class="choice">${POLICY}</div><div class="acts"><button type="button" class="a-bs" data-x="keep">Keep my break<br><span style="font-size:15px;font-weight:400">${left} min left</span></button><button type="button" class="a-bf" data-x="back">Come back now<br><span style="font-size:15px;font-weight:400">my own choice</span></button></div>`}
+ if(C.step==='pc'){h+=`<p class="msg" style="font-size:26px"><b>Which practitioner is locking up?</b></p><p class="msg">You're the last at the desk, and the last patient leaves at ${T(CLIN[S.day])} (Cliniko).</p><div class="acts">${PR().map(n=>`<button type="button" class="a-in" data-x="pc:${esc(n)}">${esc(n)} will close</button>`).join('')}</div><div class="acts"><label for="pcName" class="sr">Practitioner's name</label><input id="pcName" placeholder="Someone else: type their name" style="font-size:20px;padding:10px;border-radius:12px"><button type="button" class="a-in" data-x="pcfree">Save</button></div><button type="button" class="ghost" data-back>← Back</button>`}
+ if(C.step==='lp')h+=`<p class="msg" style="font-size:26px"><b>When does the last patient leave today?</b></p><p class="msg">Check Cliniko for the finish time of the last appointment.</p><div class="acts"><label for="lpT" class="sr">Last patient's finish time</label><input type="time" id="lpT" step="300" style="font-size:28px;padding:10px;border-radius:12px"><button type="button" class="a-in" data-x="lpok">Next</button><button type="button" class="a-out" data-x="lpnone">No more patients today</button></div><button type="button" class="ghost" data-back>← Back</button>`;
+ if(C.step==='3cx')h+=`<p class="msg">Thanks, ${esc(s.name.split(' ')[0])}. Clocked out at ${T(C.cxAt)}.</p><p class="msg" style="font-size:26px"><b>Did you override Office Hours in 3CX?</b></p><p class="msg">You're closing before ${T(usualClose(S.day))}, so calls need to go to the after-hours message.${S.pc?.[S.day]?` Let ${esc(S.pc[S.day].who)} know they're locking up.`:''}</p><div class="acts"><button type="button" class="a-in nudge" id="cx3yes" data-x="3cxyes">Yes</button></div>`;
+ if(C.step==='nobreak'){const worked=S.time-d.clockIn;
+  h+=`<p class="msg"><b>You've worked ${Math.floor(worked/60)} h ${worked%60} min today without a meal break.</b></p><div class="choice">${POLICY}</div><div class="acts"><button type="button" class="a-out" data-x="outanyway">Clock out</button></div><button type="button" class="ghost" data-back>← Back</button>`}
+ if(C.step==='done')h+=`<p class="msg" style="font-size:26px"><b>${esc(C.msg)}</b></p><p class="msg">Back to the names in a few seconds.</p><button type="button" class="ghost" data-back>← Back now</button>`;
+ $('scr').innerHTML=h;
+}
+// Clock-off is recorded at once; the 3CX question is a reminder, not a gate.
+function out3cx(){const id=Date.now();S.ev.push({p:C.id,d:S.day,t:S.time,a:'OUT',cx3:false,id});save();all();
+ C={...C,step:'3cx',cxId:id,cxAt:S.time};renderClock();
+ clearTimeout(idle);idle=setTimeout(()=>{C=home0();renderClock()},30000)}
+function stamp(a,extra){S.ev.push({p:C.id,d:S.day,t:S.time,a,...extra});const n=P(C.id).name.split(' ')[0];
+ C={...home0(),step:'done',msg:{IN:`Welcome, ${n}. Clocked in at ${T(S.time)}.`,BS:`Enjoy your ${extra?.len||''}-minute break, ${n}.`,BF:`Welcome back, ${n}.`,OUT:`Thanks, ${n}. Clocked out at ${T(S.time)}.`}[a]};
+ all();clearTimeout(idle);idle=setTimeout(()=>{C=home0();renderClock()},4000)}
+$('scr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.back!==undefined){C=home0();return renderClock()}
+ if(b.dataset.id){const s=P(b.dataset.id);C={...home0(),id:s.id,step:s.pinH?'pin':'new1'};return renderClock()}
+ if(b.dataset.k!==undefined){const k=b.dataset.k;C.err='';if(k==='⌫')C.pin=C.pin.slice(0,-1);else if(C.pin.length<4)C.pin+=k;
+  if(C.pin.length===4){const s=P(C.id);
+   if(C.step==='pin'){if(pinOk(s,C.pin))C.step='act';else{C.err='That PIN doesn’t match. Ask the practice manager to reset it if you’ve forgotten.';C.pin=''}}
+   else if(C.step==='new1'){if(/^(\d)\1{3}$/.test(C.pin)||C.pin==='1234'){C.err='Too easy to guess. Choose another.';C.pin=''}else{C.pin1=C.pin;C.pin='';C.step='new2'}}
+   else{if(C.pin===C.pin1){setPin(s,C.pin);C.step='act';save()}else{C.err='Those didn’t match. Start again.';C.pin='';C.step='new1'}}}
+  return renderClock()}
+ if(b.dataset.a){const d=day(C.id,S.day);
+  if(b.dataset.a==='OUTPC'){C.step='pc';return renderClock()}
+  if(b.dataset.a.startsWith('BS'))return stamp('BS',{len:+b.dataset.a.slice(2)});
+  if(b.dataset.a.startsWith('INb')||b.dataset.a==='INskip')return stamp('IN',{plan:b.dataset.a.slice(2)});
+  if(b.dataset.a==='IN'&&d?.r?.mb!=null&&d.status==='none')return stamp('IN',{plan:d.r.mb==='none'?'skip':'b'+d.r.mb});
+  if(b.dataset.a==='OUT'&&d&&d.clockIn!=null&&!d.ev.some(e=>e.a==='BS')&&!d.ev.find(e=>e.a==='IN')?.skip&&d.ev.find(e=>e.a==='IN')?.plan!=='skip'&&S.time-d.clockIn>300){C.step='nobreak';return renderClock()}
+  if(b.dataset.a==='BF'){const bs=d.ev.find(e=>e.a==='BS').t,len=d.ev.find(e=>e.a==='BS').len||d.r?.bl||30;if(S.time-bs<len){C.step='early';return renderClock()}}
+  if(b.dataset.a==='OUT'&&needLp(C.id,S.day,S.time)){C.step='lp';return renderClock()}
+  if(b.dataset.a==='OUT'&&earlyClose(C.id,S.day,S.time)){C.step='pc';return renderClock()}
+  if(b.dataset.a==='OUT'&&needs3cx(C.id,S.day,S.time))return out3cx();
+  return stamp(b.dataset.a)}
+ if(b.dataset.x==='outanyway'){if(needLp(C.id,S.day,S.time)){C.step='lp';return renderClock()}if(earlyClose(C.id,S.day,S.time)){C.step='pc';return renderClock()}if(needs3cx(C.id,S.day,S.time))return out3cx();return stamp('OUT')}
+ if(b.dataset.x==='3cxyes'){const e=S.ev.find(x=>x.id===C.cxId);if(e)e.cx3=true;all();C={...home0(),step:'done',msg:'Thanks. Have a good night.'};renderClock();clearTimeout(idle);idle=setTimeout(()=>{C=home0();renderClock()},4000);return}
+ if(b.dataset.x==='lpok'||b.dataset.x==='lpnone'){const t=b.dataset.x==='lpnone'?S.time:PT($('lpT').value);if(t==null){$('lpT').focus();return}
+  S.lastPt[S.day]=t;CLIN[S.day]=t;save();if(earlyClose(C.id,S.day,S.time)){C.step='pc';return renderClock()}if(needs3cx(C.id,S.day,S.time))return out3cx();return stamp('OUT')}
+ if(b.dataset.x==='pcfree'){const n=($('pcName').value||'').trim();if(!n){$('pcName').focus();return}S.pc=S.pc||{};S.pc[S.day]={who:n,by:C.id,at:S.time};if(needs3cx(C.id,S.day,S.time))return out3cx();return stamp('OUT')}
+ if(b.dataset.x?.startsWith('pc:')){S.pc=S.pc||{};S.pc[S.day]={who:b.dataset.x.slice(3),by:C.id,at:S.time};if(needs3cx(C.id,S.day,S.time))return out3cx();return stamp('OUT')}
+ if(b.dataset.x==='keep'){C=home0();return renderClock()}
+ if(b.dataset.x==='back'){const d=day(C.id,S.day),bs=d.ev.find(e=>e.a==='BS').t,len=d.ev.find(e=>e.a==='BS').len||d.r?.bl||30;return stamp('BF',{early:len-(S.time-bs)})}
+});
+
+/* ---------- 4 attendance ---------- */
+const S0=480,S1=1170,pc=m=>Math.max(0,Math.min(100,(m-S0)/(S1-S0)*100));
+const seg=(a,b,cls,title)=>b>a?`<i class="${cls}" style="left:${pc(a)}%;width:${pc(b)-pc(a)}%" title="${esc(title)}"></i>`:'';
+function track(d){
+ const r=d.r,bs=d.ev.find(e=>e.a==='BS'),bf=d.ev.find(e=>e.a==='BF'),today=d.k===S.day;
+ let ro='';if(r){if(r.bs!=null&&r.bl){ro=seg(r.s,r.bs,'rs','Rostered')+seg(r.bs,r.bs+r.bl,'rb','Rostered break')+seg(r.bs+r.bl,r.f,'rs','Rostered')}else ro=seg(r.s,r.f,'rs','Rostered')}
+ let cl='';
+ if(d.leave)cl=r?seg(r.s,r.f,'lv',d.leave):'';
+ else if(d.ci!=null){const end=d.co??(today?S.time:(r?r.f:d.ci)),miss=d.co==null&&!today;
+  const b0=bs?bs.t:null,b1=bs?(bf?bf.t:(today&&d.co==null?S.time:bs.t+(bs.len||30))):null;
+  const cls=miss?'cm':'cs';
+  if(b0!=null){cl=seg(d.ci,b0,cls,'Clocked')+seg(b0,b1,'cb','Break taken')+seg(b1,end,cls,'Clocked')}else cl=seg(d.ci,end,cls,'Clocked');
+  if(!r)cl=cl.replace(/class="cs"/g,'class="cs cx"')}
+ const rt=r?`${T(r.s)}–${T(r.f)}${r.bs!=null&&r.bl?` · break ${T(r.bs)}, ${r.bl} min`:''}`:'Not rostered';
+ const dec=d.ev.find(e=>e.a==='IN')?.plan;
+ const ct=d.leave?d.leave:d.ci==null?'No clock record':`${T(d.ci)}–${d.co!=null?T(d.co):today?'now':'no clock-out'}${bs?` · break ${T(bs.t)}–${bf?T(bf.t):'now'} (${d.taken} min)`:dec==='skip'?' · no break (declined at clock-in)':' · no break'}${d.a.in!=null||d.a.out!=null?' · times fixed by manager':''}`;
+ const pcT=CLIN[d.k]!=null&&closerOf(d.k)===d.p?S.pc?.[d.k]:null;
+ const cx=pcT?null:d.cl||(CLIN[d.k]!=null&&closerOf(d.k)===d.p?{last:CLIN[d.k],exp:CLIN[d.k]+CLOSE_AFTER}:null);
+ const mk=cx?`<b class="clk" style="left:${pc(cx.last)}%" title="Cliniko: last patient exit ${T(cx.last)}"></b>`:'';
+ return`<div class="tl"><div class="lane"><span>Roster</span><div>${ro||'<em>not rostered</em>'}${mk}</div></div><div class="lane"><span>Clock</span><div>${cl||'<em>no clock record</em>'}${mk}</div></div><p>${esc(rt)}<br>${esc(ct)}${cx?`<br><span class="clkt">Cliniko: last patient exit ${T(cx.last)}</span>`:pcT?`<br><span class="clkt">${esc(pcT.who)} closed the desk (Cliniko: last patient exit ${T(CLIN[d.k])})</span>`:''}</p></div>`;
+}
+function renderAtt(){
+ const fp=$('fPerson');if(!fp.options.length){fp.innerHTML='<option value="">Everyone</option>'+S.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');fp.value=''}
+ const wkOk=k=>{const w=$('fWeek').value,dd=$('fDay').value;return(!w||(w==='1'?k<=DK[6]:k>DK[6]))&&(!dd||String(D(k).getDay())===dd)};
+ renderAttCal(wkOk);
+ const rows=[];for(const k of daysUpTo().slice().reverse())for(const s of S.staff){if(!wkOk(k))continue;if(fp.value&&fp.value!==s.id)continue;const d=day(s.id,k);if(!d)continue;if($('fShow').value==='issues'&&!d.issues.length)continue;rows.push(d)}
+ $('attRows').innerHTML=rows.length?rows.map(d=>`<tr><td><b>${dname(d.k)}</b><br>${esc(P(d.p).name)}</td><td class="tlc">${track(d)}</td><td class="num">${d.leave?h2(d.lh):h2(d.hrs+d.ot)}</td><td>${pills(d.issues)||'<span class="pill p-ok">Matches roster</span>'}</td><td><button type="button" class="link" data-fix="${d.p}|${d.k}">Fix</button></td></tr>`).join(''):'<tr><td colspan="5" class="small">Nothing to show.</td></tr>';
+}
+$('fPerson').onchange=renderAtt;$('fShow').onchange=renderAtt;$('fWeek').onchange=renderAtt;$('fDay').onchange=renderAtt;
+// Attendance as a fortnight calendar, in the same look as Who's away: one chip per person per day.
+function renderAttCal(ok){const fp=$('fPerson').value,show=$('fShow').value;
+ let h=['Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dh">${x}</div>`).join('');
+ for(const k of DK){const dw=D(k).getDay();if(dw===0)continue;const cz=closedOf(k),dim=!ok(k);
+  const chips=S.staff.filter(s=>!fp||fp===s.id).map(s=>{const d=day(s.id,k);if(!d)return'';const st=S.people.findIndex(x=>x.id===s.id),c=PCOL[st%PCOL.length];
+   const worst=d.issues.some(i=>i[0]==='bad')?'bad':d.issues.some(i=>i[0]==='warn')?'warn':'';if(show==='issues'&&!worst)return'';
+   const top=d.issues.find(i=>i[0]===worst);
+   const tm=d.leave?esc(d.leave):d.ci!=null?`${T(d.ci).replace(' ','')}–${d.co!=null?T(d.co).replace(' ',''):'…'}`:d.r?'no clock':'';
+   return`<button type="button" class="achip${worst?' '+worst:''}${d.ev.some(e=>e.planned)?' plan':''}" data-fix="${s.id}|${k}" style="--pc:${c}" title="${esc(d.issues.map(i=>i[1]).join(' · ')||'Matches roster')}"><b>${esc(s.name)}</b> ${tm}<span class="hh">${d.leave?h2(d.lh):h2(d.hrs+d.ot)} h</span>${top?`<small>${esc(top[1])}</small>`:''}</button>`}).join('');
+  const cl=CLIN[k]!=null?`<span class="cl">Last patient exit ${T(CLIN[k])}</span>`:'';
+  h+=`<div class="cd${dw===6?' wk':''}${cz?' shut':''}${dim?' dim':''}${k===S.day?' today':''}"><span class="n">${D(k).getDate()} ${D(k).toLocaleDateString('en-AU',{month:'short'})}</span>${cz?`<span class="ph">Clinic closed<br>${esc(cz.n)}</span>`:''}${chips||'<span class="small">—</span>'}${cl}</div>`}
+ $('attCal').innerHTML=h;
+ $('attKey').innerHTML='Red: needs fixing. Amber: worth a look. Dashed: week 2, as rostered, not worked yet. Click a name to fix that day.';
+}
+$('attCal').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;const find=()=>[...$('attRows').querySelectorAll('[data-fix]')].find(x=>x.dataset.fix===b.dataset.fix);let t=find();if(!t){$('fWeek').value='';$('fDay').value='';$('fShow').value='all';renderAtt();t=find()}t?.click()});
+$('attRows').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;const key=b.dataset.fix,[p,k]=key.split('|'),d=day(p,k),a=S.adj[key]||{};
+ $('dlgForm').innerHTML=`<h3>${esc(P(p).name)} · ${dname(k)}</h3><p class="small">Clock: ${T(d.clockIn)}–${T(d.clockOut)}. Roster: ${shiftTxt(d.r)}. Anything typed here is marked as changed by the manager, and the 9pm check reports any pay beyond the clock.</p><div class="fields">
+  <label for="x-in">Start (if wrong or missing)<input type="time" id="x-in" value="${HH(a.in)}"></label><label for="x-out">Finish (if wrong or missing)<input type="time" id="x-out" value="${HH(a.out)}"></label>
+  <label for="x-lv">Leave instead<select id="x-lv"><option value="">None</option>${LEAVES.map(l=>`<option${l===a.leave?' selected':''}>${l}</option>`).join('')}</select></label><label for="x-lh">Leave hours<input type="number" id="x-lh" step="0.25" min="0" value="${a.lh??''}"></label></div>
+  ${d.ev.find(e=>e.a==='IN')?.skip&&S.rules.skip==='approve'?`<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px;margin-bottom:8px"><input type="checkbox" id="x-skip" ${a.skipOk?'checked':''} style="width:22px;min-height:22px"> Agree to them skipping their meal break (their choice, cl 15.1(c))</label>`:''}
+  ${d.r&&d.clockOut!=null&&d.clockOut>d.r.f?`<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px"><input type="checkbox" id="x-ex" ${a.extra?'checked':''} style="width:22px;min-height:22px"> Approve the ${d.clockOut-d.r.f} min after the rostered finish (paid as overtime)</label>`:''}
+  ${CLIN[k]!=null&&closerOf(k)===p?`<label for="x-pc">Who closed the desk<select id="x-pc"><option value="">${esc(P(p).name.split(' ')[0])} (as rostered)</option>${PR().map(n=>`<option${S.pc?.[k]?.who===n?' selected':''}>${n}</option>`).join('')}</select></label>`:''}
+  <div class="row" style="margin-top:12px"><button value="save" class="pri">Save</button><button value="clear">Clear changes</button><button value="cancel" formnovalidate>Cancel</button></div>`;
+ $('dlg').onclose=()=>{const v=$('dlg').returnValue;if(v==='clear')delete S.adj[key];
+  if(v==='save'&&$('x-pc')){S.pc=S.pc||{};if($('x-pc').value)S.pc[k]={who:$('x-pc').value,by:'manager',at:null};else delete S.pc[k]}
+  if(v==='save'){const n={};const i=PT($('x-in').value),o=PT($('x-out').value);if(i!=null)n.in=i;if(o!=null)n.out=o;if($('x-lv').value){n.leave=$('x-lv').value;n.lh=+$('x-lh').value||(d.r?(d.r.f-d.r.s-d.r.bl)/60:0)}if($('x-ex')?.checked)n.extra=true;if($('x-skip')?.checked)n.skipOk=true;if(Object.keys(n).length)S.adj[key]=n;else delete S.adj[key];delete S.ok[p]}
+  all()};
+ $('dlg').showModal()});
+
+/* ---------- 5 wages ---------- */
+function renderWages(){
+ $('bp-p').innerHTML=S.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ const bl=(S.bp||[]).filter(x=>x.fn===DK[0]);
+ $('bpList').innerHTML=bl.length?`<div class="scroll"><table><thead><tr><th>Who</th><th>Reason</th><th class="num">Amount</th><th class="num">Super on it</th><th></th></tr></thead><tbody>${bl.map(x=>`<tr><td>${esc(P(x.p)?.name||x.p)}</td><td>${esc(x.why)}</td><td class="num">${money(x.amt)}</td><td class="num">${money(r2(x.amt*S.rules.sup))}</td><td><button type="button" class="link" data-bpdel="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="small">No back pay this fortnight.</p>';
+ const W=S.staff.map(pay);if(!W.length){$('wageTbl').innerHTML='';$('slip').innerHTML='<p class="small">Add staff on the Staff &amp; rates page.</p>';$('pvc').innerHTML='';return}
+ const cols=[['Name',w=>`<b>${esc(w.s.name)}</b>`],['Weekday hrs',w=>h2(w.wk),1],['Saturday hrs',w=>h2(w.sat),1],['Overtime hrs',w=>h2(w.ot),1],['Training hrs',w=>h2(w.exWk+w.exSat),1],['Leave hrs',w=>h2(w.paidLeave),1],['Unpaid breaks',w=>h2(w.brk),1],['Paid hours',w=>`<button type="button" class="link" data-hrs="${w.s.id}" title="See how this adds up">${h2(w.total)}</button>`,1],
+  ['Award pay',w=>money(w.L.award),1],['Bonus',w=>money(w.L.bonus),1],['Saturday',w=>money(w.L.sat),1],['Overtime',w=>money(w.L.ot),1],['Training',w=>money(w.L.extra),1],['Leave',w=>money(w.L.leave),1],['Back pay',w=>money(w.L.bp),1],['Gross',w=>`<b>${money(w.gross)}</b>`,1],['Tax',w=>money(w.tax),1],['Net',w=>money(w.net),1],['Super',w=>money(w.sup),1],
+  ['Status',w=>w.issues&&!S.ok[w.s.id]?`<span class="pill p-warn">${w.issues} to check</span>`:S.ok[w.s.id]?'<span class="pill p-ok">Approved</span>':'<span class="pill p-info">Ready</span>'],
+  ['',w=>`<button type="button" class="${S.ok[w.s.id]?'':'pri'}" data-ok="${w.s.id}">${S.ok[w.s.id]?'Undo':'Approve'}</button> <button type="button" class="link" data-slip="${w.s.id}">Slip</button>`]];
+ const sum=f=>W.reduce((a,w)=>a+f(w),0);
+ $('wageTbl').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[2]?'num':''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${W.map(w=>`<tr>${cols.map(c=>`<td class="${c[2]?'num':''}">${c[1](w)}</td>`).join('')}</tr>`).join('')}
+  <tr class="tot"><td>Total</td><td class="num">${h2(sum(w=>w.wk))}</td><td class="num">${h2(sum(w=>w.sat))}</td><td class="num">${h2(sum(w=>w.ot))}</td><td class="num">${h2(sum(w=>w.exWk+w.exSat))}</td><td class="num">${h2(sum(w=>w.paidLeave))}</td><td class="num">${h2(sum(w=>w.brk))}</td><td class="num">${h2(sum(w=>w.total))}</td><td class="num">${money(sum(w=>w.L.award))}</td><td class="num">${money(sum(w=>w.L.bonus))}</td><td class="num">${money(sum(w=>w.L.sat))}</td><td class="num">${money(sum(w=>w.L.ot))}</td><td class="num">${money(sum(w=>w.L.extra))}</td><td class="num">${money(sum(w=>w.L.leave))}</td><td class="num">${money(sum(w=>w.L.bp))}</td><td class="num">${money(sum(w=>w.gross))}</td><td class="num">${money(sum(w=>w.tax))}</td><td class="num">${money(sum(w=>w.net))}</td><td class="num">${money(sum(w=>w.sup))}</td><td colspan="2"></td></tr></tbody>`;
+ const w=W.find(x=>x.s.id===S.slip)||W[0],s=w.s,R=S.rules;
+ $('slipHead').textContent='Pay slip preview: '+s.name;
+ const lines=[[`Ordinary hours Mon–Fri`,w.wk,s.award,w.L.award,'Ordinary Hours'],...(w.exWk+w.exSat?[[`Training and staff assessments`,w.exWk+w.exSat,w.exSat?r2(w.L.extra/(w.exWk+w.exSat)):s.award,w.L.extra,'Ordinary Hours']]:[]),[`Bonus Mon–Fri (discretionary)`,w.wk+w.exWk,s.bonus,w.L.bonus,'Other Award Entitlements (fixed amount)'],[s.sat!=null?'Saturday':`Saturday (award × ${R.sat})`,w.sat,r2(satRate(s)),w.L.sat,'Weekend Rate'],[`Overtime (award × ${R.ot})`,w.ot,r2(s.award*R.ot),r2(w.L.ot-w.L.top),'Overtime Hours (exempt from super)'],[`Bonus top-up on weekday overtime (so it never pays less than ordinary + bonus)`,w.L.top?w.wkOt:0,w.L.topRate,w.L.top,'Overtime Hours (exempt from super)'],...Object.entries(w.lv).map(([t,hh])=>[t,hh,t==='Unpaid leave'?0:(R.leaveAt==='award'?s.award:s.award+s.bonus),t==='Unpaid leave'?0:r2(hh*(R.leaveAt==='award'?s.award:s.award+s.bonus)),'Leave tab in Xero'])].filter(l=>l[1]>0);
+ $('slip').innerHTML=`<div class="scroll"><table><thead><tr><th></th><th>Xero pay item</th><th class="num">Hours</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>${lines.map(l=>`<tr><td>${esc(l[0])}</td><td class="small">${esc(l[4])}</td><td class="num">${h2(l[1])}</td><td class="num">${money(l[2])}</td><td class="num">${money(l[3])}</td></tr>`).join('')}${w.bp.map(x=>`<tr><td>Back pay: ${esc(x.why)}</td><td class="small">Earnings line for back pay (super applies)</td><td class="num"></td><td class="num"></td><td class="num">${money(x.amt)}</td></tr>`).join('')}
+ <tr class="tot"><td>Gross</td><td></td><td></td><td></td><td class="num">${money(w.gross)}</td></tr><tr><td>Tax withheld (ATO scale ${s.scale}, fortnightly)</td><td></td><td></td><td></td><td class="num">${money(w.tax)}</td></tr><tr><td><b>Net pay</b></td><td></td><td></td><td></td><td class="num"><b>${money(w.net)}</b></td></tr><tr><td>Super (${Math.round(R.sup*100)}%, not on overtime${w.L.bp?', includes back pay':''})</td><td>${esc(s.fund||'')}, statutory rate</td><td></td><td></td><td class="num">${money(w.sup)}</td></tr></tbody></table></div><p class="small" style="margin-top:8px">Unpaid breaks this fortnight: ${h2(w.brk)} hours. The bonus is discretionary and shown on its own line.</p>`;
+ const all4=S.staff.every(s=>S.ok[s.id]),bc=beyondClock();
+ $('pvc').innerHTML=!all4?`<p>Waiting until every wage sheet is approved. Then this lists any day paid beyond the clock. (No email is sent during the trial.)</p><p class="small">${bc.length?bc.length+' day(s) would be listed right now.':'Right now nothing would be listed.'}</p>`
+  :bc.length?`<p class="bad" style="color:var(--bad);font-weight:700">${bc.length} day(s) paid beyond the clock.</p><div class="scroll"><table><tbody>${bc.map(x=>`<tr><td>${esc(x.s.name.split(' ')[0])}</td><td>${dname(x.d.k)}</td><td>${esc(x.w)}</td></tr>`).join('')}</tbody></table></div>`
+  :`<p style="color:var(--ok);font-weight:700">Pay matches the clock: no email.</p>`;
+}
+// Pop-up: every day that adds up to someone's paid hours this fortnight.
+function hoursPop(id){const s=P(id),w=pay(s),ds=allDays(id);
+ const rows=ds.map(d=>{const sat=isSat(d.k),pl=d.ev.some(e=>e.planned);
+  return`<tr><td>${dname(d.k)}${pl?' <span class="small">(rostered)</span>':''}</td><td>${d.leave?esc(d.leave):d.ci!=null?`${T(d.ci)} – ${d.co!=null?T(d.co):'…'}`:'—'}</td><td class="num">${d.unpaid?d.unpaid+' min':''}</td><td class="num">${d.leave?'':sat?'':h2(d.hrs)}</td><td class="num">${d.leave?'':sat?h2(d.hrs):''}</td><td class="num">${d.ot?h2(d.ot):''}</td><td class="num">${d.leave?h2(d.lh):''}</td><td class="num"><b>${h2(d.leave?d.lh:d.hrs+d.ot)}</b></td></tr>`}).join('');
+ const exr=S.extra.filter(x=>x.p===id&&DK.includes(x.k)&&x.k<=S.day).map(x=>`<tr><td>${dname(x.k)}</td><td>${esc(x.kind)}: ${T(x.s)} – ${T(x.f)}</td><td></td><td class="num">${isSat(x.k)?'':h2((x.f-x.s)/60)}</td><td class="num">${isSat(x.k)?h2((x.f-x.s)/60):''}</td><td></td><td></td><td class="num"><b>${h2((x.f-x.s)/60)}</b></td></tr>`).join('');
+ const lvx=Object.entries(w.lv).filter(([t])=>!ds.some(d=>d.leave===t)).map(([t,h])=>`<tr><td colspan="6">${esc(t)}</td><td class="num">${h2(h)}</td><td class="num"><b>${h2(h)}</b></td></tr>`).join('');
+ $('dlgForm').innerHTML=`<h3>${esc(s.name)}: ${h2(w.total)} paid hours</h3><p class="small">${fnTitle(0)}. Paid hours are the time between clocking in and out, less unpaid meal breaks.</p><div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Clocked</th><th class="num">Unpaid break</th><th class="num">Weekday</th><th class="num">Saturday</th><th class="num">Overtime</th><th class="num">Leave</th><th class="num">Paid</th></tr></thead><tbody>${rows}${exr}${lvx}
+  <tr class="tot"><td>Total</td><td></td><td class="num">${h2(w.brk)} h</td><td class="num">${h2(w.wk+w.exWk)}</td><td class="num">${h2(w.sat+w.exSat)}</td><td class="num">${h2(w.ot)}</td><td class="num">${h2(w.paidLeave)}</td><td class="num"><b>${h2(w.total)}</b></td></tr></tbody></table></div>
+  <div class="row" style="margin-top:12px"><button value="cancel" class="pri">Close</button></div>`;
+ $('dlg').onclose=null;$('dlg').showModal()}
+$('wageTbl').addEventListener('click',e=>{const hb=e.target.closest('[data-hrs]');if(hb)return hoursPop(hb.dataset.hrs);const a=e.target.closest('[data-ok]'),s=e.target.closest('[data-slip]');if(a){S.ok[a.dataset.ok]=!S.ok[a.dataset.ok];all()}if(s){S.slip=s.dataset.slip;renderWages();save()}});
+$('approveAll').onclick=()=>{S.staff.forEach(s=>S.ok[s.id]=true);all()};
+function exportRows(){return[['Name','Weekday hrs','Saturday hrs','Overtime hrs','Leave hrs','Unpaid break hrs','Paid hrs','Award pay','Bonus','Saturday pay','Overtime pay','Leave pay','Back pay','Gross','Tax','Net','Super','Approved'],
+ ...S.staff.map(pay).map(w=>[w.s.name,h2(w.wk),h2(w.sat),h2(w.ot),h2(w.paidLeave),h2(w.brk),h2(w.total),w.L.award.toFixed(2),w.L.bonus.toFixed(2),w.L.sat.toFixed(2),w.L.ot.toFixed(2),w.L.leave.toFixed(2),w.L.bp.toFixed(2),w.gross.toFixed(2),w.tax.toFixed(2),w.net.toFixed(2),w.sup.toFixed(2),S.ok[w.s.id]?'Yes':'No'])]}
+function showExport(kind){const rows=exportRows();$('exportBox').hidden=false;$('copied').textContent='';$('exportNote').textContent='In the real app this downloads a file. This preview window can\'t download, so here\'s the content, with a Copy button.';
+ $('exportHead').textContent=kind==='csv'?'Export CSV: wages '+fnShort():'Export for Excel: paste into a sheet';
+ $('exportTxt').value=rows.map(r=>r.map(c=>kind==='csv'?(/[",]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c):c).join(kind==='csv'?',':'\t')).join('\n');$('exportBox').scrollIntoView({block:'nearest'})}
+$('csv').onclick=()=>dl('wages-for-xero-'+DK[0]+'.csv','\ufeff'+toCsv(exportRows().map(r=>r.map(String))),'text/csv');
+$('bpForm').addEventListener('submit',e=>{e.preventDefault();const amt=r2(+$('bp-a').value),why=$('bp-w').value.trim();if(!(amt>0)||!why)return;
+ (S.bp=S.bp||[]).push({id:Date.now(),p:$('bp-p').value,amt,why,fn:DK[0],added:S.day});$('bp-a').value='';$('bp-w').value='';S.ok[$('bp-p').value]=false;all()});
+$('bpList').addEventListener('click',e=>{const b=e.target.closest('[data-bpdel]');if(!b)return;const x=S.bp.find(y=>y.id==b.dataset.bpdel);if(x&&confirm('Remove back pay of '+money(x.amt)+' for '+(P(x.p)?.name||'')+'?')){S.bp=S.bp.filter(y=>y!==x);S.ok[x.p]=false;all()}});
+// Backup: the fortnight's wages, every day's hours, back pay and leave balances, saved as a new Google Sheet in the owner's Google Drive.
+function backupRows(){const q=v=>String(v??'');const out=[['Brunswick Health Staff Manager: wages '+fnShort()],[],...exportRows(),[],['Day by day'],['Name','Date','Clocked in','Clocked out','Unpaid break (min)','Weekday hrs','Saturday hrs','Overtime hrs','Leave','Leave hrs']];
+ for(const s of S.staff)for(const d of allDays(s.id))out.push([s.name,d.k,d.ci!=null?T(d.ci):'',d.co!=null?T(d.co):'',d.unpaid||'',d.leave||isSat(d.k)?'':h2(d.hrs),!d.leave&&isSat(d.k)?h2(d.hrs):'',d.ot?h2(d.ot):'',d.leave||'',d.leave?h2(d.lh):'']);
+ const bl=(S.bp||[]).filter(x=>x.fn===DK[0]);if(bl.length){out.push([],['Back pay'],['Name','Reason','Amount','Super on it']);for(const x of bl)out.push([P(x.p)?.name||x.p,x.why,x.amt.toFixed(2),r2(x.amt*S.rules.sup).toFixed(2)])}
+ return out.map(r=>r.map(q))}
+const toCsv=rows=>rows.map(r=>r.map(c=>/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c).join(',')).join('\n');
+$('gsheet').onclick=()=>dl('staff-wages-'+DK[0]+'.csv','\ufeff'+toCsv(backupRows()),'text/csv');
+$('copyExport').onclick=async()=>{try{await navigator.clipboard.writeText($('exportTxt').value);$('copied').textContent='Copied.'}catch(e){$('exportTxt').select();$('copied').textContent='Select all and copy.'}};
+
+/* ---------- 6 staff & rates ---------- */
+function renderPeople(){$('showInact').checked=!!S.showInactive;
+ const ppl=[...S.people.filter(x=>x.active!==false),...S.people.filter(x=>x.active===false)];
+ $('ppl').innerHTML=ppl.map((s,i)=>(s.active===false&&ppl[i-1]?.active!==false?`<tr class="inact"><td colspan="20" style="padding-top:18px"><b>Inactive</b>: hidden everywhere else until you tick Active again</td></tr>`:'')+`<tr${s.active===false?' class="inact"':''}><td><button type="button" class="link" data-edit="${s.id}">${esc(s.name)}</button></td><td>${esc(s.role)}</td><td>${esc(s.type||'Part-time')}${s.type==='Casual'?'<br><span class="small">rate includes 25% casual loading</span>':''}</td><td>${esc(s.level)}</td><td class="num"><input type="number" step="0.01" aria-label="Award rate ${esc(s.name)}" data-r="award" data-id="${s.id}" value="${s.award.toFixed(2)}" style="width:6.5em;text-align:right"></td><td class="num"><input type="number" step="0.01" min="0" aria-label="Bonus per hour ${esc(s.name)}" data-r="bonus" data-id="${s.id}" value="${s.bonus.toFixed(2)}" style="width:6.5em;text-align:right"></td><td class="num">${money(s.award+s.bonus)}</td><td class="num">${money(satRate(s))}</td><td><select aria-label="Tax scale ${esc(s.name)}" data-r="scale" data-id="${s.id}">${[[1,'1: no tax-free threshold'],[2,'2: tax-free threshold']].map(o=>`<option value="${o[0]}"${o[0]===s.scale?' selected':''}>${o[1]}</option>`).join('')}</select></td><td>${s.pinH?'Set':'<span class="pill p-warn">Not chosen yet</span>'} ${s.pinH?`<button type="button" class="link" data-reset="${s.id}">Reset</button>`:''}</td><td><label class="sw"><input type="checkbox" data-act="${s.id}"${s.active!==false?' checked':''}> ${s.active!==false?'Active':'Inactive'}</label></td></tr>`).join('');
+ const R=S.rules;
+ $('rules').innerHTML=`
+ <label for="r-early">Time back early from a lunch break<select id="r-early"><option value="paid"${R.earlyPaid==='paid'?' selected':''}>Paid from when they clock back in (recommended)</option><option value="unpaid"${R.earlyPaid==='unpaid'?' selected':''}>Not paid: the whole rostered break stays unpaid</option></select></label>
+ <label for="r-skip">Skipping a meal break (shifts of 6 hours or less)<select id="r-skip"><option value="approve"${R.skip==='approve'?' selected':''}>The Practice Manager agrees to each one</option><option value="standing"${R.skip==='standing'?' selected':''}>Standing consent: always agreed</option></select></label>
+ <label for="r-ph">Public holiday pay<select id="r-ph"><option value="weekday"${R.ph==='weekday'?' selected':''}>Average for that weekday over 12 weeks (recommended)</option><option value="week5"${R.ph==='week5'?' selected':''}>Weekly average over 12 weeks ÷ 5, any weekday</option></select></label>
+ <p class="small" id="r-leave">Leave and public holidays are paid at the award rate only. The bonus is paid only for hours worked at the clinic (owner, 14 Dec 2026).</p>
+ <label for="r-sat">Saturday multiplier (on award rate)<input type="number" id="r-sat" step="0.05" value="${R.sat}"></label>
+ <label for="r-ot">Overtime multiplier (on award rate)<input type="number" id="r-ot" step="0.05" value="${R.ot}"></label>
+ <p class="small" style="grid-column:1/-1">Overtime is paid on any hours worked past 10 in one shift, on time worked outside the award’s ordinary hours (7:30 am–9:00 pm Monday to Friday, 8:00 am–4:30 pm Saturday), and on approved time past the rostered finish. Overtime is award × 1.5 (owner, 14 Dec 2026). The bonus is never paid on top of overtime, but if an overtime hour on a weekday would pay less than that person’s award rate plus bonus, the bonus tops it up to that amount.</p>
+ <label for="r-sup">Super<input type="number" id="r-sup" step="0.005" value="${R.sup}"></label>
+ <div style="grid-column:1/-1;border-top:1px solid var(--rule);padding-top:10px">${POLICY}<p class="small">Shown at the reception clock when someone finishes a break early or clocks out after more than 5 hours with no break. Paid 10-minute tea breaks (cl 15.2) are time worked and aren't clocked.</p></div>
+ <p class="small" style="align-self:end">Award rates are in the Fair Work pay guide for MA000027. Check them against the Fair Work pay guide each 1 July.</p>`;
+}
+$('ppl').addEventListener('change',e=>{const t=e.target;if(t.dataset.act){P(t.dataset.act).active=t.checked;$('fPerson').innerHTML='';renderNav();route();all();return}if(!t.dataset.r)return;const s=P(t.dataset.id);s[t.dataset.r]=t.dataset.r==='scale'?+t.value:+(+t.value).toFixed(2);all()});
+$('showInact').onchange=e=>{S.showInactive=e.target.checked;$('fPerson').innerHTML='';renderNav();route();all()};
+$('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(b){const p=P(b.dataset.reset);delete p.pinH;delete p.pinS;all()}});
+$('rules').addEventListener('change',e=>{const R=S.rules,id=e.target.id;if(id==='r-early')R.earlyPaid=e.target.value;if(id==='r-skip')R.skip=e.target.value;if(id==='r-leave')R.leaveAt=e.target.value;if(id==='r-sat')R.sat=+e.target.value;if(id==='r-ot')R.ot=+e.target.value;if(id==='r-sup')R.sup=+e.target.value;if(id==='r-ph')R.ph=e.target.value;all()});
+
+/* ---------- leave ---------- */
+const LTYPES=['Annual leave','Personal/sick leave'];
+const addD=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const shutDay=k=>D(k).getDay()===0||!!closedOf(k);
+// Sick days in a row, counting across days the clinic is closed (Sunday, public holidays, Cliniko closures)
+function sickRun(l){const mine=S.leave.filter(x=>x.p===l.p&&x.type==='Personal/sick leave'&&x.status==='approved');if(!mine.includes(l))mine.push(l);
+ const has=k=>mine.some(x=>x.from<=k&&k<=x.to);let a=l.from,b=l.to;
+ for(;;){let k=addD(a,-1);while(shutDay(k)&&!has(k))k=addD(k,-1);if(has(k))a=k;else break}
+ for(;;){let k=addD(b,1);while(shutDay(k)&&!has(k))k=addD(k,1);if(has(k))b=k;else break}
+ const run=mine.filter(x=>x.to>=a&&x.from<=b);let n=0;for(let k=a;k<=b;k=addD(k,1))if(!shutDay(k)&&has(k))n++;
+ const sent=run.find(x=>x.certFile);return{a,b,n,run,got:run.some(x=>x.cert),sent:sent?.certFile||null,ask:run.find(x=>x.certAsk)?.certAsk||''}}
+const certNeeded=l=>{if(l.type!=='Personal/sick leave'||l.status!=='approved')return false;const R=sickRun(l);return R.n>1||R.run.some(x=>x.evReq)};
+const tname=l=>l.wasSick?'Sick leave, changed to unpaid (no evidence)':l.closure?(l.type==='Unpaid leave'?'Unpaid leave':'Paid annual leave')+' (clinic closed)':l.type==='Unpaid leave'?'Annual leave, unpaid':l.type;
+const rosDays=(p,f,t)=>rosAll(p).filter(k=>k>=f&&k<=t);
+const rosH=(p,k)=>{const r=S.ros[p+'|'+k];return r?r2((r.f-r.s-r.bl)/60):0};
+function lvDayHours(l,k){if(l.hours==null||l.type==='Unpaid leave')return rosH(l.p,k);let left=l.hours;
+ const rd=rosDays(l.p,l.from,l.to);
+ // Nothing rostered (the person is away, so no shifts were put in): spread the paid hours evenly over Mon–Fri, skipping public holidays.
+ if(!rd.length){const ds=[];for(let d=new Date(l.from+'T12:00');;d.setDate(d.getDate()+1)){const x=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(x>l.to)break;const w=d.getDay();if(w>=1&&w<=5&&!phOf(x))ds.push(x)}
+  const i=ds.indexOf(k);return i<0?0:l.hours/ds.length} // unrounded, so the fortnight totals exactly what Xero pays
+ for(const d of rd){const h=Math.min(rosH(l.p,d),Math.max(0,left));if(d===k)return r2(h);left-=h}return 0}
+const phOf=k=>S.ph.find(x=>x.d===k);
+// Cliniko: scheduled finish of the last in-clinic patient each day (sample times). The real app reads
+// Macdonald and phone/video consults are left out. The desk may close 10 minutes after it.
+const CLIN={}; // last patient's finish, typed at the desk each day (S.lastPt)
+const CLOSE_AFTER=10;
+// Award MA000027, ordinary hours for day workers in private medical, physio, chiro (etc.) practices:
+// 7.30 am–9.00 pm Monday to Friday, 8.00 am–4.30 pm Saturday. Time worked outside these is overtime.
+// Plain-language entitlement note for a roster cell; the exact break time stays in the shift pop-up.
+function rosNote(r,len){const n=[];
+ if(len>300)n.push(r.mb==='none'||!r.bl?'Entitled to a meal break':`${r.bl}-min meal break`);
+ return n.length?`<span class="note">${n.join(' · ')}</span>`:''}
+function rosOt(k,r){return Math.max((r.f-r.s-(r.bl||0))/60-10,outsideMin(k,r.s,r.f)/60,0)}
+function ordWin(k){const g=D(k).getDay();return g>=1&&g<=5?[450,1260]:g===6?[480,990]:null}
+function outsideMin(k,a,b){const w=ordWin(k);if(a==null||b==null||b<=a)return 0;if(!w)return b-a;return Math.max(0,Math.min(b,w[0])-a)+Math.max(0,b-Math.max(a,w[1]))}
+const winTxt=k=>{const w=ordWin(k);return w?`${T(w[0])}–${T(w[1])}`:'none on Sunday'};
+// Usual closing time: 7:00 pm Monday to Friday, 4:00 pm Saturday. A staff closer who leaves before it
+// must confirm they've overridden Office Hours in 3CX, so calls don't ring an empty desk.
+const usualClose=k=>{const g=D(k).getDay();return g>=1&&g<=5?1140:g===6?960:null};
+// 14 Dec 2026 (owner): the prompts go only to whoever is LAST at the desk. Anyone leaving while a colleague
+function lastOnDesk(p,k,t){return!S.staff.some(o=>{if(o.id===p)return false;const d0=day(o.id,k),d=d0&&!d0.ev.some(e=>e.planned)?d0:null;if(d&&(d.status==='in'||d.status==='break'))return true;const r=S.ros[o.id+'|'+k];return!!r&&r.f>t&&!(d&&d.status==='out')})}
+// Last at the desk and the last patient hasn't left: ask which practitioner is locking up.
+function earlyClose(p,k,t){return CLIN[k]!=null&&t<CLIN[k]&&lastOnDesk(p,k,t)}
+// Last at the desk before the usual closing time: remind them to override Office Hours in 3CX (also when a practitioner is locking up).
+// Last at the desk and today's last-patient time not typed in yet: ask for it (from Cliniko).
+function needLp(p,k,t){return usualClose(k)!=null&&S.lastPt?.[k]==null&&lastOnDesk(p,k,t)}
+function needs3cx(p,k,t){const u=usualClose(k);return u!=null&&t<u&&lastOnDesk(p,k,t)}
+const PR=()=>S.pracs||[]; // practitioners who sometimes lock up, typed on the Staff & rates page
+// The closer is whoever is rostered (or, if nobody is, clocked) to finish last that day.
+function closerOf(k){let best=null,bf=-1;for(const st of S.staff){const r=S.ros[st.id+'|'+k];if(r&&r.f>bf){bf=r.f;best=st.id}}
+ if(best==null)for(const e of S.ev)if(e.d===k&&e.a==='OUT'&&e.t>bf){bf=e.t;best=e.p}
+ return best}
+// Days blocked as "Clinic closed" in Cliniko that aren't public holidays. In the real app these are read
+// from Cliniko each day (any all-day block whose note says "Clinic closed"); here they are sample dates.
+const CLOSED=[{d:'2026-12-24',n:'Christmas Eve'},{d:'2026-12-31',n:'New Year’s Eve'},{d:'2027-12-24',n:'Christmas Eve'},{d:'2027-12-31',n:'New Year’s Eve'}];
+const closedOf=k=>phOf(k)?{n:phOf(k).n,ph:true}:CLOSED.find(x=>x.d===k);
+const avgDow=(p,k)=>{const H=S.hist[p];if(!H||!H.length)return 0;const dow=D(k).getDay();return r2(H.reduce((a,w)=>a+w[dow],0)/H.length)};
+const czChoice=(p,k)=>S.leave.find(l=>l.closure&&l.p===p&&l.from===k);
+const czNeeded=()=>CLOSED.filter(c=>c.d>=S.day&&!phOf(c.d)).flatMap(c=>S.staff.filter(x=>!isCasual(x.id)&&avgDow(x.id,c.d)>0&&!czChoice(x.id,c.d)).map(x=>({c,x})));
+const satRate=s=>s.sat??s.award*S.rules.sat;
+const isCasual=p=>P(p)?.type==='Casual';
+function phHours(p,k){if(isCasual(p))return 0; // casuals aren't paid for public holidays
+if(!phOf(k))return 0;const H=S.hist[p];if(!H||!H.length)return 0;const dow=D(k).getDay();
+ if(S.rules.ph==='week5'&&dow>=1&&dow<=5)return r2(H.reduce((a,w)=>a+w[1]+w[2]+w[3]+w[4]+w[5],0)/H.length/5);
+ return r2(H.reduce((a,w)=>a+w[dow],0)/H.length)}
+function leaveFields(pre){const t=$(pre+'-t').value,al=t==='Annual leave',paid=!al||$(pre+'-pd').value==='paid';
+ document.querySelectorAll(`#${pre}-pd`).forEach(e=>e.closest('label').hidden=!al);$(pre+'-h').closest('label').hidden=!paid;$(pre+'-hint').hidden=!paid;
+ const p=pre==='to'?S.as:$('la-p').value,f=$(pre+'-f').value,to=$(pre+'-to').value;
+ if(f&&to&&to>=f){const ds=rosDays(p,f,to),rh=r2(ds.reduce((a,k)=>a+rosH(p,k),0));$(pre+'-h').placeholder=ds.length?h2(rh):'';
+  $(pre+'-hint').textContent=(ds.length?`Rostered ${h2(rh)} hours on these dates.`:`These dates are past the current roster: put the hours you would normally work.`)+(t==='Personal/sick leave'&&sickRun({p,from:f,to,type:t}).n>1?' More than one day in a row: they need to provide a medical certificate or statutory declaration.':'')}else{$(pre+'-hint').textContent='';$(pre+'-h').placeholder=''}
+ return{type:al&&!paid?'Unpaid leave':t,hours:paid?(+$(pre+'-h').value||null):null,paid}}
+const hrsTxt=l=>l.hours!=null&&l.type!=='Unpaid leave'?` · ${h2(l.hours)} paid hours`:l.type==='Unpaid leave'?' · unpaid':'';
+const blocks=t=>t!=='Personal/sick leave';
+const ovl=(a,b)=>a.from<=b.to&&b.from<=a.to;
+const span=l=>l.from===l.to?dname(l.from):`${dname(l.from)} to ${dname(l.to)}`;
+const nDays=l=>Math.round((D(l.to)-D(l.from))/864e5)+1;
+function lvPill(l){return`<span class="pill ${l.status==='approved'?'p-leave':'p-warn'}">${l.status==='approved'?'On leave':'Leave asked'}</span>`}
+const clash=l=>l.closure||l.wasSick?[]:S.leave.filter(x=>!x.closure&&!x.wasSick&&x.id!==l.id&&x.p!==l.p&&x.status==='approved'&&blocks(x.type)&&blocks(l.type)&&ovl(x,l));
+const before=l=>S.leave.filter(x=>x.id!==l.id&&x.p!==l.p&&x.status==='pending'&&blocks(x.type)&&blocks(l.type)&&ovl(x,l)&&x.lodged<l.lodged);
+const rosteredIn=l=>rosAll(l.p).filter(k=>k>=l.from&&k<=l.to);
+function check(l){if(!l.from||!l.to)return'Choose both dates.';if(l.type!=='Unpaid leave'&&!(l.hours>0))return'Put in how many paid hours.';if(l.to<l.from)return'The end date is before the start date.';
+ const c=clash(l);if(c.length)return`Those dates are already taken, as leave has been approved for another team member ${c.map(longSpan).join(' and ')}. Sorry! Leave requests are approved on a first-come, first-served basis.`;return''}
+const longD=k=>D(k).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+const longSpan=l=>l.from===l.to?'on '+longD(l.from):`from ${longD(l.from)} to ${longD(l.to)}`;
+const AL_RATE=4/52; // annual leave per ordinary hour, part-time (NES: 4 weeks a year)
+// Ordinary and paid-leave hours (not overtime) and leave taken, from the day after the Xero balance date to today.
+function accr(s){const r={paid:0,al:0,pl:0};if(!s.balAt)return r;const end=[DK[13],S.day].sort()[0];
+ for(let d=D(s.balAt);;){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);const k=K(d);if(k>end)break;const x=day(s.id,k);
+  if(x&&x.leave){if(x.leave!=='Unpaid leave')r.paid+=x.lh;if(x.leave==='Annual leave')r.al+=x.lh;if(x.leave==='Personal/sick leave')r.pl+=x.lh}else if(x)r.paid+=x.hrs;else{const h=phHours(s.id,k);if(h)r.paid+=h}}
+ return r}
+function alOf(s){if(s.type==='Casual'||s.alBal==null)return null;const a=accr(s),earned=a.paid*AL_RATE;return{start:s.alBal,earned,taken:a.al,end:s.alBal+earned-a.al}}
+const PL_RATE=1/26; // personal/carer's leave per ordinary hour, as Xero accrues it (76 h a year per 1,976 ordinary hours: NES 10 days)
+function plOf(s){if(s.type==='Casual')return null;const a=accr(s),earned=a.paid*PL_RATE;return{start:s.plBal,earned,taken:a.pl,end:s.plBal==null?null:s.plBal+earned-a.pl}}
+function renderAl(){
+ $('plTbl').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th class="num">Xero balance at set-up</th><th class="num">Earned since</th><th class="num">Taken since</th><th class="num">Balance today</th><th class="num">In days*</th></tr></thead><tbody>${S.staff.map(s=>{const a=plOf(s);if(!a)return`<tr><td>${esc(s.name)}</td><td colspan="5" class="small">Casual: no paid personal leave</td></tr>`;
+  const dayH=S.hist[s.id]?.length?(()=>{let h=0,n=0;for(const w of S.hist[s.id])for(const z of w)if(z>0){h+=z;n++}return n?h/n:0})():0;
+  return`<tr><td>${esc(s.name)}</td><td class="num">${a.start==null?`<label class="small" for="plb-${s.id}">Not entered: type it in from Xero<input id="plb-${s.id}" data-plb="${s.id}" type="number" step="0.0001" min="0" style="width:7em;text-align:right"></label>`:`${h2(a.start)} h`}</td><td class="num">+${h2(a.earned)}</td><td class="num">${a.taken?'−'+h2(a.taken):'0.00'}</td><td class="num">${a.end==null?'—':`<b>${h2(a.end)} h</b>${a.end<0?'<br><span class="pill p-bad">More taken than they have: the extra must be unpaid</span>':''}`}</td><td class="num">${a.end!=null&&dayH?(a.end/dayH).toFixed(1):'—'}</td></tr>`}).join('')}</tbody></table></div><p class="small">*Days of leave at the length of their usual working day over the last 12 weeks.</p>`;
+ $('alTbl').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th class="num">Xero balance at set-up</th><th class="num">Earned since</th><th class="num">Taken since</th><th class="num">Balance today</th><th class="num">In weeks*</th></tr></thead><tbody>${S.staff.map(s=>{const a=alOf(s);const wk=S.hist[s.id]?.length?S.hist[s.id].reduce((x,w)=>x+w.reduce((y,z)=>y+z,0),0)/S.hist[s.id].length:0;
+  return a?`<tr><td>${esc(s.name)}</td><td class="num">${h2(a.start)} h</td><td class="num">+${h2(a.earned)}</td><td class="num">${a.taken?'−'+h2(a.taken):'0.00'}</td><td class="num"><b>${h2(a.end)} h</b></td><td class="num">${wk?(a.end/wk).toFixed(1):'—'}</td></tr>`:`<tr><td>${esc(s.name)}</td><td colspan="5" class="small">Casual: no annual leave</td></tr>`}).join('')}</tbody></table></div><p class="small">*Weeks of leave at their usual weekly hours over the last 12 weeks.</p>`;
+ const m=me();if(!m||isMgr())return;const a=alOf(m);$('myAl').innerHTML=`<h3>Your annual leave</h3>`+(a?`<p style="font-size:28px;margin:4px 0"><b>${h2(a.end)} hours</b></p><p class="small">${h2(a.start)} h in Xero at set-up, plus ${h2(a.earned)} h earned since${a.taken?`, less ${h2(a.taken)} h taken`:''}.</p>`:'<p class="small">As a casual you don’t get annual leave.</p>');
+ {const b=plOf(m);$('myAl').innerHTML+=`<h3 style="margin-top:18px">Your personal (sick and carer’s) leave</h3>`+(!b?'<p class="small">As a casual you don’t get paid personal leave.</p>':b.end==null?'<p class="small">Not set up yet: the Practice Manager will enter it from Xero.</p>':`<p style="font-size:28px;margin:4px 0"><b>${h2(b.end)} hours</b></p><p class="small">${h2(b.start)} h in Xero at set-up, plus ${h2(b.earned)} h earned since${b.taken?`, less ${h2(b.taken)} h taken`:''}.</p>`)}
+}
+$('plTbl').addEventListener('change',e=>{const id=e.target.dataset.plb;if(!id||e.target.value==='')return;P(id).plBal=Math.max(0,+e.target.value);all()});
+function renderLeave(){renderAl();
+ const pend=S.leave.filter(l=>l.status==='pending').sort((a,b)=>a.lodged.localeCompare(b.lodged));
+ $('lvPending').innerHTML=pend.length?pend.map(l=>{const c=clash(l),b=before(l),ro=rosteredIn(l);
+  return`<div style="border-bottom:1px solid var(--rule);padding:10px 0"><p><b>${esc(P(l.p).name)}</b> · ${esc(tname(l))} · ${span(l)} (${nDays(l)} day${nDays(l)>1?'s':''})${hrsTxt(l)}<br><span class="small">Asked ${dname(l.lodged)}${l.note?' · “'+esc(l.note)+'”':''}</span></p>
+  ${c.length?`<p>${pills([['bad','Overlaps approved leave: '+c.map(x=>P(x.p).name.split(' ')[0]+' '+span(x)).join(', ')]])}</p>`:''}
+  ${b.length?`<p>${pills([['warn','Asked after '+b.map(x=>P(x.p).name.split(' ')[0]).join(', ')+' for some of these dates: first in, best dressed']])}</p>`:''}
+  ${ro.length?`<p>${pills([['info','Rostered on '+ro.map(dname).join(', ')+': needs cover']])}</p>`:''}
+  <div class="row"><button type="button" class="pri" data-lv="ok" data-id="${l.id}" ${c.length?'disabled':''}>Approve</button><label for="rsn-${l.id}" style="flex:1">Reason if declining<input id="rsn-${l.id}" autocomplete="off"></label><button type="button" data-lv="no" data-id="${l.id}">Decline</button></div></div>`}).join(''):'<p>No requests waiting.</p>';
+ const sk=S.leave.filter(l=>(l.type==='Personal/sick leave'||l.wasSick)&&l.status==='approved').sort((a,b)=>b.from.localeCompare(a.from));
+ $('lvSick').innerHTML=sk.length?`<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Dates</th><th>Paid hours</th><th>Added</th><th>Note</th><th>Medical certificate</th></tr></thead><tbody>${sk.map(l=>{const R=l.wasSick?{n:0,run:[]}:sickRun(l),need=!l.wasSick&&certNeeded(l);return`<tr><td>${esc(P(l.p).name)}</td><td>${span(l)}</td><td>${h2(l.hours??0)}</td><td>${dname(l.lodged)}</td><td>${esc(l.note||'')}</td><td>${l.wasSick?`${pills([['bad','Changed to unpaid: no evidence']])} <button type="button" class="link" data-cert="paid" data-id="${l.id}">Undo</button>`:!need?`<span class="small">not needed (1 day)</span> <button type="button" class="link" data-cert="req" data-id="${l.id}">Request evidence</button>`:R.got?`${pills([['ok','Received']])} <button type="button" class="link" data-cert="no" data-id="${l.id}">Undo</button>`:R.sent?`${pills([['info','Sent '+dname(R.sent.at)+': please check']])}<br>${FILES[R.sent.key]?`<a href="${FILES[R.sent.key]}" target="_blank" rel="noopener">View ${esc(R.sent.name)}</a>`:`<span class="small">${esc(R.sent.name)} (the sample file isn't kept)</span>`}<br><button type="button" class="link" data-cert="yes" data-id="${l.id}">Accept</button><br><label for="ca-${l.id}" class="small">Reason if asking again<input id="ca-${l.id}" autocomplete="off" placeholder="e.g. can't read the dates"></label><button type="button" class="link" data-cert="again" data-id="${l.id}">Ask again</button><br><button type="button" class="link" data-cert="unpaid" data-id="${l.id}">Not satisfactory: change to unpaid leave</button>`:`${pills([['warn',R.n>1?`Needed: ${R.n} days in a row`:'Requested']])}${R.ask?' <span class="small">asked again</span>':''} <button type="button" class="link" data-cert="yes" data-id="${l.id}">Mark received (given on paper)</button><br><button type="button" class="link" data-cert="unpaid" data-id="${l.id}">Not provided: change to unpaid leave</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p>None.</p>';
+ const up=S.leave.filter(l=>l.status==='approved'&&!l.closure&&!l.wasSick&&l.type!=='Personal/sick leave'&&l.to>=DK[0]).sort((a,b)=>a.from.localeCompare(b.from));
+ $('lvApproved').innerHTML=up.length?`<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Type</th><th>Dates</th><th>Paid hours</th><th></th></tr></thead><tbody>${up.map(l=>`<tr><td>${esc(P(l.p).name)}</td><td>${esc(tname(l))}</td><td>${span(l)}</td><td>${l.type==='Unpaid leave'?'unpaid':h2(l.hours??0)}</td><td><button type="button" class="link" data-lv="undo" data-id="${l.id}">Cancel approval</button></td></tr>`).join('')}</tbody></table></div>`:'<p>None.</p>';
+ const dec=S.leave.filter(l=>l.status==='declined');
+ $('lvDeclined').innerHTML=dec.length?dec.map(l=>`<p>${esc(P(l.p).name)} · ${esc(tname(l))} · ${span(l)}${l.reason?' · '+esc(l.reason):''}</p>`).join(''):'<p class="small">None.</p>';
+ const SH=S.staff;
+ $('phTbl').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Holiday</th>${SH.map(x=>`<th class="num">${esc(x.name.split(' ')[0])}</th>`).join('')}<th></th></tr></thead><tbody>${S.ph.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(h=>`<tr><td>${dname(h.d)}${h.d.slice(0,4)!==S.day.slice(0,4)?' '+h.d.slice(0,4):''}</td><td>${esc(h.n)}</td>${SH.map(x=>{const hh=phHours(x.id,h.d),rate=S.rules.leaveAt==='award'?x.award:x.award+x.bonus;return`<td class="num">${hh?`${h2(hh)} h<br><span class="small">${money(hh*rate)}</span>`:'<span class="small">—</span>'}</td>`}).join('')}<td><button type="button" class="link" data-phx="${h.d}">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
+ const czUp=CLOSED.filter(c=>c.d>=S.day&&!phOf(c.d));
+ $('czTbl').innerHTML=czUp.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Closed for</th>${SH.map(x=>`<th>${esc(x.name.split(' ')[0])}</th>`).join('')}</tr></thead><tbody>${czUp.map(c=>`<tr><td>${dname(c.d)}</td><td>${esc(c.n)}</td>${SH.map(x=>{const l=czChoice(x.id,c.d),av=avgDow(x.id,c.d);
+  return`<td>${l?(l.type==='Unpaid leave'?pills([['info','Unpaid']]):pills([['ok','Paid '+h2(l.hours)+' h']])):av?pills([['warn','Not chosen yet']]):'<span class="small">doesn’t work that day</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<p>None coming up.</p>';
+ if(!$('la-p').options.length){$('la-p').innerHTML=S.staff.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');$('la-t').innerHTML=['Personal/sick leave','Annual leave'].map(t=>`<option>${t}</option>`).join('');leaveFields('la')}
+}
+$('lvPending').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const l=S.leave.find(x=>x.id==b.dataset.id);
+ if(b.dataset.lv==='ok'){if(clash(l).length)return;l.status='approved';l.decided=S.day;delete S.ok[l.p]}
+ if(b.dataset.lv==='no'){l.status='declined';l.reason=$('rsn-'+l.id).value.trim();l.decided=S.day}
+ all()});
+$('lvSick').addEventListener('click',e=>{const b=e.target.closest('[data-cert]');if(!b)return;const l=S.leave.find(x=>x.id==b.dataset.id);
+ if(b.dataset.cert==='paid'){for(const x of S.leave.filter(x=>x.wasSick&&x.p===l.p&&x.wasSick.grp===l.wasSick.grp)){x.type='Personal/sick leave';x.hours=x.wasSick.hours;delete x.wasSick}return all()}
+ const R=sickRun(l);
+ if(b.dataset.cert==='req'){l.evReq=S.day;return all()}
+ if(b.dataset.cert==='unpaid'){const g=Date.now();for(const x of R.run){x.wasSick={hours:x.hours,on:S.day,grp:g};x.type='Unpaid leave';x.hours=null}return all()}
+ if(b.dataset.cert==='again'){const why=$('ca-'+l.id).value.trim();for(const x of R.run){delete x.certFile;x.certAsk=''}l.certAsk=why||'Please send it again';return all()}
+ for(const x of R.run)delete x.cert;if(b.dataset.cert==='yes')l.cert=S.day;all()});
+$('lvApproved').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const l=S.leave.find(x=>x.id==b.dataset.id);l.status='pending';delete S.ok[l.p];all()});
+$('phTbl').addEventListener('click',e=>{const b=e.target.closest('[data-phx]');if(!b)return;S.ph=S.ph.filter(x=>x.d!==b.dataset.phx);all()});
+$('phAdd').addEventListener('submit',e=>{e.preventDefault();const d=$('ph-d').value;if(!d||phOf(d))return;S.ph.push({d,n:$('ph-n').value.trim()});e.target.reset();all()});
+$('lvAdd').addEventListener('input',()=>leaveFields('la'));
+$('lvAdd').addEventListener('submit',e=>{e.preventDefault();const x=leaveFields('la'),l={id:Date.now(),p:$('la-p').value,type:x.type,hours:x.hours,from:$('la-f').value,to:$('la-to').value,lodged:S.day,note:$('la-n').value.trim(),status:'approved',decided:S.day};
+ const err=check(l);$('la-err').textContent=err;if(err)return;S.leave.push(l);delete S.ok[l.p];e.target.reset();leaveFields('la');all();
+ const hit=needsCover().filter(x=>x.startsWith(l.p+'|')&&x.split('|')[1]>=l.from&&x.split('|')[1]<=l.to);if(hit.length){$('la-err').innerHTML=`Saved. ${esc(P(l.p).name)} was rostered on ${hit.map(x=>dname(x.split('|')[1])).join(', ')}. <button type="button" class="link" id="goCover">Find cover</button>`;$('goCover').onclick=()=>findCover(hit[0])}});
+
+/* ---------- staff: my roster, time off ---------- */
+function mbPick(d){const r=d.r;if(!r||r.f-r.s<=360||d.k<S.day||(d.k===S.day&&d.ci!=null))return'';const id='mb-'+d.k;
+ return`<label for="${id}" class="small" style="display:block;margin-bottom:4px">Unpaid meal break${r.mb==null?' <b style="color:var(--bad)">(please choose)</b>':''}<select id="${id}" data-mb="${d.k}"><option value="">Choose…</option>${MB.map(([v,t])=>`<option value="${v}"${String(r.mb)===v?' selected':''}>${t}</option>`).join('')}</select></label>`}
+$('mineRows').addEventListener('change',e=>{const k=e.target.dataset.mb;if(!k||!e.target.value)return;setMb(S.ros[S.as+'|'+k],e.target.value);all()});
+function renderMyAvail(){const s=me();if(!s)return;$('avIntro').textContent=isMgr()?'Your own days and times. They show on the roster beside everyone else’s, and the suggestions and cover finder work around them.':'Tell the Practice Manager which days and times you can work, and which you’d prefer. They use it when building the roster and when looking for someone to cover a shift.';
+ $('mineAvail').innerHTML=`${hasAvail(s.id)?'':'<p class="msg"><b>Please fill this in.</b> It helps the Practice Manager build the roster around you.</p>'}<p class="small">Choose for each day. Preferred start and finish are the hours you’d like, if you have a favourite shift. Use “Copy to Mon–Fri” to give every weekday the same answer. If you choose “Available part of the day”, put the time you can’t work (for example uni 9 am – 1 pm). Leave the times blank if you can do any time the clinic is open. Changes save as you go and the Practice Manager sees them straight away.${S.avail[s.id]?._at?` Last updated ${dname(S.avail[s.id]._at)}.`:''}</p>${availTable(s.id)}`}
+function renderMine(){const s=me();if(!s||isMgr())return;
+ $('mineHead').textContent=`${s.name.split(' ')[0]}'s roster and hours`;
+ const ds=DK.map(k=>day(s.id,k)||(S.ros[s.id+'|'+k]?null:null)).filter(Boolean),w=pay(s);
+ $('mineKpis').innerHTML=[['Rostered this fortnight',h2(DK.reduce((a,k)=>{const r=S.ros[s.id+'|'+k];return a+(r?(r.f-r.s-r.bl)/60:0)},0))+' h'],['Paid so far',h2(w.total)+' h'],...(KEY?[['Gross so far',money(w.gross)],['Of which bonus',money(w.L.bonus)]]:[])].map(x=>`<div class="kpi"><span class="small">${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ const later=[...new Set([...rosAll(s.id),...S.extra.filter(x=>x.p===s.id).map(x=>x.k)])].filter(k=>k>DK[13]).sort();
+ $('mineLater').innerHTML=later.length?`<h3>Coming up</h3><div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Shift</th><th class="num">Hours</th></tr></thead><tbody>${later.map(k=>{const r=S.ros[s.id+'|'+k];return`<tr><td><b>${dname(k)}</b></td><td>${r?shiftTxt(r):''}${exOn(s.id,k).map(x=>`<br>${esc(x.kind)} ${T(x.s)}–${T(x.f)}`).join('')}</td><td class="num">${h2((r?(r.f-r.s-r.bl)/60:0)+exH(s.id,k))}</td></tr>`}).join('')}</tbody></table></div>`:'<h3>Coming up</h3><p class="small">No shifts rostered after this fortnight yet.</p>';
+ $('mineRows').innerHTML=ds.length?ds.map(d=>`<tr><td><b>${dname(d.k)}</b></td><td class="tlc">${track(d)}</td><td class="num">${d.k>S.day?'':d.leave?h2(d.lh):h2(d.hrs+d.ot)}</td><td>${mbPick(d)}${d.k>S.day?'<span class="small">coming up</span>':pills(d.issues)}</td></tr>`).join(''):'<tr><td colspan="4" class="small">No shifts this fortnight.</td></tr>';
+}
+function renderTimeoff(){const s=me();if(!s||isMgr())return;if(!KEY)$('myAl').innerHTML='<h3>Your leave balances</h3><p class="small">They’re on your payslip, or ask the Practice Manager.</p>';
+ {const c=isCasual(me().id);$('toForm').hidden=c;let n=$('toCasual');if(!n){n=document.createElement('p');n.id='toCasual';n.className='small';$('toForm').after(n)}n.textContent=c?'As a casual you don’t get paid annual leave. If you can’t do a shift you’ve agreed to, call the Practice Manager.':''}
+ if(!$('to-t').options.length){$('to-t').innerHTML='<option>Annual leave</option>';leaveFields('to')}
+ const blk=S.leave.filter(l=>l.p!==s.id&&!l.closure&&!l.wasSick&&l.status==='approved'&&blocks(l.type)&&l.to>=S.day).sort((a,b)=>a.from.localeCompare(b.from));
+ $('toBlocked').innerHTML=blk.length?'<ul>'+blk.map(l=>`<li>${span(l)}</li>`).join('')+'</ul>':'<p>All dates are open.</p>';
+ const mine=S.leave.filter(l=>l.p===s.id).sort((a,b)=>b.from.localeCompare(a.from));
+ const st={pending:['warn','Waiting for the Practice Manager'],approved:['ok','Approved'],declined:['bad','Declined']};
+ $('toMine').innerHTML=mine.length?`<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Dates</th><th>Paid hours</th><th>Asked</th><th>Status</th></tr></thead><tbody>${mine.map(l=>`<tr><td>${esc(tname(l))}</td><td>${span(l)}</td><td>${l.type==='Unpaid leave'?'unpaid':h2(l.hours??0)}</td><td>${dname(l.lodged)}</td><td>${pills([l.wasSick?['bad','Not paid: evidence not provided']:l.type==='Personal/sick leave'?['info','Recorded by the Practice Manager']:st[l.status]])}${certNeeded(l)?certPill(sickRun(l)):''}${l.reason?' <span class="small">'+esc(l.reason)+'</span>':''}</td></tr>`).join('')}</tbody></table></div>`:'<p>No requests yet.</p>';
+}
+const FILES={}; // prototype only: the file itself is kept in this browser tab until reload, never saved
+const certPill=R=>R.got?pills([['ok','Evidence received']]):R.sent?pills([['info','Sent: waiting for the Practice Manager']]):pills([['warn','Evidence needed: upload your medical certificate or statutory declaration']]);
+function renderCert(){const s=me();if(!s||isMgr())return;
+ const runs=[...new Map(S.leave.filter(l=>l.p===s.id&&certNeeded(l)).map(l=>{const R=sickRun(l);return[R.a,{l,R}]})).values()];
+ $('certCard').hidden=!runs.length;
+ $('certMine').innerHTML=runs.map(({l,R})=>`<div class="row" style="border-bottom:1px solid var(--rule);padding:8px 0;align-items:end"><div style="flex:1"><b>Sick ${R.a===R.b?dname(R.a):dname(R.a)+' to '+dname(R.b)}</b> · ${R.n} day${R.n>1?'s':''}<br>${certPill(R)}${R.sent&&!R.got?` <span class="small">${esc(R.sent.name)}, sent ${dname(R.sent.at)}</span>`:''}${R.ask&&!R.sent?`<br><span class="small" style="color:var(--bad)">The Practice Manager asked for it again: ${esc(R.ask)}</span>`:''}</div>
+  ${R.got?'':`<label for="cf-${l.id}">${R.sent?'Send a different file':'Medical certificate or statutory declaration'}<input type="file" id="cf-${l.id}" accept="image/*,application/pdf"></label><button type="button" class="pri" data-certup="${l.id}">Send to the Practice Manager</button>`}</div>`).join('');
+}
+$('certMine').addEventListener('click',e=>{const id=e.target.dataset.certup;if(!id)return;const f=$('cf-'+id).files[0];if(!f){$('cf-'+id).focus();return}
+ const l=S.leave.find(x=>x.id==id),R=sickRun(l);for(const x of R.run){delete x.certFile;delete x.certAsk}
+ const key=l.id+'-'+Date.now();FILES[key]=URL.createObjectURL(f);l.certFile={name:f.name,size:f.size,at:S.day,key};all()});
+function renderCz(){const s=me();if(!s||isMgr())return;if(isCasual(s.id)){$('czMine').innerHTML='<p class="small">As a casual you’re only paid for shifts you work, so there’s nothing to choose for closed days.</p>';return}
+ const up=CLOSED.filter(c=>c.d>=S.day&&!phOf(c.d)&&avgDow(s.id,c.d)>0);
+ $('czMine').innerHTML=up.length?up.map(c=>{const l=czChoice(s.id,c.d),av=avgDow(s.id,c.d),v=l?(l.type==='Unpaid leave'?'unpaid':'paid'):'';
+  return`<div class="row" style="border-bottom:1px solid var(--rule);padding:8px 0;align-items:end"><div style="flex:1"><b>${dname(c.d)}</b> · ${esc(c.n)}<br><span class="small">You normally work about ${h2(av)} hours on a ${D(c.d).toLocaleDateString('en-AU',{weekday:'long'})}.</span></div>
+  <label for="cz-${c.d}">Your choice<select id="cz-${c.d}" data-cz="${c.d}"><option value=""${v?'':' selected'}>Choose…</option><option value="paid"${v==='paid'?' selected':''}>Paid annual leave</option><option value="unpaid"${v==='unpaid'?' selected':''}>Unpaid leave</option></select></label>
+  <label for="czh-${c.d}"${v==='unpaid'?' hidden':''}>Paid hours<input type="number" id="czh-${c.d}" step="0.25" min="0" value="${l&&l.type!=='Unpaid leave'?l.hours:av}" style="width:6em"></label>
+  <button type="button" class="pri" data-czsave="${c.d}">${l?'Update':'Save'}</button>${l?pills([['ok','Saved']]):pills([['warn','Please choose']])}</div>`}).join(''):'<p>No closed days coming up that you would normally work.</p>';
+}
+$('czMine').addEventListener('change',e=>{const k=e.target.dataset.cz;if(!k)return;$('czh-'+k).closest('label').hidden=e.target.value==='unpaid'});
+$('czMine').addEventListener('click',e=>{const k=e.target.dataset.czsave;if(!k)return;const v=$('cz-'+k).value;if(!v){$('cz-'+k).focus();return}
+ const h=+$('czh-'+k).value;if(v==='paid'&&!(h>0)){$('czh-'+k).focus();return}
+ S.leave=S.leave.filter(l=>!(l.closure&&l.p===S.as&&l.from===k));
+ S.leave.push({id:Date.now(),p:S.as,type:v==='paid'?'Annual leave':'Unpaid leave',hours:v==='paid'?h:null,from:k,to:k,lodged:S.day,status:'approved',closure:true,note:'Clinic closed: '+CLOSED.find(c=>c.d===k).n});all()});
+function toDraft(){const s=me(),x=leaveFields('to');return{id:Date.now(),p:s.id,type:x.type,hours:x.hours,from:$('to-f').value,to:$('to-to').value,lodged:S.day,note:$('to-n').value.trim(),status:'pending'}}
+$('toForm').addEventListener('input',()=>{const l=toDraft(),taken=!!(l.from&&l.to&&clash(l).length);$('to-send').disabled=taken;$('to-send').textContent=taken?'Request denied – choose another date':'Request annual leave';$('to-err').textContent=taken?check(l):'';$('to-warn').textContent=l.from&&l.to&&!check(l)&&S.leave.some(x=>x.p!==l.p&&x.status==='pending'&&blocks(x.type)&&blocks(l.type)&&ovl(x,l))?'Someone else has already asked for some of these dates. You can still ask; the Practice Manager decides in the order requests came in.':''});
+$('toForm').addEventListener('submit',e=>{e.preventDefault();const l=toDraft(),err=check(l);$('to-err').textContent=err;if(err)return;S.leave.push(l);e.target.reset();$('to-warn').textContent='';$('to-send').disabled=false;$('to-send').textContent='Request annual leave';leaveFields('to');all()});
+
+/* ---------- who's away calendar ---------- */
+const PCOL=['#21385b','#1f7a6d','#8a3b6b','#96691a','#3d5fa8','#6b6b2a'];
+let calM=null;
+function renderCal(){const mgr=isMgr();if(!calM)calM=S.day.slice(0,7);
+ const [y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+ $('calTitle').textContent=first.toLocaleDateString('en-AU',{month:'long',year:'numeric'});
+ $('calSub').textContent=mgr?'Approved leave, sick leave, and every day the clinic is closed: Sundays, public holidays and any day blocked as “Clinic closed” in Cliniko. Dashed names are requests still waiting for you.':'Everyone who is away, and the days the clinic is closed, so you can plan. Reasons are private: only the Practice Manager sees them.';
+ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const kind=l=>l.type==='Personal/sick leave'||l.wasSick?'sick':l.type==='Unpaid leave'?'unpaid':'annual';
+ let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dh">${x}</div>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d);if(i>=35&&d.getMonth()!==m-1)break;
+  const cz=closedOf(k)||(d.getDay()===0?{n:'',sun:true}:null);
+  const ls=cz?[]:S.leave.filter(l=>l.from<=k&&k<=l.to&&(l.status==='approved'||(mgr&&l.status==='pending')));
+  h+=`<div class="cd${d.getMonth()!==m-1?' out':''}${d.getDay()===0||d.getDay()===6?' wk':''}${cz?' shut':''}${k===S.day?' today':''}"><span class="n">${d.getDate()}</span>${cz?`<span class="ph">Clinic closed<br>${cz.sun?'Sunday':esc(cz.n)+(cz.ph?'':' (Cliniko)')}</span>`:''}${ls.map(l=>{const st=S.staff.findIndex(x=>x.id===l.p),c=PCOL[st%PCOL.length],nm=P(l.p).name.split(' ')[0];
+   return`<span class="who${l.status==='pending'?' asked':''}" style="background:${c};${l.status==='pending'?'color:'+c:''}" title="${esc(P(l.p).name)}${mgr?' · '+esc(tname(l))+(l.status==='pending'?' (asked)':''):' · away'}">${esc(nm)}${mgr?' · '+kind(l):''}</span>`}).join('')}</div>`}
+ $('cal').innerHTML=h;
+ $('calKey').innerHTML=S.staff.map((x,i)=>`<span class="who" style="background:${PCOL[i%PCOL.length]};display:inline-block;margin-right:6px">${esc(x.name.split(' ')[0])}</span>`).join('')+(mgr?' Dashed = asked, not yet approved.':'');
+}
+const calStep=n=>{const[y,m]=calM.split('-').map(Number),d=new Date(y,m-1+n,1);calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;renderCal()};
+$('calPrev').onclick=()=>calStep(-1);$('calNext').onclick=()=>calStep(1);$('calToday').onclick=()=>{calM=S.day.slice(0,7);renderCal()};
+
+/* ---------- who is signed in ---------- */
+const me=()=>P(S.as)||null,isMgr=()=>!!me()&&me().role==='Practice manager';
+const NAVX=()=>!me()?[['clock','Reception clock']]:isMgr()?NAV_M:NAV_S;
+const NAV_M=[['clock','My Clock'],['dashboard','Dashboard'],['roster','Current roster'],['upcoming','Upcoming rosters'],['availability','My availability'],['attendance','Attendance'],['leave','Leave'],['calendar',"Who's away"],['wages','Wage sheets'],['people','Staff & rates']];
+const NAV_S=[['clock','My Clock'],['mine','My roster & hours'],['availability','My availability'],['timeoff','Time off'],['calendar',"Who's away"]];
+function renderNav(){const m=me();$('whoNow').textContent=m?'Signed in: '+m.name.split(' ')[0]:'Reception';$('signBtn').textContent=m?'Sign out':'Sign in';$('mgrBar').hidden=!isMgr();
+ $('fnNote').innerHTML=`Saved on this computer only, pay figures locked with your password. ${S.lastBackup?'Last backup '+dname(S.lastBackup)+'.':'<b>No backup yet.</b>'}`+(FN_OFF?` <b>Showing last fortnight, ${fnShort()}.</b>`:'');
+ $('nav').innerHTML=NAVX().map(n=>`<a href="#${n[0]}">${n[1]}${m&&n[0]==='availability'&&!hasAvail(S.as)?' <span class="dot" aria-label="not filled in yet">●</span>':''}</a>`).join('')}
+
+/* ---------- routing ---------- */
+const SCREENS=['dashboard','roster','clock','attendance','leave','calendar','wages','people','mine','availability','timeoff'];
+function route(){const h=location.hash.slice(1),ok=NAVX().map(n=>n[0]),cur=ok.includes(h)?h:ok[0];
+ const sec=cur==='upcoming'?'roster':cur;if(cur==='roster')RF=0;else if(cur==='upcoming'&&RF<1)RF=1;if(sec==='roster')renderRoster();
+ SCREENS.forEach(x=>$('s-'+x).hidden=x!==sec);document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+cur)&&a.setAttribute('aria-current','page'))}
+addEventListener('hashchange',route);
+/* ---------- reception version: sign-in, lock, set-up, staff editing, backups ---------- */
+// Only the Practice Manager (signed in with the password) sees and renders the pay screens.
+function all(){renderMyAvail();renderClock();if(me())renderCal();
+ if(isMgr()&&KEY){renderDash();renderRoster();renderAtt();renderLeave();renderWages();renderPeople();if(document.activeElement!==$('pracList'))$('pracList').value=PR().join('\n')}
+ renderMine();renderTimeoff();renderCz();renderCert();save()}
+
+// PINs are stored scrambled: a random salt and a SHA-256 of salt + PIN.
+function rnd(n){return[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function setPin(s,pin){s.pinS=rnd(8);s.pinH=sha256(s.pinS+':'+pin)}
+function pinOk(s,pin){return!!s.pinH&&sha256(s.pinS+':'+pin)===s.pinH}
+function sha256(ascii){const r=(v,a)=>(v>>>a)|(v<<(32-a)),mp=Math.pow,ml=mp(2,32);let res='';const w=[],a8=ascii.length*8;
+ const hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];let pl=k.length;const ic={};
+ for(let c=2;pl<64;c++){if(!ic[c]){for(let i=0;i<313;i+=c)ic[i]=c;hash[pl]=(mp(c,.5)*ml)|0;k[pl++]=(mp(c,1/3)*ml)|0}}
+ ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+ for(let i=0;i<ascii.length;i++){const j=ascii.charCodeAt(i);if(j>>8)return'';w[i>>2]|=j<<((3-i)%4)*8}
+ w[w.length]=((a8/ml)|0);w[w.length]=a8;let H=hash.slice(0,8);
+ for(let j=0;j<w.length;){const W=w.slice(j,j+=16),old=H;H=H.slice(0,8);
+  for(let i=0;i<64;i++){const w15=W[i-15],w2=W[i-2],a=H[0],e=H[4];
+   const t1=H[7]+(r(e,6)^r(e,11)^r(e,25))+((e&H[5])^(~e&H[6]))+k[i]+(W[i]=i<16?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);
+   const t2=(r(a,2)^r(a,13)^r(a,22))+((a&H[1])^(a&H[2])^(H[1]&H[2]));H=[(t1+t2)|0].concat(H);H[4]=(H[4]+t1)|0}
+  for(let i=0;i<8;i++)H[i]=(H[i]+old[i])|0}
+ for(let i=0;i<8;i++)for(let j=3;j+1;j--){const b=(H[i]>>(j*8))&255;res+=(b<16?'0':'')+b.toString(16)}
+ return res}
+
+// Pay figures are encrypted with a key made from the manager password (PBKDF2, 250,000 rounds, AES-GCM).
+const b64=u=>{let t='';for(const b of new Uint8Array(u))t+=String.fromCharCode(b);return btoa(t)},ub64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function deriveKey(pw,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encJson(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))))}}
+async function decJson(key,e){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(e.iv)},key,ub64(e.ct))))}
+async function writeSecNow(){if(!KEY)return;const e=await encJson(KEY,secretOf());localStorage.setItem(SEC_KEY,JSON.stringify(e))}
+async function unlockWith(pw){if(!S.lock||!crypto.subtle)return false;try{const key=await deriveKey(pw,ub64(S.lock.salt));if(await decJson(key,S.lock.check)!=='ok')return false;
+  const raw=localStorage.getItem(SEC_KEY),sec=raw?await decJson(key,JSON.parse(raw)):{people:{},bp:[]};
+  for(const p of S.people)Object.assign(p,sec.people?.[p.id]||{});S.bp=sec.bp||[];KEY=key;return true}catch(e){return false}}
+async function lockNow(){if(!KEY)return;clearTimeout(SECT);await SECBUSY;await writeSecNow();KEY=null;for(const p of S.people)SECF.forEach(f=>delete p[f]);S.bp=[];saveNow()}
+
+// Signing in and out. Nobody signed in = the reception clock only. Signs out after 5 minutes without use.
+$('signBtn').onclick=()=>me()?signOut():openSignIn();
+async function signOut(){clearTimeout(lockT);await lockNow();S.as=null;C=home0();if(FN_OFF)setFn(0,true);location.hash='#clock';renderNav();route();all()}
+let lockT;function poke(){clearTimeout(lockT);if(S.as)lockT=setTimeout(signOut,5*60*1000)}
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,poke,{passive:true}));
+function openSignIn(){const ppl=S.people.filter(x=>x.active!==false);$('dlg').classList.remove('wide');
+ $('dlgForm').innerHTML=`<h3>Sign in</h3><label for="si-p">Who are you?<select id="si-p">${ppl.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>
+  <label for="si-c" id="si-l">PIN<input id="si-c" type="password" autocomplete="off"></label><p class="small" id="si-h"></p><p class="err" id="si-err" aria-live="polite" style="color:var(--bad)"></p>
+  <div class="row" style="margin-top:12px"><button type="submit" class="pri" id="si-go">Sign in</button><button type="button" id="si-x">Cancel</button><button type="button" class="link" id="si-forgot" hidden>Forgotten the password?</button></div>`;
+ const upd=()=>{const m=P($('si-p').value)?.role==='Practice manager';$('si-l').firstChild.textContent=m?'Manager password':'Your clock PIN';$('si-c').inputMode=m?'text':'numeric';
+  $('si-h').textContent=m?'':'The same 4 digits you use on the clock.';$('si-forgot').hidden=!m;$('si-err').textContent=''};
+ $('si-p').onchange=upd;upd();$('si-x').onclick=()=>$('dlg').close();$('si-forgot').onclick=forgotPw;
+ $('dlg').onclose=()=>{$('dlgForm').onsubmit=null};$('dlg').showModal();$('si-c').focus();
+ $('dlgForm').onsubmit=async e=>{e.preventDefault();const s=P($('si-p').value),c=$('si-c').value,err=t=>{$('si-err').textContent=t;$('si-c').value='';$('si-c').focus()};
+  if(s.role==='Practice manager'){$('si-go').disabled=true;$('si-go').textContent='Checking…';const ok=await unlockWith(c);$('si-go').disabled=false;$('si-go').textContent='Sign in';if(!ok)return err('That password doesn’t match.')}
+  else{if(!s.pinH)return err('Choose your PIN first: tap your name on the reception clock.');if(!pinOk(s,c))return err('That PIN doesn’t match.')}
+  $('dlg').close();S.as=s.id;C=home0();renderNav();location.hash='#'+NAVX()[0][0];route();all();poke()}}
+function forgotPw(){$('dlgForm').onsubmit=null;
+ $('dlgForm').innerHTML=`<h3>Forgotten manager password</h3><p>The pay figures are locked with that password and can’t be opened without it, by anyone.</p><p>The only way back in is to delete everything the app holds on this computer and set it up again. A backup can’t help either: its pay figures are locked with the same password.</p>
+  <label class="sw"><input type="checkbox" id="fp-ok"> Delete everything on this computer and start again</label><p class="err" id="fp-err" style="color:var(--bad)"></p>
+  <div class="row" style="margin-top:12px"><button type="button" class="pri" id="fp-go">Delete and start again</button><button type="button" id="fp-x">Cancel</button></div>`;
+ $('fp-x').onclick=()=>$('dlg').close();
+ $('fp-go').onclick=()=>{if(!$('fp-ok').checked){$('fp-err').textContent='Tick the box to confirm.';return}localStorage.removeItem(STORE);localStorage.removeItem(SEC_KEY);location.reload()}}
+
+// First run on a computer: the Practice Manager and the password.
+const slug=n=>{const b=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'p';let id=b,i=2;while(P(id))id=b+'-'+i++;return id};
+const newPerson=(id,name,role)=>({id,name,role,type:'Part-time',level:'',award:0,bonus:0,scale:2,alBal:null,plBal:null,balAt:null,active:true});
+async function newPassword(w){const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await deriveKey(w,salt);S.lock={salt:b64(salt),check:await encJson(KEY,'ok')}}
+function firstRun(){$('dlg').classList.remove('wide');
+ $('dlgForm').innerHTML=`<h3>Set up the Staff Manager on this computer</h3><p class="small">Nothing is saved on this computer yet. Start with the Practice Manager; everyone else is added on the Staff &amp; rates page.</p>
+  <label for="fr-n">Practice Manager’s first name<input id="fr-n" maxlength="40" autocomplete="off"></label>
+  <label for="fr-w">Manager password, at least 10 characters<input id="fr-w" type="password" autocomplete="new-password"></label>
+  <label for="fr-w2">Type the password again<input id="fr-w2" type="password" autocomplete="new-password"></label>
+  <p class="small">It locks the pay figures. If it’s forgotten they can’t be recovered, so keep it in your password manager. The Practice Manager chooses a 4-digit clock PIN the first time they tap their name on the clock.</p>
+  <p class="err" id="fr-err" aria-live="polite" style="color:var(--bad)"></p>
+  <div class="row" style="margin-top:12px"><button type="button" class="pri" id="fr-go">Start</button><button type="button" id="fr-restore">Restore a backup instead</button></div>`;
+ $('dlg').oncancel=e=>e.preventDefault();$('dlg').onclose=null;$('dlg').showModal();
+ $('fr-restore').onclick=()=>$('restoreFile').click();
+ $('fr-go').onclick=async()=>{const n=$('fr-n').value.trim(),w=$('fr-w').value,err=t=>$('fr-err').textContent=t;
+  if(!n)return err('Type the Practice Manager’s first name.');if(w.length<10)return err('The password needs at least 10 characters.');if(w!==$('fr-w2').value)return err('The two passwords don’t match.');
+  if(!crypto.subtle)return err('This browser can’t lock data on this page. Open the app from its https:// address.');
+  $('fr-go').disabled=true;await newPassword(w);const id=slug(n);S.people.push(newPerson(id,n,'Practice manager'));S.as=id;await writeSecNow();saveNow();
+  $('dlg').oncancel=null;$('dlg').close();renderNav();location.hash='#people';route();all();poke();openEdit(id)}}
+
+// Staff & rates: add and edit people, practitioners, password.
+const TYPES=['Part-time','Full-time','Casual'],ROLES=['Front desk','Practice manager'];
+function openEdit(id){const s=id?P(id):newPerson('','','Front desk'),num=v=>v==null?'':v;$('dlg').classList.add('wide');
+ $('dlgForm').innerHTML=`<h3>${id?'Edit '+esc(s.name):'Add a staff member'}</h3>
+  <div class="fields"><label for="e-n">First name<input id="e-n" maxlength="40" value="${esc(s.name)}"></label>
+  <label for="e-r">Role<select id="e-r">${ROLES.map(r=>`<option${r===s.role?' selected':''}>${r}</option>`).join('')}</select></label>
+  <label for="e-t">Employment<select id="e-t">${TYPES.map(r=>`<option${r===s.type?' selected':''}>${r}</option>`).join('')}</select></label>
+  <label for="e-l">Award level<input id="e-l" maxlength="30" value="${esc(s.level||'')}" placeholder="e.g. Level 3"></label>
+  <label for="e-a">Award rate per hour ($)<input id="e-a" type="number" step="0.01" min="0" value="${num(s.award)}"></label>
+  <label for="e-b">Bonus per hour, Mon–Fri ($)<input id="e-b" type="number" step="0.01" min="0" value="${num(s.bonus)}"></label>
+  <label for="e-s">Saturday rate ($), blank = award × ${S.rules.sat}<input id="e-s" type="number" step="0.01" min="0" value="${num(s.sat)}"></label>
+  <label for="e-x">Tax<select id="e-x"><option value="2"${s.scale!==1?' selected':''}>Claims the tax-free threshold</option><option value="1"${s.scale===1?' selected':''}>No tax-free threshold</option></select></label>
+  <label for="e-al">Annual leave balance in Xero (hours)<input id="e-al" type="number" step="0.0001" min="0" value="${num(s.alBal)}"></label>
+  <label for="e-pl">Personal leave balance in Xero (hours)<input id="e-pl" type="number" step="0.0001" min="0" value="${num(s.plBal)}"></label>
+  <label for="e-d">Balances as at (end date of the last Xero pay)<input id="e-d" type="date" value="${s.balAt||''}"></label></div>
+  <p class="small">For casuals, type the rate including the 25% loading. Only what’s needed to work out pay is kept: no tax file number, date of birth, bank, super, address, email or phone.</p>
+  <p class="err" id="e-err" style="color:var(--bad)"></p>
+  <div class="row" style="margin-top:12px"><button type="button" class="pri" id="e-go">Save</button><button type="button" id="e-x">Cancel</button></div>`;
+ $('dlg').onclose=null;$('dlg').showModal();$('e-x').onclick=()=>$('dlg').close();
+ $('e-go').onclick=()=>{const n=$('e-n').value.trim(),err=t=>$('e-err').textContent=t,f=x=>$(x).value===''?null:Math.max(0,+$(x).value);
+  if(!n)return err('Type a first name.');const role=$('e-r').value;
+  if(id&&s.role==='Practice manager'&&role!=='Practice manager'&&S.people.filter(p=>p.role==='Practice manager').length<2)return err('There must always be one Practice Manager.');
+  const v={name:n,role,type:$('e-t').value,level:$('e-l').value.trim(),award:f('e-a')??0,bonus:f('e-b')??0,sat:f('e-s'),scale:+$('e-x').value,alBal:f('e-al'),plBal:f('e-pl'),balAt:$('e-d').value||null};
+  if(v.sat==null)delete v.sat;
+  if(id){if(v.sat===undefined)delete s.sat;Object.assign(s,v)}else S.people.push({...newPerson(slug(n),n,role),...v});
+  $('dlg').close();$('fPerson').innerHTML='';renderNav();all()}}
+$('addStaff').onclick=()=>openEdit(null);
+$('ppl').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openEdit(b.dataset.edit)});
+$('pracList').addEventListener('change',e=>{S.pracs=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);all()});
+$('chgPw').onclick=()=>{$('dlg').classList.remove('wide');
+ $('dlgForm').innerHTML=`<h3>Change the manager password</h3><label for="cp-o">Current password<input id="cp-o" type="password" autocomplete="current-password"></label>
+  <label for="cp-n">New password, at least 10 characters<input id="cp-n" type="password" autocomplete="new-password"></label><label for="cp-n2">Type it again<input id="cp-n2" type="password" autocomplete="new-password"></label>
+  <p class="small">Backups made before the change still open with the old password.</p><p class="err" id="cp-err" style="color:var(--bad)"></p>
+  <div class="row" style="margin-top:12px"><button type="button" class="pri" id="cp-go">Change it</button><button type="button" id="cp-x">Cancel</button></div>`;
+ $('dlg').onclose=null;$('dlg').showModal();$('cp-x').onclick=()=>$('dlg').close();
+ $('cp-go').onclick=async()=>{const err=t=>$('cp-err').textContent=t,o=$('cp-o').value,n=$('cp-n').value;
+  if(n.length<10)return err('The new password needs at least 10 characters.');if(n!==$('cp-n2').value)return err('The two new passwords don’t match.');
+  try{const k=await deriveKey(o,ub64(S.lock.salt));if(await decJson(k,S.lock.check)!=='ok')throw 0}catch(e){return err('The current password doesn’t match.')}
+  clearTimeout(SECT);await SECBUSY;await newPassword(n);await writeSecNow();saveNow();$('dlg').close();alert('Password changed.')}};
+
+// The pay run is done for the fortnight just finished, so the manager can switch to it.
+function setFn(off,quiet){FN_OFF=off;fnStart=fnFor(off);const ks=fnKeys(0);DAYS.splice(0,14,...ks.map(D));DK.splice(0,14,...ks);RF=0;RK=fnKeys(0);
+ $('fnLbl').textContent=fnTitle(0);$('fnSwitch').textContent=off?'Back to this fortnight':'Show last fortnight (for the pay run)';if(!quiet){renderNav();all()}}
+$('fnSwitch').onclick=()=>setFn(FN_OFF?0:1);
+
+// Backups: a file to keep in Google Drive. The pay part stays locked with the manager password.
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+$('backupBtn').onclick=async()=>{if(KEY){clearTimeout(SECT);await SECBUSY;await writeSecNow()}S.lastBackup=K(new Date());saveNow();
+ dl('staff-manager-backup-'+S.lastBackup+'.json',JSON.stringify({app:'bhsm',v:1,saved:new Date().toISOString(),pub:JSON.parse(localStorage.getItem(STORE)),sec:JSON.parse(localStorage.getItem(SEC_KEY)||'null')}),'application/json');renderNav()};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let b=null;try{b=JSON.parse(await f.text())}catch(x){}
+ if(b?.app!=='bhsm'||!b.pub||!Array.isArray(b.pub.people)){alert('That file isn’t a Staff Manager backup.');return}
+ if(!confirm('Replace everything on this computer with the backup saved '+new Date(b.saved).toLocaleString('en-AU')+'?\n\nAnything entered since then is lost. The pay figures open with the manager password in use when the backup was made.'))return;
+ localStorage.setItem(STORE,JSON.stringify(b.pub));if(b.sec)localStorage.setItem(SEC_KEY,JSON.stringify(b.sec));else localStorage.removeItem(SEC_KEY);location.reload()};
+
+// Start: real date and time, nobody signed in, the clock on screen. The time moves on every 30 seconds.
+S.as=null;S.day=K(NOWD);S.time=NOWD.getHours()*60+NOWD.getMinutes();if(!S.lastPt)S.lastPt={};if(!S.pracs)S.pracs=[];Object.assign(CLIN,S.lastPt);
+for(const p of S.people)SECF.forEach(f=>delete p[f]);S.bp=[];
+$('fnLbl').textContent=fnTitle(0);$('fnSwitch').textContent='Show last fortnight (for the pay run)';
+if(!NOW_TEST)setInterval(()=>{const t=new Date();if(K(t)!==S.day){if(!me())location.reload();return}S.time=t.getHours()*60+t.getMinutes();if(!['lp','pc'].includes(C.step))renderClock()},30000);
+renderNow();renderNav();location.hash='#clock';route();
+if(!S.people.length||!S.lock)firstRun();else all();
+
+}
+</script>
+</body>
+</html>
