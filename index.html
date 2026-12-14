@@ -429,7 +429,7 @@ function loadState(){const fresh=seed();let cur=null;try{cur=JSON.parse(localSto
  const olds=[];if(!cur)for(let v=10;v<=18;v++){try{const o=JSON.parse(localStorage.getItem('bhsm-proto-'+v));if(o&&typeof o==='object')olds.push(o)}catch(e){}}
  const src=cur?[cur]:olds;if(!src.length)return fresh;
  const base=src[src.length-1],out={...fresh};
- for(const f of['lock','lastPt','pracs','lastBackup','bp','as','adj','ok','rules','day','time','slip','showInactive','crossMax','sug','sugN','ev','pc','ph'])if(base[f]!==undefined)out[f]=base[f];
+ for(const f of['lock','box','lastPt','pracs','lastBackup','bp','as','adj','ok','rules','day','time','slip','showInactive','crossMax','sug','sugN','ev','pc','ph'])if(base[f]!==undefined)out[f]=base[f];
  out.rules={...fresh.rules,...(base.rules||{})};
  // staff: keep edits (rates, active, PIN set-up), pick up any new fields
  out.people=fresh.people.map(f=>{const o=(base.people||[]).find(x=>x.id===f.id);return o?{...f,...o}:f});
@@ -1251,7 +1251,7 @@ const NAVX=()=>!me()?[['clock','Reception clock']]:isMgr()?NAV_M:NAV_S;
 const NAV_M=[['clock','My Clock'],['dashboard','Dashboard'],['roster','Current roster'],['upcoming','Upcoming rosters'],['availability','My availability'],['attendance','Attendance'],['leave','Leave'],['calendar',"Who's away"],['wages','Wage sheets'],['people','Staff & rates']];
 const NAV_S=[['clock','My Clock'],['mine','My roster & hours'],['availability','My availability'],['timeoff','Time off'],['calendar',"Who's away"]];
 function renderNav(){const m=me();$('whoNow').textContent=m?'Signed in: '+m.name.split(' ')[0]:'Reception';$('signBtn').textContent=m?'Sign out':'Sign in';$('mgrBar').hidden=!isMgr();
- $('fnNote').innerHTML=`Saved on this computer only, pay figures locked with your password. ${S.lastBackup?'Last backup '+dname(S.lastBackup)+'.':'<b>No backup yet.</b>'}`+(FN_OFF?` <b>Showing last fortnight, ${fnShort()}.</b>`:'');
+ $('fnNote').innerHTML=`${backupNote()}`+(FN_OFF?` <b>Showing last fortnight, ${fnShort()}.</b>`:'');
  $('nav').innerHTML=NAVX().map(n=>`<a href="#${n[0]}">${n[1]}${m&&n[0]==='availability'&&!hasAvail(S.as)?' <span class="dot" aria-label="not filled in yet">●</span>':''}</a>`).join('')}
 
 /* ---------- routing ---------- */
@@ -1293,12 +1293,12 @@ async function decJson(key,e){return JSON.parse(new TextDecoder().decode(await c
 async function writeSecNow(){if(!KEY)return;const e=await encJson(KEY,secretOf());localStorage.setItem(SEC_KEY,JSON.stringify(e))}
 async function unlockWith(pw){if(!S.lock||!crypto.subtle)return false;try{const key=await deriveKey(pw,ub64(S.lock.salt));if(await decJson(key,S.lock.check)!=='ok')return false;
   const raw=localStorage.getItem(SEC_KEY),sec=raw?await decJson(key,JSON.parse(raw)):{people:{},bp:[]};
-  for(const p of S.people)Object.assign(p,sec.people?.[p.id]||{});S.bp=sec.bp||[];KEY=key;return true}catch(e){return false}}
+  for(const p of S.people)Object.assign(p,sec.people?.[p.id]||{});S.bp=sec.bp||[];KEY=key;if(!S.box)await makeBox();return true}catch(e){return false}}
 async function lockNow(){if(!KEY)return;clearTimeout(SECT);await SECBUSY;await writeSecNow();KEY=null;for(const p of S.people)SECF.forEach(f=>delete p[f]);S.bp=[];saveNow()}
 
 // Signing in and out. Nobody signed in = the reception clock only. Signs out after 5 minutes without use.
 $('signBtn').onclick=()=>me()?signOut():openSignIn();
-async function signOut(){clearTimeout(lockT);await lockNow();S.as=null;C=home0();if(FN_OFF)setFn(0,true);location.hash='#clock';renderNav();route();all()}
+async function signOut(){clearTimeout(lockT);const wasMgr=isMgr();await lockNow();if(wasMgr)setTimeout(()=>autoBackup('signout'),300);S.as=null;C=home0();if(FN_OFF)setFn(0,true);location.hash='#clock';renderNav();route();all()}
 let lockT;function poke(){clearTimeout(lockT);if(S.as)lockT=setTimeout(signOut,5*60*1000)}
 ['pointerdown','keydown'].forEach(t=>document.addEventListener(t,poke,{passive:true}));
 function openSignIn(){const ppl=S.people.filter(x=>x.active!==false);$('dlg').classList.remove('wide');
@@ -1337,7 +1337,7 @@ function firstRun(){$('dlg').classList.remove('wide');
  $('fr-go').onclick=async()=>{const n=$('fr-n').value.trim(),w=$('fr-w').value,err=t=>$('fr-err').textContent=t;
   if(!n)return err('Type the Practice Manager’s first name.');if(w.length<10)return err('The password needs at least 10 characters.');if(w!==$('fr-w2').value)return err('The two passwords don’t match.');
   if(!crypto.subtle)return err('This browser can’t lock data on this page. Open the app from its https:// address.');
-  $('fr-go').disabled=true;await newPassword(w);const id=slug(n);S.people.push(newPerson(id,n,'Practice manager'));S.as=id;await writeSecNow();saveNow();
+  $('fr-go').disabled=true;await newPassword(w);await makeBox();const id=slug(n);S.people.push(newPerson(id,n,'Practice manager'));S.as=id;await writeSecNow();saveNow();
   $('dlg').oncancel=null;$('dlg').close();renderNav();location.hash='#people';route();all();poke();openEdit(id)}}
 
 // Staff & rates: add and edit people, practitioners, password.
@@ -1378,7 +1378,7 @@ $('chgPw').onclick=()=>{$('dlg').classList.remove('wide');
  $('cp-go').onclick=async()=>{const err=t=>$('cp-err').textContent=t,o=$('cp-o').value,n=$('cp-n').value;
   if(n.length<10)return err('The new password needs at least 10 characters.');if(n!==$('cp-n2').value)return err('The two new passwords don’t match.');
   try{const k=await deriveKey(o,ub64(S.lock.salt));if(await decJson(k,S.lock.check)!=='ok')throw 0}catch(e){return err('The current password doesn’t match.')}
-  clearTimeout(SECT);await SECBUSY;await newPassword(n);await writeSecNow();saveNow();$('dlg').close();alert('Password changed.')}};
+  clearTimeout(SECT);await SECBUSY;const bp=S.box&&await decJson(KEY,S.box.priv);await newPassword(n);if(bp)S.box.priv=await encJson(KEY,bp);await writeSecNow();saveNow();$('dlg').close();alert('Password changed.')}};
 
 // The pay run is done for the fortnight just finished, so the manager can switch to it.
 function setFn(off,quiet){FN_OFF=off;fnStart=fnFor(off);const ks=fnKeys(0);DAYS.splice(0,14,...ks.map(D));DK.splice(0,14,...ks);RF=0;RK=fnKeys(0);
@@ -1387,19 +1387,84 @@ $('fnSwitch').onclick=()=>setFn(FN_OFF?0:1);
 
 // Backups: a file to keep in Google Drive. The pay part stays locked with the manager password.
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-$('backupBtn').onclick=async()=>{if(KEY){clearTimeout(SECT);await SECBUSY;await writeSecNow()}S.lastBackup=K(new Date());saveNow();
- dl('staff-manager-backup-'+S.lastBackup+'.json',JSON.stringify({app:'bhsm',v:1,saved:new Date().toISOString(),pub:JSON.parse(localStorage.getItem(STORE)),sec:JSON.parse(localStorage.getItem(SEC_KEY)||'null')}),'application/json');renderNav()};
+$('backupBtn').onclick=async()=>{if(!S.box)return;S.lastBackup=K(new Date());const f=await lockedFile();dl('staff-manager-backup-'+S.lastBackup+'.json',f,'application/json');renderNav()};
 $('restoreBtn').onclick=()=>$('restoreFile').click();
 $('restoreFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let b=null;try{b=JSON.parse(await f.text())}catch(x){}
+ if(b?.app==='bhsm'&&b.v===2&&b.wk)return restoreLocked(b);
  if(b?.app!=='bhsm'||!b.pub||!Array.isArray(b.pub.people)){alert('That file isn’t a Staff Manager backup.');return}
  if(!confirm('Replace everything on this computer with the backup saved '+new Date(b.saved).toLocaleString('en-AU')+'?\n\nAnything entered since then is lost. The pay figures open with the manager password in use when the backup was made.'))return;
  localStorage.setItem(STORE,JSON.stringify(b.pub));if(b.sec)localStorage.setItem(SEC_KEY,JSON.stringify(b.sec));else localStorage.removeItem(SEC_KEY);location.reload()};
+
+// Automatic backup. The WHOLE backup (names, clock, leave, PINs, rates) is locked in this browser
+// before it leaves: a fresh AES key per file, itself locked with this computer's RSA public key.
+// The matching private key is stored only locked with the manager password (S.box.priv), so the
+// app can lock a backup at any hour with nobody signed in, and only that password opens it.
+// Each upload is signed with this computer's ECDSA key (S.box.sign); the relay accepts only the
+// first key it ever saw, so nobody else can drop files into the folder. A restored computer has
+// the same keys, because they travel inside the (locked) backup.
+const RELAY=(TESTHOST&&sessionStorage.getItem('bhsm-relay'))||'https://bhc-staff-backup.voularoumel.workers.dev',AUTO_KEY='bhsm-auto';
+async function makeBox(){if(!KEY||!crypto.subtle)return;
+ const r=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+ const g=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+ S.box={pub:await crypto.subtle.exportKey('jwk',r.publicKey),priv:await encJson(KEY,await crypto.subtle.exportKey('jwk',r.privateKey)),
+  sign:await crypto.subtle.exportKey('jwk',g.privateKey),signPub:b64(await crypto.subtle.exportKey('raw',g.publicKey))};saveNow()}
+async function flushAll(){saveNow();if(KEY){clearTimeout(SECT);await SECBUSY;await writeSecNow()}}
+async function lockedFile(){await flushAll();
+ const payload={pub:JSON.parse(localStorage.getItem(STORE)),sec:JSON.parse(localStorage.getItem(SEC_KEY)||'null')};
+ const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),e=await encJson(aes,payload);
+ const pk=await crypto.subtle.importKey('jwk',S.box.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ return JSON.stringify({app:'bhsm',v:2,saved:new Date().toISOString(),lock:S.lock,pk:S.box.priv,
+  wk:b64(await crypto.subtle.encrypt({name:'RSA-OAEP'},pk,await crypto.subtle.exportKey('raw',aes))),iv:e.iv,ct:e.ct})}
+const autoSt=()=>{try{return JSON.parse(localStorage.getItem(AUTO_KEY))||{}}catch(e){return{}}};
+async function digest(t){return b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))}
+// What has changed since the last backup (ignoring the clock ticking over).
+async function stateHash(){const p=JSON.parse(localStorage.getItem(STORE)||'{}');p.time=0;p.day=0;p.lastBackup=0;
+ return digest(JSON.stringify(p)+'|'+(KEY?JSON.stringify(secretOf()):(localStorage.getItem(SEC_KEY)||'')))}
+// Due: once a day from 3 pm (or the first chance after, e.g. next morning if the computer was off),
+// again after any change from 3 pm on (clock-offs) at most every 10 minutes, and when the manager signs out.
+function autoDue(st,h,why){const n=NOW_TEST?NOWD:new Date(),b=new Date(n);b.setHours(15,0,0,0);if(n<b)b.setDate(b.getDate()-1);
+ const last=st.at?new Date(st.at):null;if(!last||last<b)return true;if(h===st.hash)return false;
+ return why==='signout'||(n.getHours()>=15&&Date.now()-last.getTime()>10*60e3)}
+let AUTOBUSY=false;
+async function autoBackup(why){if(AUTOBUSY||!S.box||!S.lock||!S.people.length||!crypto.subtle)return;const st=autoSt();
+ if(st.err&&st.tryAt&&Date.now()-st.tryAt<10*60e3&&why!=='now')return;AUTOBUSY=true;
+ try{await flushAll();const h=await stateHash();if(why!=='now'&&!autoDue(st,h,why))return;
+  const body=await lockedFile(),time=String(Date.now());
+  const sk=await crypto.subtle.importKey('jwk',S.box.sign,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const sig=b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},sk,new TextEncoder().encode(time+'\n'+body)));
+  const r=await fetch(RELAY+'/backup',{method:'POST',headers:{'Content-Type':'application/json','X-Pub':S.box.signPub,'X-Time':time,'X-Sig':sig},body});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));
+  localStorage.setItem(AUTO_KEY,JSON.stringify({at:j.at||new Date().toISOString(),hash:h}))}
+ catch(e){localStorage.setItem(AUTO_KEY,JSON.stringify({...st,err:String(e&&e.message||e).slice(0,80),tryAt:Date.now(),errSince:st.errSince||Date.now()}))}
+ finally{AUTOBUSY=false;if(isMgr())renderNav()}}
+function backupNote(){const st=autoSt(),t=x=>new Date(x).toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+ if(st.err){const why={'unknown computer':'Google Drive only accepts backups from the first computer that was set up, and this isn’t it. Ask for the backup link to be reset.','clock':'this computer’s clock is wrong. Fix the date and time in the computer’s settings.','Failed to fetch':'this computer is offline.'}[st.err]||st.err;
+  return`<b>Automatic backup isn’t working${st.errSince?' since '+t(st.errSince):''}: ${esc(why)}</b> Use Download a backup until it’s fixed.`}
+ return st.at?`Backed up to Google Drive automatically, last ${t(st.at)}.`:'Automatic backup to Google Drive starts within a minute.'}
+// Restore a locked backup: the manager password in use when it was saved opens it.
+function restoreLocked(b){$('dlg').classList.remove('wide');
+ $('dlgForm').innerHTML=`<h3>Restore a backup</h3><p class="small">Saved ${esc(new Date(b.saved).toLocaleString('en-AU'))}. It opens with the manager password in use when it was saved. Everything on this computer is replaced by it, and anything entered since then is lost.</p>
+  <label for="rs-w">Manager password<input id="rs-w" type="password" autocomplete="current-password"></label>
+  <p class="err" id="rs-err" aria-live="polite" style="color:var(--bad)"></p>
+  <div class="row" style="margin-top:12px"><button type="submit" class="pri" id="rs-go">Restore</button><button type="button" id="rs-x">Cancel</button></div>`;
+ $('dlg').oncancel=null;$('dlg').onclose=null;if(!$('dlg').open)$('dlg').showModal();$('rs-w').focus();
+ $('rs-x').onclick=()=>location.reload();
+ $('dlgForm').onsubmit=async e=>{e.preventDefault();const err=t=>{$('rs-err').textContent=t;$('rs-go').disabled=false};$('rs-go').disabled=true;
+  let k,ok=false;try{k=await deriveKey($('rs-w').value,ub64(b.lock.salt));ok=await decJson(k,b.lock.check)==='ok'}catch(x){}
+  if(!ok)return err('That password doesn’t open this backup.');
+  try{const pk=await crypto.subtle.importKey('jwk',await decJson(k,b.pk),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+   const aes=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},pk,ub64(b.wk)),'AES-GCM',false,['decrypt']);
+   const p=await decJson(aes,{iv:b.iv,ct:b.ct});if(!p?.pub||!Array.isArray(p.pub.people))throw 0;
+   localStorage.setItem(STORE,JSON.stringify(p.pub));if(p.sec)localStorage.setItem(SEC_KEY,JSON.stringify(p.sec));else localStorage.removeItem(SEC_KEY);
+   localStorage.removeItem(AUTO_KEY);location.reload()}catch(x){err('This backup file is damaged and can’t be opened.')}}}
 
 // Start: real date and time, nobody signed in, the clock on screen. The time moves on every 30 seconds.
 S.as=null;S.day=K(NOWD);S.time=NOWD.getHours()*60+NOWD.getMinutes();if(!S.lastPt)S.lastPt={};if(!S.pracs)S.pracs=[];Object.assign(CLIN,S.lastPt);
 for(const p of S.people)SECF.forEach(f=>delete p[f]);S.bp=[];
 $('fnLbl').textContent=fnTitle(0);$('fnSwitch').textContent='Show last fortnight (for the pay run)';
 if(!NOW_TEST)setInterval(()=>{const t=new Date();if(K(t)!==S.day){if(!me())location.reload();return}S.time=t.getHours()*60+t.getMinutes();if(!['lp','pc'].includes(C.step))renderClock()},30000);
+if(TESTHOST)window.__sm={autoBackup,autoSt,lockedFile,RELAY,S:()=>S};
+setTimeout(()=>autoBackup(),5000);setInterval(()=>autoBackup(),60e3);
 renderNow();renderNav();location.hash='#clock';route();
 if(!S.people.length||!S.lock)firstRun();else all();
 
